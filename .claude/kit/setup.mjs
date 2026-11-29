@@ -1,0 +1,60 @@
+#!/usr/bin/env node
+// SDD Kit · setup idempotente: git, backlog.md, scheletro docs. Non esegue commit.
+// Uso: node .claude/kit/setup.mjs   (dalla root del progetto)
+import { execSync } from 'node:child_process';
+import { existsSync, mkdirSync, readFileSync, writeFileSync, copyFileSync } from 'node:fs';
+import { basename, dirname, join } from 'node:path';
+
+const root = process.cwd();
+const tpl = join(root, '.claude/kit/templates/project');
+const sh = (cmd, opts = {}) => execSync(cmd, { cwd: root, stdio: 'pipe', encoding: 'utf8', shell: true, ...opts }).trim();
+const ok = (cmd) => { try { sh(cmd); return true; } catch { return false; } };
+const log = (m) => console.log(`• ${m}`);
+
+// 1. git
+if (!ok('git rev-parse --is-inside-work-tree')) { sh('git init -b main'); log('git init -b main'); }
+const hasRemote = sh('git remote').length > 0;
+
+// 2. backlog.md
+if (!ok('backlog --version')) {
+  console.error('✗ Backlog.md CLI assente: npm i -g backlog.md'); process.exit(1);
+}
+const cfg = join(root, 'backlog/config.yml');
+if (!existsSync(cfg)) {
+  sh(`backlog init "${basename(root)}" --defaults --integration-mode none`);
+  log('backlog init');
+}
+let y = readFileSync(cfg, 'utf8');
+y = y.replace(/^statuses:.*$/m, 'statuses: ["To Do", "In Progress", "In Review", "Done"]')
+     .replace(/^labels:.*$/m, 'labels: ["rework"]')
+     .replace(/^remote_operations:.*$/m, `remote_operations: ${hasRemote}`)
+     .replace(/^auto_commit:.*$/m, 'auto_commit: false');
+writeFileSync(cfg, y);
+log('backlog/config.yml patched (statuses + In Review, auto_commit false)');
+
+// 3. docs skeleton (non sovrascrive)
+const files = {
+  'docs/ROADMAP.md': 'ROADMAP.md',
+  'docs/FUNCTIONAL_SPEC.md': 'FUNCTIONAL_SPEC.md',
+  'docs/CHANGELOG.md': 'CHANGELOG.md',
+  'docs/adr/README.md': 'adr-index.md',
+  'README.md': 'README.md',
+};
+for (const [dst, src] of Object.entries(files)) {
+  const d = join(root, dst);
+  if (existsSync(d)) continue;
+  mkdirSync(dirname(d), { recursive: true });
+  copyFileSync(join(tpl, src), d);
+  log(`created ${dst}`);
+}
+const keep = join(root, 'docs/changes/.gitkeep');
+if (!existsSync(keep)) { mkdirSync(dirname(keep), { recursive: true }); writeFileSync(keep, ''); log('created docs/changes/'); }
+
+// 4. .gitignore
+const gi = join(root, '.gitignore');
+const need = ['.claude/settings.local.json'];
+const cur = existsSync(gi) ? readFileSync(gi, 'utf8') : '';
+const add = need.filter((l) => !cur.split(/\r?\n/).includes(l));
+if (add.length) { writeFileSync(gi, (cur && !cur.endsWith('\n') ? cur + '\n' : cur) + add.join('\n') + '\n'); log('.gitignore updated'); }
+
+console.log('✓ SDD kit setup completato. Prossimo passo: commit "chore: bootstrap sdd kit" su main, poi prima richiesta in plan mode.');
