@@ -1,5 +1,5 @@
 <div align="center">
- 
+
 # specdriven-demo
 
 **Spec-Driven Development pipeline for Claude Code: from the IDE plan mode to a verified feature branch, with full traceability on Backlog.md.**
