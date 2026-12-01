@@ -1,23 +1,23 @@
 ---
 name: sdd-consolidate
-description: Fase 6 SDD, dopo l'approvazione della change da parte del tech lead. Riporta change-spec, ADR e changelog della change nei docs generali, aggiorna ROADMAP e README, chiude il backlog ed esegue il commit sul feature branch.
+description: SDD Phase 6, after the tech lead approves the change. Moves the change's change-spec, ADRs and changelog into the general docs, updates ROADMAP and README, closes the backlog and commits on the feature branch.
 ---
 
 # SDD · Consolidate
 
-Delegabile a `sdd-doc-keeper` con input `CHG-NNN-<slug>`.
+Delegable to `sdd-doc-keeper` with input `CHG-NNN-<slug>`.
 
-| Target | Azione |
+| Target | Action |
 |--------|--------|
-| `docs/FUNCTIONAL_SPEC.md` | Merge degli FR e AC per area funzionale. I requisiti modificati vengono riscritti in place con il tag `(CHG-NNN)`; quelli rimossi vanno nella sezione `Deprecated`. Nessuna duplicazione. |
-| `docs/adr/` | Copia `adr/ADR-*.md` cambiando lo stato in `Accepted`. Gli ADR sostituiti passano a `Superseded by ADR-XXXX`. Aggiorna l'indice `docs/adr/README.md`. In caso di collisione di numero (branch paralleli), rinumera e aggiorna i riferimenti. |
-| `docs/CHANGELOG.md` | Nuova entry in testa: `## [CHG-NNN] <titolo> — YYYY-MM-DD`, con Added/Changed/Fixed/Removed condensati da `changelog.md` (tutti i round). |
-| `docs/ROADMAP.md` | Riga della change → `✅ Approved · merge pending`; aggiorna il contatore di avanzamento. |
-| `README.md` | Aggiorna features, stack, quickstart e architettura se la change li tocca. Stile del template `templates/project/README.md`. |
-| Backlog | Task `Verifica & chiusura` → `Done`, Final Summary `Approvata dal TL il YYYY-MM-DD, round R<n>`. |
+| `docs/FUNCTIONAL_SPEC.md` | Merge FRs and ACs by functional area. Modified requirements are rewritten in place with the `(CHG-NNN)` tag; removed ones go in the `Deprecated` section. No duplication. |
+| `docs/adr/` | Copy `adr/ADR-*.md` changing the status to `Accepted`. Superseded ADRs become `Superseded by ADR-XXXX`. Update the index `docs/adr/README.md`. On number collision (parallel branches), renumber and update the references. |
+| `docs/CHANGELOG.md` | New entry at the top: `## [CHG-NNN] <title> — YYYY-MM-DD`, with Added/Changed/Fixed/Removed condensed from `changelog.md` (all rounds). |
+| `docs/ROADMAP.md` | Change row → `✅ Approved · merge pending`; update the progress counter. |
+| `README.md` | Update features, stack, quickstart and architecture if the change touches them. Style of the template `templates/project/README.md`. |
+| Backlog | `Verification & closure` task → `Done`, Final Summary `Approved by TL on YYYY-MM-DD, round R<n>`. |
 
-Poi:
+Then:
 1. `git add -A && git commit -m "docs(CHG-NNN): consolidate"`
-2. Comunica al tech lead che il branch è pronto, suggerendo (senza eseguirli):
+2. Tell the tech lead the branch is ready, suggesting (without running them):
    `git switch main && git merge --no-ff feature/CHG-NNN-<slug>`
-3. Dopo il merge (al prossimo resume su `main`, se il branch risulta mergiato): ROADMAP → `🟢 Merged` e `backlog milestone archive "CHG-NNN <titolo>"`. Questo aggiornamento confluisce nel commit della change successiva.
+3. After the merge (at the next resume on `main`, if the branch turns out merged): ROADMAP → `🟢 Merged` and `backlog milestone archive "CHG-NNN <title>"`. This update goes into the next change's commit.

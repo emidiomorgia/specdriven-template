@@ -1,23 +1,23 @@
 # 📘 Functional Specification
 
-> Specifica funzionale consolidata del sistema. Fonte: change approvate (`docs/changes/`). Ogni requisito riporta la change di origine o di ultima modifica.
+> Consolidated functional specification of the system. Source: approved changes (`docs/changes/`). Each requirement reports the change of origin or of last modification.
 
-## Indice aree
-| Area | Requisiti | Ultima change |
-|------|-----------|---------------|
+## Area index
+| Area | Requirements | Last change |
+|------|--------------|-------------|
 
 <!-- Per area:
 ## <Area>
-### Requisiti
-| ID | Requisito | Priorità | Change |
-|----|-----------|----------|--------|
+### Requirements
+| ID | Requirement | Priority | Change |
+|----|-------------|----------|--------|
 ### Acceptance criteria
 | AC | FR | Given | When | Then |
 |----|----|-------|------|------|
-### Regole di business
+### Business rules
 - …
 -->
 
 ## Deprecated
-| ID | Requisito | Rimosso in |
-|----|-----------|------------|
+| ID | Requirement | Removed in |
+|----|-------------|------------|

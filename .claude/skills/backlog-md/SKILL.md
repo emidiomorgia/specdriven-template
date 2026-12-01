@@ -1,37 +1,37 @@
 ---
 name: backlog-md
-description: Convenzioni per gestire milestone e task con la CLI Backlog.md (backlog/) nella pipeline SDD, incluso il tracciamento dei dialoghi developer-verifier-tech lead nei commenti, i verdetti nelle note e il changelog nel final summary.
+description: Conventions for managing milestones and tasks with the Backlog.md CLI (backlog/) in the SDD pipeline, including tracking of developer-verifier-tech lead dialogues in comments, verdicts in notes and the changelog in the final summary.
 ---
 
-# Backlog.md · Convenzioni SDD
+# Backlog.md · SDD conventions
 
-Usa **sempre la CLI** (`backlog ...`), mai l'editing diretto dei file in `backlog/`: la CLI mantiene frontmatter e marker (`SECTION:*`, `AC:*`, `COMMENTS:*`) compatibili con `backlog board`, `backlog browser` e i plugin per IDE.
+**Always use the CLI** (`backlog ...`), never direct editing of the files in `backlog/`: the CLI keeps frontmatter and markers (`SECTION:*`, `AC:*`, `COMMENTS:*`) compatible with `backlog board`, `backlog browser` and the IDE plugins.
 
 ## Mapping
 
 | SDD | Backlog.md |
 |-----|------------|
-| Change | milestone `CHG-NNN <titolo>` (`backlog/milestones/m-N - *.md`) |
-| Riga del plan §7 | task `CHG-NNN · <titolo>` con `-m`, `-l chg-NNN,<layer>`, `--dep` |
-| AC | `--ac` (spunta con `--check-ac N` solo il verifier) |
-| Dialogo tra agenti | `--comment` con `--comment-author` |
-| Esiti delle verifiche | `--append-notes` (Implementation Notes) |
-| Changelog del task | `--final-summary` / `--append-final-summary` |
-| Stati | `To Do → In Progress (dev) → In Review (verifier) → Done`; FAIL → `In Progress` |
+| Change | milestone `CHG-NNN <title>` (`backlog/milestones/m-N - *.md`) |
+| Plan §7 row | task `CHG-NNN · <title>` with `-m`, `-l chg-NNN,<layer>`, `--dep` |
+| AC | `--ac` (checked with `--check-ac N` by the verifier only) |
+| Dialogue between agents | `--comment` with `--comment-author` |
+| Verification outcomes | `--append-notes` (Implementation Notes) |
+| Task changelog | `--final-summary` / `--append-final-summary` |
+| Statuses | `To Do → In Progress (dev) → In Review (verifier) → Done`; FAIL → `In Progress` |
 
-## Formato dei messaggi (commenti)
+## Message format (comments)
 
-| Autore | Prefisso | Contenuto |
-|--------|----------|-----------|
+| Author | Prefix | Content |
+|--------|--------|---------|
 | `@sdd-developer` | `[DEV#i]` | `start` · `done: files=<…>; tests=<n pass/n fail>; note=<…>` |
-| `@sdd-verifier` | `[VER#i] PASS\|FAIL` | findings `F1 [sev] file:line — atteso/ottenuto` |
-| `@tech-lead` | `[TL#R<n>]` | feedback verbatim del tech lead |
-| `@sdd-orchestrator` | `[ORC]` | escalation, riapertura, cambio scope |
+| `@sdd-verifier` | `[VER#i] PASS\|FAIL` | findings `F1 [sev] file:line — expected/got` |
+| `@tech-lead` | `[TL#R<n>]` | tech lead's feedback verbatim |
+| `@sdd-orchestrator` | `[ORC]` | escalation, reopening, scope change |
 
-Note (append-only): `V#i · <data> · PASS|FAIL · build ✓ lint ✓ test 42/42 · AC 1,2 ✓ 3 ✗`.
-Final Summary: `R<n>: + <aggiunto>; ~ <modificato>; - <rimosso>` (una riga per round).
+Notes (append-only): `V#i · <date> · PASS|FAIL · build ✓ lint ✓ test 42/42 · AC 1,2 ✓ 3 ✗`.
+Final Summary: `R<n>: + <added>; ~ <changed>; - <removed>` (one line per round).
 
-## Comandi
+## Commands
 
 ```bash
 backlog milestone add "CHG-001 Project setup" --description "..."
@@ -43,11 +43,11 @@ backlog task list --plain -m "CHG-001 Project setup"
 backlog task TASK-3 --plain
 ```
 
-## Multilinea
-- bash: `--comment $'riga1\nriga2'`
-- PowerShell: stringa con newline reali (here-string `@'…'@` assegnata a una variabile).
-- Un `\n` letterale **non** viene convertito.
-- Le righe `---` isolate sono riservate nei commenti: non usarle.
+## Multiline
+- bash: `--comment $'line1\nline2'`
+- PowerShell: string with real newlines (here-string `@'…'@` assigned to a variable).
+- A literal `\n` is **not** converted.
+- Isolated `---` lines are reserved in comments: do not use them.
 
-## Visualizzazione (tech lead)
-`backlog board` (TUI), `backlog browser` (web UI su :6420), `backlog task list --plain -m "<milestone>"`.
+## Viewing (tech lead)
+`backlog board` (TUI), `backlog browser` (web UI on :6420), `backlog task list --plain -m "<milestone>"`.

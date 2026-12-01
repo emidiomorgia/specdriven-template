@@ -1,22 +1,22 @@
-# ADR-NNNN · <Titolo decisione>
+# ADR-NNNN · <Decision title>
 
-| Stato | Data | Change | Supersedes |
-|-------|------|--------|------------|
+| Status | Date | Change | Supersedes |
+|--------|------|--------|------------|
 | Proposed | YYYY-MM-DD | CHG-NNN | — |
 
-## Contesto
-- <forze in gioco, vincoli; max 4 bullet>
+## Context
+- <forces at play, constraints; max 4 bullets>
 
-## Opzioni
-| Opzione | Pro | Contro |
-|---------|-----|--------|
+## Options
+| Option | Pros | Cons |
+|--------|------|------|
 | A — … | … | … |
 | B — … | … | … |
 
-## Decisione
-**<Opzione scelta>** — <motivazione in 1–2 righe>.
+## Decision
+**<Chosen option>** — <rationale in 1–2 lines>.
 
-## Conseguenze
+## Consequences
 - ➕ …
 - ➖ …
-- Regole derivate: <es. dependency rule, convenzione>
+- Derived rules: <e.g. dependency rule, convention>

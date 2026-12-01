@@ -1,17 +1,17 @@
-# CHG-NNN · <Titolo> — Change Spec
+# CHG-NNN · <Title> — Change Spec
 
-| Area funzionale | Attori | Plan | ADR |
+| Functional area | Actors | Plan | ADR |
 |-----------------|--------|------|-----|
-| <area> | <ruoli> | [plan.md](plan.md) | [ADR-NNNN](adr/) |
+| <area> | <roles> | [plan.md](plan.md) | [ADR-NNNN](adr/) |
 
-## Requisiti funzionali
-| ID | Requisito | Priorità |
-|----|-----------|----------|
-| FR-NNN-1 | Il sistema deve … | Must |
+## Functional requirements
+| ID | Requirement | Priority |
+|----|-------------|----------|
+| FR-NNN-1 | The system must … | Must |
 
-## Requisiti non funzionali
-| ID | Requisito | Metrica |
-|----|-----------|---------|
+## Non-functional requirements
+| ID | Requirement | Metric |
+|----|-------------|--------|
 | NFR-NNN-1 | … | p95 < 200ms |
 
 ## Acceptance criteria
@@ -19,7 +19,7 @@
 |----|----|-------|------|------|
 | AC-1 | FR-NNN-1 | … | … | … |
 
-## Regole di business / invarianti
+## Business rules / invariants
 - …
 
 ## Out of scope

@@ -1,8 +1,8 @@
 # 📝 Changelog
 
-Formato ispirato a [Keep a Changelog](https://keepachangelog.com/). Una entry per change approvata, la più recente in alto.
+Format inspired by [Keep a Changelog](https://keepachangelog.com/). One entry per approved change, most recent on top.
 
-<!-- ## [CHG-NNN] <Titolo> — YYYY-MM-DD
+<!-- ## [CHG-NNN] <Title> — YYYY-MM-DD
 ### Added
 ### Changed
 ### Fixed

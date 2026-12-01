@@ -1,52 +1,52 @@
 ---
 name: sdd-kit-evolve
-description: Modifica in corso della pipeline SDD stessa (fasi, regole, skill, agent, template, convenzioni), anche a change attiva. Classifica la richiesta (override di progetto o evoluzione del kit), propone un delta tabellare, applica dopo l'approvazione, incrementa la versione del kit e rigenera SETUP_PROMPT.md. Si usa quando il tech lead chiede di cambiare come funziona il workflow, non il prodotto.
+description: Ongoing modification of the SDD pipeline itself (phases, rules, skills, agents, templates, conventions), even with an active change. Classifies the request (project override or kit evolution), proposes a tabular delta, applies it after approval, bumps the kit version and regenerates SETUP_PROMPT.md. Used when the tech lead asks to change how the workflow works, not the product.
 ---
 
 # SDD · Kit evolution
 
 ## Trigger
-Il tech lead chiede di cambiare **il modo di lavorare**: una fase, un gate, il formato di un artefatto, un agent, una skill, una convenzione git o backlog. Vale in qualunque momento, anche a metà di una change.
-Una richiesta che riguarda il prodotto segue invece la pipeline normale (Fase 0).
+The tech lead asks to change **the way of working**: a phase, a gate, an artifact's format, an agent, a skill, a git or backlog convention. Valid at any time, even mid-change.
+A request about the product follows the normal pipeline instead (Phase 0).
 
-## 1. Classificazione dello scope
-Se lo scope non è esplicito, chiedilo con `AskUserQuestion`:
+## 1. Scope classification
+If the scope is not explicit, ask for it with `AskUserQuestion`:
 
-| Scope | Dove si scrive | Propagato in SETUP_PROMPT | Bump di versione |
-|-------|----------------|---------------------------|------------------|
-| **Evoluzione del kit** (Raccomandato se la regola è generale) | `CLAUDE.md` §0–§8 e §10, `.claude/{skills,agents,kit}/**` | sì | sì |
-| **Override di progetto** | solo `CLAUDE.md §9` | no (il generatore azzera §9) | no |
-| **Una tantum** | nulla (vale per la sessione o la change corrente) | no | no |
+| Scope | Where it is written | Propagated to SETUP_PROMPT | Version bump |
+|-------|---------------------|----------------------------|--------------|
+| **Kit evolution** (Recommended if the rule is general) | `CLAUDE.md` §0–§8 and §10, `.claude/{skills,agents,kit}/**` | yes | yes |
+| **Project override** | `CLAUDE.md §9` only | no (the generator resets §9) | no |
+| **One-off** | nothing (valid for the current session or change) | no | no |
 
 ## 2. Delta proposal
-Mostra al tech lead:
+Show the tech lead:
 
-| # | File kit | Sezione | Op | Abstract del delta |
-|---|----------|---------|----|--------------------|
-| 1 | `.claude/skills/sdd-execute/SKILL.md` | §2 Wave loop | M | max iterazioni 3 → 5 |
+| # | Kit file | Section | Op | Delta abstract |
+|---|----------|---------|----|----------------|
+| 1 | `.claude/skills/sdd-execute/SKILL.md` | §2 Wave loop | M | max iterations 3 → 5 |
 
-più:
-- **Bump**: `MAJOR` (state machine o formato artefatti incompatibile) · `MINOR` (nuova skill, agent, fase o sezione) · `PATCH` (wording, chiarimenti).
-- **Impatto sulla change attiva**: da quale fase ha effetto, artefatti già prodotti da migrare (sì/no).
+plus:
+- **Bump**: `MAJOR` (incompatible state machine or artifact format) · `MINOR` (new skill, agent, phase or section) · `PATCH` (wording, clarifications).
+- **Impact on the active change**: from which phase it takes effect, already-produced artifacts to migrate (yes/no).
 
-Approvazione con `AskUserQuestion`: `Applica (Raccomandato)` · `Modifica il delta` · `Annulla`. Per delta MAJOR usa il plan mode.
+Approval with `AskUserQuestion`: `Apply (Recommended)` · `Edit the delta` · `Cancel`. For MAJOR deltas use plan mode.
 
-## 3. Applicazione
+## 3. Application
 
-| Contesto | Branch | Commit |
-|----------|--------|--------|
-| Change attiva (`feature/CHG-*`) | stesso branch: il kit evolve insieme alla change | `chore(kit): <sintesi>`, separato dai commit `feat`/`fix` |
-| Nessuna change attiva | `kit/<slug>` da `main` | `chore(kit): <sintesi>` |
+| Context | Branch | Commit |
+|---------|--------|--------|
+| Active change (`feature/CHG-*`) | same branch: the kit evolves together with the change | `chore(kit): <summary>`, separate from the `feat`/`fix` commits |
+| No active change | `kit/<slug>` from `main` | `chore(kit): <summary>` |
 
-1. Applica i delta. Mantieni coerenti i riferimenti incrociati: tabella §3 di `CLAUDE.md`, sezione "Kit structure" del README, nomi di skill e agent.
-2. Aggiorna `.claude/kit/VERSION` (semver) e aggiungi in testa a `.claude/kit/KIT_CHANGELOG.md` la entry `## vX.Y.Z — YYYY-MM-DD` con Added, Changed e Removed.
-3. Rigenera il bundle con la skill `sdd-setup-prompt`: la validazione dei riferimenti deve passare.
-4. Esegui un unico commit che contenga delta, VERSION, KIT_CHANGELOG e SETUP_PROMPT.
+1. Apply the deltas. Keep cross-references consistent: `CLAUDE.md` §3 table, the README's "Kit structure" section, skill and agent names.
+2. Update `.claude/kit/VERSION` (semver) and add at the top of `.claude/kit/KIT_CHANGELOG.md` the entry `## vX.Y.Z — YYYY-MM-DD` with Added, Changed and Removed.
+3. Regenerate the bundle with the `sdd-setup-prompt` skill: reference validation must pass.
+4. Make a single commit containing delta, VERSION, KIT_CHANGELOG and SETUP_PROMPT.
 
-## 4. Hot reload (change attiva)
-- Prima della fase successiva rileggi i file del kit modificati: `CLAUDE.md` è caricato a inizio sessione, quindi le regole nuove vanno rilette esplicitamente.
-- Traccia l'evento sul task di chiusura: `backlog task edit <closure-task> --comment "[ORC] kit vX.Y.Z: <sintesi> · effetto da Fase N" --comment-author "@sdd-orchestrator"`.
-- Migra gli artefatti già prodotti (es. un template cambiato) solo se il tech lead lo conferma.
+## 4. Hot reload (active change)
+- Before the next phase re-read the modified kit files: `CLAUDE.md` is loaded at session start, so the new rules must be re-read explicitly.
+- Log the event on the closure task: `backlog task edit <closure-task> --comment "[ORC] kit vX.Y.Z: <summary> · effective from Phase N" --comment-author "@sdd-orchestrator"`.
+- Migrate already-produced artifacts (e.g. a changed template) only if the tech lead confirms.
 
-## 5. Propagazione ad altri progetti
-Nel progetto target: `Esegui @SETUP_PROMPT.md`. Il prompt rileva `.claude/kit/VERSION` ed esegue un **upgrade** che preserva §2 Profile e §9 Override.
+## 5. Propagation to other projects
+In the target project: `Run @SETUP_PROMPT.md`. The prompt detects `.claude/kit/VERSION` and performs an **upgrade** that preserves §2 Profile and §9 Override.

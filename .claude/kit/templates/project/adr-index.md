@@ -1,4 +1,4 @@
 # 🧭 Architecture Decision Records
 
-| ADR | Titolo | Stato | Change | Data |
-|-----|--------|-------|--------|------|
+| ADR | Title | Status | Change | Date |
+|-----|-------|--------|--------|------|

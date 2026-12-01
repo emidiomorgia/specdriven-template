@@ -2,7 +2,7 @@
 
 # <Project Name>
 
-**<Tagline in una riga: cosa fa e per chi>**
+**<One-line tagline: what it does and for whom>**
 
 [![Build](https://img.shields.io/badge/build-passing-brightgreen)](#)
 [![Coverage](https://img.shields.io/badge/coverage-n%25-brightgreen)](#)
@@ -16,10 +16,10 @@
 ---
 
 ## ✨ Features
-- **<Feature>** — <valore in una riga>
+- **<Feature>** — <value in one line>
 
 ## 🧱 Tech stack
-| Layer | Tecnologia |
+| Layer | Technology |
 |-------|------------|
 | Language / Runtime | … |
 | Framework | … |
@@ -28,7 +28,7 @@
 
 ## 🚀 Quickstart
 ```bash
-# prerequisiti: …
+# prerequisites: …
 <install>
 <build>
 <test>
@@ -36,7 +36,7 @@
 ```
 
 ## 🏛️ Architecture
-<Stile architetturale in 1 riga> — dettagli in [ADR](docs/adr/).
+<Architectural style in 1 line> — details in [ADR](docs/adr/).
 ```mermaid
 flowchart LR
   A[Adapter in] --> B[Application] --> C[Domain]
@@ -45,13 +45,13 @@ flowchart LR
 
 ## 📁 Project structure
 ```text
-<tree essenziale>
+<essential tree>
 ```
 
 ## 🔁 Development workflow
-Spec-driven: ogni change segue **plan → interview → plan approval → feature branch → dev ⇄ verify → closure report → consolidate**.
-| Artefatto | Dove |
-|-----------|------|
+Spec-driven: every change follows **plan → interview → plan approval → feature branch → dev ⇄ verify → closure report → consolidate**.
+| Artifact | Where |
+|----------|-------|
 | Functional spec | [docs/FUNCTIONAL_SPEC.md](docs/FUNCTIONAL_SPEC.md) |
 | ADR | [docs/adr/](docs/adr/) |
 | Changelog | [docs/CHANGELOG.md](docs/CHANGELOG.md) |
@@ -59,7 +59,7 @@ Spec-driven: ogni change segue **plan → interview → plan approval → featur
 | Task board | `backlog board` · `backlog browser` |
 
 ## 🤝 Contributing
-Branch `feature/CHG-NNN-<slug>` · [Conventional Commits](https://www.conventionalcommits.org/) · PR verso `main` dopo approvazione della change.
+Branch `feature/CHG-NNN-<slug>` · [Conventional Commits](https://www.conventionalcommits.org/) · PR to `main` after change approval.
 
 ## 📄 License
-<SPDX> — vedi [LICENSE](LICENSE).
+<SPDX> — see [LICENSE](LICENSE).

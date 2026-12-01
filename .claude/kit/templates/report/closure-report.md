@@ -1,33 +1,33 @@
-## 🏁 CHG-NNN · <Titolo> — Report di chiusura (R<n>)
+## 🏁 CHG-NNN · <Title> — Closure report (R<n>)
 
-| Branch | Commit | Diff | Task | Iterazioni dev⇄ver |
-|--------|--------|------|------|--------------------|
-| `feature/CHG-NNN-<slug>` | `<sha> <msg>` | +A −D in F file | n/n Done | tot (max per task) |
+| Branch | Commit | Diff | Tasks | Dev⇄ver iterations |
+|--------|--------|------|-------|--------------------|
+| `feature/CHG-NNN-<slug>` | `<sha> <msg>` | +A −D in F files | n/n Done | total (max per task) |
 
-### Requisiti → evidenza
-| FR | AC | Test | Esito |
-|----|----|------|-------|
+### Requirements → evidence
+| FR | AC | Test | Result |
+|----|----|------|--------|
 | FR-NNN-1 | AC-1 | `tests/…::case` | ✓ |
 
-### Change set eseguito vs plan
-| File | Op | Simboli (firma) | Conforme |
-|------|----|-----------------|----------|
-| `src/…` | A | `X.method(...): R` | ✓ / Δ <motivo> |
+### Change set executed vs plan
+| File | Op | Symbols (signature) | Conforms |
+|------|----|---------------------|----------|
+| `src/…` | A | `X.method(...): R` | ✓ / Δ <reason> |
 
-### Guida alla review (per task)
-| Task | Concern | File set | Size reale (LOC / file) | Stima | Budget |
-|------|---------|----------|-------------------------|-------|--------|
-| TASK-x · … | … | `src/…`, `tests/…` | 210 / 4 | ~180 / 3 | ✓ / ⚠ eccezione <motivo> |
+### Review guide (per task)
+| Task | Concern | File set | Actual size (LOC / files) | Estimate | Budget |
+|------|---------|----------|---------------------------|----------|--------|
+| TASK-x · … | … | `src/…`, `tests/…` | 210 / 4 | ~180 / 3 | ✓ / ⚠ exception <reason> |
 
-Review di un task: `git diff main...HEAD -- <file set>`.
+Reviewing a task: `git diff main...HEAD -- <file set>`.
 
 ### Quality gates
 Build ✓ · Lint ✓ · Test x/y · Coverage n% (target t%) · Dependency rules ✓ · ADR ✓
 
-### Deviazioni / debito tecnico / follow-up
+### Deviations / technical debt / follow-ups
 - …
 
-### Tracciabilità
-Spec · Plan · ADR · Changelog in `docs/changes/CHG-NNN-<slug>/` · Backlog: milestone `CHG-NNN <Titolo>` (`backlog board`)
+### Traceability
+Spec · Plan · ADR · Changelog in `docs/changes/CHG-NNN-<slug>/` · Backlog: milestone `CHG-NNN <Title>` (`backlog board`)
 
-> ⚠️ Nessun merge eseguito. In attesa di approvazione del tech lead.
+> ⚠️ No merge performed. Awaiting tech lead approval.

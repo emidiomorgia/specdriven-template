@@ -1,52 +1,52 @@
 ---
 name: sdd-interview
-description: Fase 1 SDD. Intervista strutturata del tech lead (funzionale, architetturale, tecnica) tramite AskUserQuestion durante il plan mode, prima di proporre il plan. Si usa per ogni nuova richiesta di change.
+description: SDD Phase 1. Structured interview of the tech lead (functional, architectural, technical) through AskUserQuestion during plan mode, before proposing the plan. Used for every new change request.
 ---
 
 # SDD · Interview
 
-## Precondizioni
-- Plan mode attivo e Fase 0 completata: context map prodotta da `sdd-explorer` (sui progetti greenfield può essere vuota).
-- Se `CLAUDE.md §2 status: UNSET`, esegui **prima** la sezione Setup della skill `sdd-bootstrap`.
+## Preconditions
+- Plan mode active and Phase 0 completed: context map produced by `sdd-explorer` (on greenfield projects it may be empty).
+- If `CLAUDE.md §2 status: UNSET`, run the Setup section of the `sdd-bootstrap` skill **first**.
 
-## Protocollo
-1. Per ogni sezione, nell'ordine **Funzionale → Architetturale → Tecnica**:
-   - Scarta le domande la cui risposta è già nella richiesta, nel codice, nel §2 Profile, negli ADR o in `docs/FUNCTIONAL_SPEC.md`. Raccogli le assunzioni.
-   - Se la sezione non è applicabile (es. un refactor puro senza impatto funzionale), saltala e annotalo per il plan: `§<Sezione>: N/A — <motivo>`.
-   - Fai **una** chiamata `AskUserQuestion` per sezione (al massimo 4 domande). Una seconda chiamata è ammessa solo se le risposte aprono punti bloccanti.
-2. Regole per le domande:
-   - `header` è il nome della sezione abbreviato più il tema (es. `Arch·Persist`).
-   - Da 2 a 4 opzioni. L'opzione raccomandata va per prima con il suffisso `(Raccomandato)`.
-   - La `description` di ogni opzione indica il trade-off tecnico concreto: complessità, accoppiamento, costo di cambio, impatto sui test.
-   - Usa `preview` per confrontare alternative di codice, layout di package o firme.
-   - Usa `multiSelect` solo per scelte additive (es. tipi di test, NFR).
-   - Non chiedere mai cose che puoi verificare da solo.
-3. Chiusura: costruisci la **Decision Log** che confluirà nel plan (§2 del template plan).
+## Protocol
+1. For each section, in the order **Functional → Architectural → Technical**:
+   - Discard questions whose answer is already in the request, the code, the §2 Profile, the ADRs or `docs/FUNCTIONAL_SPEC.md`. Collect the assumptions.
+   - If the section is not applicable (e.g. a pure refactor with no functional impact), skip it and note it for the plan: `§<Section>: N/A — <reason>`.
+   - Make **one** `AskUserQuestion` call per section (at most 4 questions). A second call is allowed only if the answers open blocking points.
+2. Rules for the questions:
+   - `header` is the abbreviated section name plus the topic (e.g. `Arch·Persist`).
+   - 2 to 4 options. The recommended option goes first with the suffix `(Recommended)`.
+   - Each option's `description` states the concrete technical trade-off: complexity, coupling, cost of change, test impact.
+   - Use `preview` to compare code alternatives, package layouts or signatures.
+   - Use `multiSelect` only for additive choices (e.g. test types, NFRs).
+   - Never ask things you can verify yourself.
+3. Closing: build the **Decision Log** that will flow into the plan (§2 of the plan template).
 
-| Area | Decisione | Fonte (TL / codice / assunzione) | Rationale |
+| Area | Decision | Source (TL / code / assumption) | Rationale |
 
-## Question bank (seleziona solo le domande pertinenti)
+## Question bank (select only the relevant questions)
 
-**Funzionale**
-- Attori e ruoli; casi d'uso primari e secondari.
-- Regole di business e invarianti; stati e transizioni.
-- Edge case, error handling lato utente, idempotenza.
-- AC misurabili; NFR funzionali (i18n, a11y, audit).
-- Dati: entità, ciclo di vita, retention, privacy.
-- Out of scope esplicito.
+**Functional**
+- Actors and roles; primary and secondary use cases.
+- Business rules and invariants; states and transitions.
+- Edge cases, user-facing error handling, idempotency.
+- Measurable ACs; functional NFRs (i18n, a11y, audit).
+- Data: entities, lifecycle, retention, privacy.
+- Explicit out of scope.
 
-**Architetturale**
-- Collocazione nel modello: bounded context o modulo, layer coinvolti.
-- Pattern: CQRS, event-driven, saga, outbox, ports & adapters.
-- Integrazione: sync o async, contratto (REST, GraphQL, gRPC, eventi), versioning.
-- Persistenza: modello, confini transazionali, consistenza (strong o eventual), migrazioni.
-- Cross-cutting: authn/authz, osservabilità (log, metriche, trace), resilienza (retry, circuit breaker), caching.
-- Impatto su ADR esistenti: estende, sostituisce o è in conflitto.
+**Architectural**
+- Placement in the model: bounded context or module, layers involved.
+- Patterns: CQRS, event-driven, saga, outbox, ports & adapters.
+- Integration: sync or async, contract (REST, GraphQL, gRPC, events), versioning.
+- Persistence: model, transactional boundaries, consistency (strong or eventual), migrations.
+- Cross-cutting: authn/authz, observability (logs, metrics, traces), resilience (retry, circuit breaker), caching.
+- Impact on existing ADRs: extends, supersedes or conflicts.
 
-**Tecnica**
-- Librerie nuove e relativa licenza; versioni.
-- Modello di errore (exception o Result/Either); validazione.
-- Strategia di test: unit, integration, contract, e2e; fixture; test double.
-- Performance budget; concorrenza.
-- Feature flag; backward compatibility; strategia di rollout.
+**Technical**
+- New libraries and their license; versions.
+- Error model (exception or Result/Either); validation.
+- Test strategy: unit, integration, contract, e2e; fixtures; test doubles.
+- Performance budget; concurrency.
+- Feature flags; backward compatibility; rollout strategy.
 - Tooling: lint, format, codegen.

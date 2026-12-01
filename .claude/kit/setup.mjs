@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// SDD Kit · setup idempotente: git, backlog.md, scheletro docs. Non esegue commit.
-// Uso: node .claude/kit/setup.mjs   (dalla root del progetto)
+// SDD Kit · idempotent setup: git, backlog.md, docs skeleton. Does not commit.
+// Usage: node .claude/kit/setup.mjs   (from the project root)
 import { execSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync, copyFileSync } from 'node:fs';
 import { basename, dirname, join } from 'node:path';
@@ -17,7 +17,7 @@ const hasRemote = sh('git remote').length > 0;
 
 // 2. backlog.md
 if (!ok('backlog --version')) {
-  console.error('✗ Backlog.md CLI assente: npm i -g backlog.md'); process.exit(1);
+  console.error('✗ Backlog.md CLI missing: npm i -g backlog.md'); process.exit(1);
 }
 const cfg = join(root, 'backlog/config.yml');
 if (!existsSync(cfg)) {
@@ -32,7 +32,7 @@ y = y.replace(/^statuses:.*$/m, 'statuses: ["To Do", "In Progress", "In Review",
 writeFileSync(cfg, y);
 log('backlog/config.yml patched (statuses + In Review, auto_commit false)');
 
-// 3. docs skeleton (non sovrascrive)
+// 3. docs skeleton (does not overwrite)
 const files = {
   'docs/ROADMAP.md': 'ROADMAP.md',
   'docs/FUNCTIONAL_SPEC.md': 'FUNCTIONAL_SPEC.md',
@@ -57,4 +57,4 @@ const cur = existsSync(gi) ? readFileSync(gi, 'utf8') : '';
 const add = need.filter((l) => !cur.split(/\r?\n/).includes(l));
 if (add.length) { writeFileSync(gi, (cur && !cur.endsWith('\n') ? cur + '\n' : cur) + add.join('\n') + '\n'); log('.gitignore updated'); }
 
-console.log('✓ SDD kit setup completato. Prossimo passo: commit "chore: bootstrap sdd kit" su main, poi prima richiesta in plan mode.');
+console.log('✓ SDD kit setup complete. Next step: commit "chore: bootstrap sdd kit" on main, then the first request in plan mode.');

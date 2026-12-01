@@ -1,4 +1,4 @@
-# CHG-NNN · <Titolo> — Changelog
+# CHG-NNN · <Title> — Changelog
 
 ## R0 — YYYY-MM-DD
 ### Added
@@ -9,14 +9,14 @@
 - …
 ### Removed
 - …
-### Verifica
-| Check | Esito |
-|-------|-------|
+### Verification
+| Check | Result |
+|-------|--------|
 | Build | ✓ |
 | Lint | ✓ |
 | Test | x/y ✓ · coverage n% |
 | AC | n/n |
-| Conformità change set | ✓ / delta: … |
-| Iterazioni dev⇄verifier | TASK-a: 1 · TASK-b: 2 |
+| Change set conformity | ✓ / delta: … |
+| Dev⇄verifier iterations | TASK-a: 1 · TASK-b: 2 |
 
-<!-- Rework: aggiungere sezioni "## R<n> — YYYY-MM-DD" in testa con la stessa struttura -->
+<!-- Rework: add sections "## R<n> — YYYY-MM-DD" at the top with the same structure -->

@@ -1,6 +1,6 @@
 ---
 name: sdd-change-init
-description: Fase 3 SDD, subito dopo l'approvazione del plan. Crea il feature branch, la cartella docs/changes/CHG-NNN-slug (change-spec, ADR, plan, changelog), la milestone e i task backlog.md, e aggiorna la ROADMAP.
+description: SDD Phase 3, right after plan approval. Creates the feature branch, the docs/changes/CHG-NNN-slug folder (change-spec, ADR, plan, changelog), the milestone and the backlog.md tasks, and updates the ROADMAP.
 ---
 
 # SDD · Change init
@@ -9,37 +9,37 @@ description: Fase 3 SDD, subito dopo l'approvazione del plan. Crea il feature br
 ```bash
 ls docs/changes | grep -oE '^CHG-[0-9]{3}' ; git branch --list 'feature/CHG-*'
 ```
-`NNN = max + 1` (001 se vuoto). Slug kebab-case di al massimo 5 parole.
+`NNN = max + 1` (001 if empty). Kebab-case slug of at most 5 words.
 ADR: `NNNN = max(docs/adr/ADR-*, docs/changes/*/adr/ADR-*) + 1`.
 
 ## 2. Branch
-- Il working tree deve essere pulito; se non lo è, fermati e chiedi al tech lead.
-- Se il repo non ha commit: commit del kit `chore: bootstrap sdd kit` su `main`.
-- `git switch main && git switch -c feature/CHG-NNN-<slug>`. Se il tech lead ha indicato un'altra base, usa quella.
+- The working tree must be clean; if it is not, stop and ask the tech lead.
+- If the repo has no commits: kit commit `chore: bootstrap sdd kit` on `main`.
+- `git switch main && git switch -c feature/CHG-NNN-<slug>`. If the tech lead indicated another base, use that.
 
-## 3. Docs della change (delegabile a `sdd-doc-keeper`, in parallelo al §4)
+## 3. Change docs (delegable to `sdd-doc-keeper`, in parallel with §4)
 `docs/changes/CHG-NNN-<slug>/`:
 
-| File | Template | Contenuto |
-|------|----------|-----------|
-| `change-spec.md` | `templates/change/change-spec.md` | FR, NFR, AC, out of scope (dal plan §3) |
-| `adr/ADR-NNNN-<slug>.md` | `templates/change/adr.md` | uno per decisione architetturale (plan §4), stato `Proposed` |
-| `plan.md` | — | plan approvato **verbatim**, con l'header metadata del template |
-| `changelog.md` | `templates/change/changelog.md` | sezioni vuote, compilate in Fase 4 |
+| File | Template | Content |
+|------|----------|---------|
+| `change-spec.md` | `templates/change/change-spec.md` | FR, NFR, AC, out of scope (from plan §3) |
+| `adr/ADR-NNNN-<slug>.md` | `templates/change/adr.md` | one per architectural decision (plan §4), status `Proposed` |
+| `plan.md` | — | approved plan **verbatim**, with the template's metadata header |
+| `changelog.md` | `templates/change/changelog.md` | empty sections, filled in Phase 4 |
 
 ## 4. Backlog (skill `backlog-md`)
-1. `backlog milestone add "CHG-NNN <titolo>" --description "<obiettivo 1 riga> · docs/changes/CHG-NNN-<slug>/"`
-2. Un task per ogni riga del plan §7, nell'ordine topologico:
+1. `backlog milestone add "CHG-NNN <title>" --description "<1-line goal> · docs/changes/CHG-NNN-<slug>/"`
+2. One task for each row of plan §7, in topological order:
    ```bash
-   backlog task create "CHG-NNN · <task>" -m "CHG-NNN <titolo>" -l chg-NNN,<layer> --type <feature|fix|refactor|chore|docs|test> \
-     --priority <high|medium|low> -d "<scope + file set> · concern: <…> · size stim.: <LOC>/<file>" --ac "<AC-n ...>" --dep <TASK-x> \
+   backlog task create "CHG-NNN · <task>" -m "CHG-NNN <title>" -l chg-NNN,<layer> --type <feature|fix|refactor|chore|docs|test> \
+     --priority <high|medium|low> -d "<scope + file set> · concern: <…> · est. size: <LOC>/<files>" --ac "<AC-n ...>" --dep <TASK-x> \
      --ref docs/changes/CHG-NNN-<slug>/plan.md
    ```
-3. Task finale `CHG-NNN · Verifica & chiusura` con `--dep` su tutti gli altri task. Raccoglie la verifica globale, il feedback del tech lead e i round di rework.
-4. Annota nel plan (tabella §7) gli ID `TASK-x` reali.
+3. Final task `CHG-NNN · Verification & closure` with `--dep` on all the other tasks. It collects the global verification, the tech lead's feedback and the rework rounds.
+4. Record the actual `TASK-x` IDs in the plan (§7 table).
 
 ## 5. ROADMAP
-In `docs/ROADMAP.md` aggiungi o aggiorna la riga della change con stato `🔵 In progress`.
+In `docs/ROADMAP.md` add or update the change's row with status `🔵 In progress`.
 
-## 6. Nessun commit qui
-Il primo commit della change avviene al PASS globale (Fase 4), così da minimizzare i commit.
+## 6. No commit here
+The change's first commit happens at the global PASS (Phase 4), so as to minimize commits.
