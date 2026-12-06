@@ -21,9 +21,12 @@
 
 ## ✨ Features
 - **Zero comandi**: la pipeline parte da una qualunque richiesta in plan mode.
-- **Interview-first**: un'intervista strutturata (funzionale → architetturale → tecnica) tramite domande e risposte nell'IDE.
-- **Plan da tech lead**: tabella obbligatoria file → classe → metodo con firma → abstract, test plan e task in wave parallele.
-- **Task reviewabili**: ogni task rispetta un review budget (LOC, file, 1 concern) misurato dal verifier.
+- **Agnostica rispetto all'architettura**: nessuno stile, approccio di modellazione o ordine dei test predefinito; li definisce il tech lead al setup e vivono nel Project Profile.
+- **Interview-first, nessuna assunzione**: un'intervista strutturata (funzionale → architetturale → tecnica) tramite domande nell'IDE; i fatti dedotti vengono solo proposti per conferma.
+- **Design del tech lead**: il tech lead decide classi, metodi, firme, collocazione, classi e metodi di test prima del plan.
+- **Plan da tech lead**: tabella obbligatoria file → classe → metodo con firma → collocazione → abstract, test plan e task in wave parallele.
+- **Task reviewabili**: ogni task rispetta un review budget (LOC, file, 1 concern) misurato dal verifier, ed è rivisto dal tech lead appena passa.
+- **Review leggibili**: plan, design, task review e report di chiusura rientrano ciascuno in un budget di pagine.
 - **Agent paralleli**: explorer in fase di intake, developer su file set disgiunti, verifier indipendente.
 - **Tracciabilità totale**: ogni iterazione dev ⇄ verifier è registrata come commento sui task di Backlog.md.
 - **Git safe**: feature branch per change, commit minimi, **mai merge su `main`**.
@@ -34,10 +37,14 @@
 flowchart LR
   R[Richiesta<br/>plan mode] --> E[Intake<br/>sdd-explorer ×N]
   E --> I[Interview<br/>AskUserQuestion]
-  I --> P[Plan<br/>ExitPlanMode]
+  I --> DR[Design review<br/>decide il tech lead]
+  DR --> P[Plan<br/>ExitPlanMode]
   P -->|approve| C[Change init<br/>branch + docs + backlog]
   C --> D[Dev ×N ∥] <--> V[Verifier]
-  V -->|PASS globale| CL[Closure report]
+  V -->|PASS| TR[Task review<br/>tech lead]
+  TR -->|modifiche| D
+  TR -->|tutti approvati| G[Verifica globale]
+  G --> CL[Closure report<br/>verifica finale TL]
   CL -->|modifiche| D
   CL -->|approve| K[Consolidate<br/>docs · roadmap · README]
   K --> M[(merge manuale<br/>tech lead)]
@@ -47,9 +54,10 @@ flowchart LR
 |------|-------|-------|
 | Intake | — | `sdd-explorer` |
 | Interview | `sdd-interview`, `sdd-bootstrap` | main thread |
+| Design review | `sdd-design-review` | `sdd-architect`, main thread |
 | Plan | `sdd-plan-proposal` | `sdd-architect` |
 | Change init | `sdd-change-init` | `sdd-doc-keeper` |
-| Execute ⇄ Verify | `sdd-execute`, `backlog-md` | `sdd-developer`, `sdd-verifier` |
+| Execute ⇄ Verify ⇄ Task review | `sdd-execute`, `backlog-md` | `sdd-developer`, `sdd-verifier`, tech lead |
 | Closure / Rework | `sdd-closure` | — |
 | Consolidate | `sdd-consolidate` | `sdd-doc-keeper` |
 
@@ -74,9 +82,10 @@ Di norma la pipeline è automatica. Per pilotarla a mano, esegui i passi **in qu
 |------|---------|---------|--------|
 | 1 | descrivi la richiesta in plan mode | avvia la Fase 0 (intake) | — |
 | 2 | agent `sdd-explorer` (fino a 3 in parallelo, uno per area) | ricognizione read-only: file, simboli, dipendenze, test, ADR pertinenti | context map |
-| 3 | `/sdd-bootstrap` (solo se Profile `UNSET`) | intervista su stack, TDD, DDD, architettura; prepara `CHG-001-project-setup` | Project Profile |
-| 4 | `/sdd-interview` | intervista funzionale, architetturale e tecnica via `AskUserQuestion` | decision log |
-| 5 | `/sdd-plan-proposal` (opz. agent `sdd-architect`) | compone il plan: change set file → classe → metodo con firma, test plan, task in wave | plan, chiuso con `ExitPlanMode` |
+| 3 | `/sdd-bootstrap` (solo se Profile `UNSET`) | intervista di setup dettagliata funzionale, architetturale e tecnica; prepara `CHG-001-project-setup` | Project Profile |
+| 4 | `/sdd-interview` | intervista funzionale, architetturale e tecnica via `AskUserQuestion`, senza assunzioni | decision log |
+| 4b | `/sdd-design-review` (agent `sdd-architect`) | decidi classi, metodi, firme, collocazione, classi e metodi di test | design approvato |
+| 5 | `/sdd-plan-proposal` (opz. agent `sdd-architect`) | compone il plan attorno al design approvato: change set, test plan, task in wave | plan, chiuso con `ExitPlanMode` |
 
 **Approva il plan** → solo ora si esce dal plan mode.
 
@@ -84,8 +93,8 @@ Di norma la pipeline è automatica. Per pilotarla a mano, esegui i passi **in qu
 | Step | Comando | Cosa fa | Output |
 |------|---------|---------|--------|
 | 6 | `/sdd-change-init` | crea il branch `feature/CHG-NNN-<slug>` e (con `sdd-doc-keeper`) i documenti della change, la milestone e i task backlog | branch, `docs/changes/CHG-*`, task |
-| 7 | `/sdd-execute` | per wave: `sdd-developer` implementa ogni task, `sdd-verifier` lo verifica (max 3 iterazioni); poi verifica globale e commit `feat(CHG-NNN)` | codice, test, trace sul backlog |
-| 8 | `/sdd-closure` | presenta il report di chiusura e attende la tua decisione | report |
+| 7 | `/sdd-execute` | per wave: `sdd-developer` implementa ogni task, `sdd-verifier` lo verifica (max 3 iterazioni), tu lo rivedi appena passa; poi verifica globale e commit `feat(CHG-NNN)` | codice, test, trace sul backlog |
+| 8 | `/sdd-closure` | presenta il report di chiusura per la tua verifica finale e attende la tua decisione | report |
 | 8b | *(se chiedi modifiche)* `/sdd-execute` in modalità rework | corregge sullo stesso branch, commit `fix(CHG-NNN): rework R<n>`; poi torna allo step 8 | commit di rework |
 | 9 | `/sdd-consolidate` | solo dopo l'approvazione: riporta spec, ADR e changelog nei docs generali, aggiorna ROADMAP e README, chiude il backlog, commit `docs(CHG-NNN)` | docs generali |
 | 10 | merge manuale su `main` | lo fai tu: la pipeline non fa mai merge né push | — |
@@ -111,7 +120,7 @@ SETUP_PROMPT.it.md             # stesso bundle, kit in italiano
 README.it.md                  # versione italiana di questo README
 .claude/
   agents/   sdd-explorer · sdd-architect · sdd-developer · sdd-verifier · sdd-doc-keeper
-  skills/   sdd-interview · sdd-bootstrap · sdd-plan-proposal · sdd-change-init
+  skills/   sdd-interview · sdd-bootstrap · sdd-design-review · sdd-plan-proposal · sdd-change-init
             sdd-execute · sdd-closure · sdd-consolidate · backlog-md
             sdd-kit-evolve · sdd-setup-prompt
   kit/      VERSION · KIT_CHANGELOG.md · setup.mjs · build-setup-prompt.mjs

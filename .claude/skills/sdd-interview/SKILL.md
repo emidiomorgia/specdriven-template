@@ -1,6 +1,6 @@
 ---
 name: sdd-interview
-description: SDD Phase 1. Structured interview of the tech lead (functional, architectural, technical) through AskUserQuestion during plan mode, before proposing the plan. Used for every new change request.
+description: SDD Phase 1. Structured interview of the tech lead (functional, architectural, technical) through AskUserQuestion during plan mode, before the design review and the plan. Used for every new change request; never assumes.
 ---
 
 # SDD · Interview
@@ -10,22 +10,22 @@ description: SDD Phase 1. Structured interview of the tech lead (functional, arc
 - If `CLAUDE.md §2 status: UNSET`, run the Setup section of the `sdd-bootstrap` skill **first**.
 
 ## Protocol
-1. For each section, in the order **Functional → Architectural → Technical**:
-   - Discard questions whose answer is already in the request, the code, the §2 Profile, the ADRs or `docs/FUNCTIONAL_SPEC.md`. Collect the assumptions.
-   - If the section is not applicable (e.g. a pure refactor with no functional impact), skip it and note it for the plan: `§<Section>: N/A — <reason>`.
-   - Make **one** `AskUserQuestion` call per section (at most 4 questions). A second call is allowed only if the answers open blocking points.
+1. All three sections are asked for every change, in the order **Functional → Architectural → Technical**.
+   - **Never assume.** An answer already found in the request, the code, the §2 Profile, the ADRs or `docs/FUNCTIONAL_SPEC.md` becomes the first option of the question, labeled `(Confirm: <source>)`: the tech lead confirms or changes it.
+   - A section looks not applicable (e.g. a pure refactor with no functional impact)? Ask the tech lead to confirm `§<Section>: N/A — <reason>`; skip it only after confirmation.
+   - At most 4 questions per `AskUserQuestion`; add calls until no point is open.
 2. Rules for the questions:
    - `header` is the abbreviated section name plus the topic (e.g. `Arch·Persist`).
    - 2 to 4 options. The recommended option goes first with the suffix `(Recommended)`.
    - Each option's `description` states the concrete technical trade-off: complexity, coupling, cost of change, test impact.
    - Use `preview` to compare code alternatives, package layouts or signatures.
    - Use `multiSelect` only for additive choices (e.g. test types, NFRs).
-   - Never ask things you can verify yourself.
-3. Closing: build the **Decision Log** that will flow into the plan (§2 of the plan template).
+   - Options follow the Profile's `architecture` and `test_strategy`; the kit imposes no style of its own.
+3. Closing: build the **Decision Log** that will flow into the design review and the plan (§2 of the plan template). Every row has source `TL` or `TL-confirmed <code|Profile|ADR-NNNN|spec>`.
 
-| Area | Decision | Source (TL / code / assumption) | Rationale |
+| Area | Decision | Source (TL / TL-confirmed <…>) | Rationale |
 
-## Question bank (select only the relevant questions)
+## Question bank (select the relevant questions; every section is asked)
 
 **Functional**
 - Actors and roles; primary and secondary use cases.
@@ -36,17 +36,17 @@ description: SDD Phase 1. Structured interview of the tech lead (functional, arc
 - Explicit out of scope.
 
 **Architectural**
-- Placement in the model: bounded context or module, layers involved.
-- Patterns: CQRS, event-driven, saga, outbox, ports & adapters.
-- Integration: sync or async, contract (REST, GraphQL, gRPC, events), versioning.
-- Persistence: model, transactional boundaries, consistency (strong or eventual), migrations.
-- Cross-cutting: authn/authz, observability (logs, metrics, traces), resilience (retry, circuit breaker), caching.
+- Placement: which areas of `architecture.package_layout` and which `element_roles` are involved; new areas or roles.
+- Patterns the tech lead wants applied (or excluded) for this change.
+- Integration: sync or async, contract, versioning; for distributed topologies, which services are touched.
+- Persistence: model, transactional boundaries, consistency, migrations.
+- Cross-cutting: authn/authz, observability, resilience, caching.
 - Impact on existing ADRs: extends, supersedes or conflicts.
 
 **Technical**
 - New libraries and their license; versions.
-- Error model (exception or Result/Either); validation.
-- Test strategy: unit, integration, contract, e2e; fixtures; test doubles.
+- Error model and validation (confirm the Profile's or deviate).
+- Test strategy for the change: order (confirm `test_strategy.order`), types, fixtures, test doubles.
 - Performance budget; concurrency.
 - Feature flags; backward compatibility; rollout strategy.
 - Tooling: lint, format, codegen.

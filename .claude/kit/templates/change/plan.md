@@ -1,3 +1,4 @@
+<!-- Review document budget (CLAUDE.md §8): ≤ ~2 pages (~120 lines). Over budget → split the change or move detail tables to linked appendix files. -->
 # CHG-NNN · <Title> — Plan
 
 | Branch | Status | Round | Approval date | Milestone |
@@ -11,10 +12,11 @@
 | Area | Decision | Source | Rationale |
 |------|----------|--------|-----------|
 | Functional | … | TL | … |
-| Architectural | … | code/ADR-000X | … |
-| Technical | … | assumption | … |
+| Architectural | … | TL-confirmed ADR-000X | … |
+| Technical | … | TL | … |
+| Design | approved round D<k> | TL | <n elements, m tests> |
 
-N/A sections: <§ — reason>
+N/A sections (confirmed by TL): <§ — reason>
 
 ## 3. Specification (→ change-spec.md)
 | ID | Requirement | AC |
@@ -22,22 +24,22 @@ N/A sections: <§ — reason>
 | FR-NNN-1 | … | AC-1, AC-2 |
 
 ## 4. Architecture
-- Impact: <layer/bounded context/modules>
+- Impact: <areas and element roles of the Profile's architecture>
 - Proposed ADRs: `ADR-NNNN <title>` — <decision in 1 line>
 ```mermaid
 %% optional: only if it clarifies flow/dependencies
 ```
 
-## 5. Change set
-| # | File | Op | Class / Module | Method — signature | Abstract |
-|---|------|----|----------------|--------------------|----------|
-| 1 | `src/…/X.ext` | A | `X` (tactical type) | `method(a: A, b: B): Result<C, E>` | … |
-| 2 | `src/…/Y.ext` | M | `Y` | `other(...)` → new signature | … |
+## 5. Change set (TL-approved design, Phase 1b)
+| # | File | Op | Class / Module | Placement (area / role) | Method — signature | Abstract |
+|---|------|----|----------------|-------------------------|--------------------|----------|
+| 1 | `src/…/X.ext` | A | `X` | `<area>` / `<role>` | `method(a: A, b: B): R` | … |
+| 2 | `src/…/Y.ext` | M | `Y` | `<area>` / `<role>` | `other(...)` → new signature | … |
 
-## 6. Test plan
-| Test file | Case | Type | AC |
-|-----------|------|------|----|
-| `tests/…/X.test.ext` | `should_… when …` | unit | AC-1 |
+## 6. Test plan (TL-approved design, Phase 1b)
+| Test file | Test class | Test method | Element under test | Type | AC |
+|-----------|------------|-------------|--------------------|------|----|
+| `tests/…/X.test.ext` | `XTest` | `<per test_strategy.naming>` | `X.method` | unit | AC-1 |
 
 ## 7. Task breakdown (backlog)
 | Task | Backlog ID | File set | Concern | Est. size (LOC / files) | Depends on | Wave | Agent |
@@ -46,6 +48,7 @@ N/A sections: <§ — reason>
 | CHG-NNN · Verification & closure | TASK-? | — | — | — | all | — | sdd-verifier |
 
 Review budget (CLAUDE.md §7): ≤ ~400 LOC · ≤ ~10 files · 1 concern. Exceptions: <task — reason, or "none">.
+Each task is reviewed by the tech lead as soon as it passes verification; dependents start after approval.
 
 ## 8. Risks
 | Risk | Prob. | Impact | Mitigation |

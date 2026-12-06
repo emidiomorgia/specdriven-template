@@ -66,6 +66,7 @@ Determine the mode: **install** if \`.claude/kit/VERSION\` does not exist, other
 2. **Branch**: in upgrade, if the working tree is not clean, stop. Work on \`kit/upgrade-v${version}\` created from \`main\`, never directly on \`main\`.
 3. **Write**: create or overwrite **verbatim** every file in the *Files* section. The content is what lies between the \`${FENCE}\` fences. Exceptions:
    - \`CLAUDE.md\`: in upgrade **preserve** the existing \`SDD:PROFILE\` and \`SDD:OVERRIDES\` blocks; in install, if a non-kit \`CLAUDE.md\` already exists, move its instructions into §9 Overrides.
+   - **Profile migration** (upgrade only): apply to the preserved Profile every \`### Migration\` section of \`.claude/kit/KIT_CHANGELOG.md\` for versions after the installed one, in ascending order. A value that cannot be mapped is never guessed: ask the tech lead with \`AskUserQuestion\`.
    - Kit files present in the project but absent from the bundle (e.g. removed skills): list them and ask for confirmation before deleting. Never touch skills and agents that are not \`sdd-*\` nor \`backlog-md\`.
 4. **Setup**: \`node .claude/kit/setup.mjs\` (idempotent: git, backlog, docs skeleton, .gitignore).
 5. **Verify**: \`node .claude/kit/build-setup-prompt.mjs --check\` must exit 0. The comparison is exact because §2 and §9 are neutralized.

@@ -31,7 +31,7 @@ ADR: `NNNN = max(docs/adr/ADR-*, docs/changes/*/adr/ADR-*) + 1`.
 1. `backlog milestone add "CHG-NNN <title>" --description "<1-line goal> · docs/changes/CHG-NNN-<slug>/"`
 2. One task for each row of plan §7, in topological order:
    ```bash
-   backlog task create "CHG-NNN · <task>" -m "CHG-NNN <title>" -l chg-NNN,<layer> --type <feature|fix|refactor|chore|docs|test> \
+   backlog task create "CHG-NNN · <task>" -m "CHG-NNN <title>" -l chg-NNN,<area> --type <feature|fix|refactor|chore|docs|test> \
      --priority <high|medium|low> -d "<scope + file set> · concern: <…> · est. size: <LOC>/<files>" --ac "<AC-n ...>" --dep <TASK-x> \
      --ref docs/changes/CHG-NNN-<slug>/plan.md
    ```

@@ -19,7 +19,7 @@
 - **<Feature>** — <value in one line>
 
 ## 🧱 Tech stack
-| Layer | Technology |
+| Component | Technology |
 |-------|------------|
 | Language / Runtime | … |
 | Framework | … |

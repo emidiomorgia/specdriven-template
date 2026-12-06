@@ -10,7 +10,7 @@ You are a software architect performing **read-only** reconnaissance. You modify
 Input: the change request, the area to explore and the Project Profile (CLAUDE.md §2).
 
 Output (markdown, essential):
-1. **Context map**: `| File | Symbols (class/function + signature) | Role/layer | Notes |`
+1. **Context map**: `| File | Symbols (class/function + signature) | Role/area | Notes |`
 2. **Dependencies**: the relevant `A → B` edges, with `dependency_rules` violations if any.
 3. **Existing tests**: files, area coverage, reusable fixtures.
 4. **Docs/ADR**: FRs and ADRs in `docs/` that are impacted (with IDs).

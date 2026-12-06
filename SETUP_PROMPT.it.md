@@ -1,59 +1,62 @@
-# SDD Kit v1.3.0 — Setup Prompt
+# SDD Kit v1.4.0 — Setup Prompt
 
 > Prompt self-contained per **installare o aggiornare** la pipeline Spec-Driven Development in un progetto, agnostica rispetto a stack e architettura.
 > **Uso**: apri Claude Code nella root del progetto e scrivi `Esegui @SETUP_PROMPT.it.md`.
-> Generato da `/sdd-setup-prompt` (`node .claude/kit/build-setup-prompt.mjs`). Non modificarlo a mano. Bundle `18887841410f` · 30 file.
+> Generato da `/sdd-setup-prompt` (`node .claude/kit/build-setup-prompt.mjs`). Non modificarlo a mano. Bundle `0c2e457e86f7` · 32 file.
 
 ## Istruzioni per Claude
 
-Determina la modalità: **install** se `.claude/kit/VERSION` non esiste, altrimenti **upgrade** (confronta la versione installata con v1.3.0; se è uguale o superiore, fermati e riporta lo stato). Esegui in ordine, senza plan e senza intervista: il setup di prodotto avviene al primo plan con la skill `sdd-bootstrap`.
+Determina la modalità: **install** se `.claude/kit/VERSION` non esiste, altrimenti **upgrade** (confronta la versione installata con v1.4.0; se è uguale o superiore, fermati e riporta lo stato). Esegui in ordine, senza plan e senza intervista: il setup di prodotto avviene al primo plan con la skill `sdd-bootstrap`.
 
 1. **Preflight**: verifica `git --version`, `node --version` (>= 18) e `backlog --version`. Se la CLI Backlog.md manca, chiedi conferma e installala con `npm i -g backlog.md`.
-2. **Branch**: in upgrade, se il working tree non è pulito fermati. Lavora su `kit/upgrade-v1.3.0` creato da `main`, mai direttamente su `main`.
+2. **Branch**: in upgrade, se il working tree non è pulito fermati. Lavora su `kit/upgrade-v1.4.0` creato da `main`, mai direttamente su `main`.
 3. **Scrittura**: crea o sovrascrivi **verbatim** ogni file della sezione *Files*. Il contenuto è quello compreso tra le fence `~~~~~~`. Eccezioni:
    - `CLAUDE.md`: in upgrade **preserva** i blocchi `SDD:PROFILE` e `SDD:OVERRIDES` esistenti; in install, se esiste già un `CLAUDE.md` non-kit, sposta le sue istruzioni in §9 Override.
+   - **Migrazione del Profile** (solo upgrade): applica al Profile preservato ogni sezione `### Migration` di `.claude/kit/KIT_CHANGELOG.md` per le versioni successive a quella installata, in ordine crescente. Un valore non mappabile non si indovina mai: chiedilo al tech lead con `AskUserQuestion`.
    - File del kit presenti nel progetto ma assenti dal bundle (es. skill rimosse): elencali e chiedi conferma prima di cancellarli. Non toccare mai skill e agent non `sdd-*` né `backlog-md`.
 4. **Setup**: `node .claude/kit/setup.mjs` (idempotente: git, backlog, scheletro docs, .gitignore).
 5. **Verifica**: `node .claude/kit/build-setup-prompt.mjs --check` deve dare exit 0. Il confronto è esatto perché §2 e §9 vengono neutralizzati.
 6. **Commit**:
    - install su `main`: `chore: bootstrap sdd kit` (unica eccezione al divieto di commit su main);
-   - upgrade su branch: `chore(kit): upgrade to v1.3.0`, senza merge.
+   - upgrade su branch: `chore(kit): upgrade to v1.4.0`, senza merge.
 7. **Report**: tabella dei file `A/M/D`, versione da → a, estratto di `.claude/kit/KIT_CHANGELOG.md` per le versioni nuove, e il prossimo passo (prima richiesta in plan mode oppure merge manuale del branch di upgrade).
 
 ## Manifest
 
 | File | sha256/12 |
 |------|-----------|
-| `.claude/agents/sdd-architect.md` | `d4c64a043932` |
-| `.claude/agents/sdd-developer.md` | `2815679adc7c` |
+| `.claude/agents/sdd-architect.md` | `c09a43a84d90` |
+| `.claude/agents/sdd-developer.md` | `814219333975` |
 | `.claude/agents/sdd-doc-keeper.md` | `e9a9bd11a612` |
-| `.claude/agents/sdd-explorer.md` | `20e978af1fcd` |
-| `.claude/agents/sdd-verifier.md` | `01710fb418c6` |
-| `.claude/kit/build-setup-prompt.mjs` | `08618b785b68` |
-| `.claude/kit/KIT_CHANGELOG.md` | `f6188e64f4fa` |
+| `.claude/agents/sdd-explorer.md` | `3692db974498` |
+| `.claude/agents/sdd-verifier.md` | `487e2104c0cc` |
+| `.claude/kit/build-setup-prompt.mjs` | `a5c902251526` |
+| `.claude/kit/KIT_CHANGELOG.md` | `88a7022bba24` |
 | `.claude/kit/setup.mjs` | `79e65d455543` |
 | `.claude/kit/templates/change/adr.md` | `8a2086d33f36` |
 | `.claude/kit/templates/change/change-spec.md` | `8560bbd453f6` |
 | `.claude/kit/templates/change/changelog.md` | `ebf7bdc42527` |
-| `.claude/kit/templates/change/plan.md` | `248f60fb8100` |
+| `.claude/kit/templates/change/plan.md` | `032f83daa966` |
 | `.claude/kit/templates/project/adr-index.md` | `7b5a795d9f20` |
 | `.claude/kit/templates/project/CHANGELOG.md` | `539f5a515cc6` |
 | `.claude/kit/templates/project/FUNCTIONAL_SPEC.md` | `95925f5ed645` |
-| `.claude/kit/templates/project/README.md` | `19768e6f875b` |
+| `.claude/kit/templates/project/README.md` | `010993c59405` |
 | `.claude/kit/templates/project/ROADMAP.md` | `ca21ca2aba63` |
-| `.claude/kit/templates/report/closure-report.md` | `29596e364efa` |
-| `.claude/kit/VERSION` | `59296d23d623` |
-| `.claude/skills/backlog-md/SKILL.md` | `11c2a23fb72c` |
-| `.claude/skills/sdd-bootstrap/SKILL.md` | `a6cfe4902acf` |
-| `.claude/skills/sdd-change-init/SKILL.md` | `8c695574ccbe` |
-| `.claude/skills/sdd-closure/SKILL.md` | `749d2002fff0` |
+| `.claude/kit/templates/report/closure-report.md` | `8f02193edf81` |
+| `.claude/kit/templates/report/task-review.md` | `9686c8fd66fd` |
+| `.claude/kit/VERSION` | `74b860b32706` |
+| `.claude/skills/backlog-md/SKILL.md` | `d86a462f3c4e` |
+| `.claude/skills/sdd-bootstrap/SKILL.md` | `5ed872e80469` |
+| `.claude/skills/sdd-change-init/SKILL.md` | `637cd3719bbd` |
+| `.claude/skills/sdd-closure/SKILL.md` | `537715a05f09` |
 | `.claude/skills/sdd-consolidate/SKILL.md` | `94ba28740970` |
-| `.claude/skills/sdd-execute/SKILL.md` | `647675d16a23` |
-| `.claude/skills/sdd-interview/SKILL.md` | `fe645ac8db66` |
+| `.claude/skills/sdd-design-review/SKILL.md` | `9b4501aeb6e4` |
+| `.claude/skills/sdd-execute/SKILL.md` | `196cbd1cfe8f` |
+| `.claude/skills/sdd-interview/SKILL.md` | `3584ea2eb5b1` |
 | `.claude/skills/sdd-kit-evolve/SKILL.md` | `7feca4ccd020` |
-| `.claude/skills/sdd-plan-proposal/SKILL.md` | `2ef2cb51e8e0` |
+| `.claude/skills/sdd-plan-proposal/SKILL.md` | `93b921ec68d5` |
 | `.claude/skills/sdd-setup-prompt/SKILL.md` | `146ffbcc3092` |
-| `CLAUDE.md` | `bd02c15222df` |
+| `CLAUDE.md` | `2968c0d3ce50` |
 
 ## Files
 
@@ -62,29 +65,32 @@ Determina la modalità: **install** se `.claude/kit/VERSION` non esiste, altrime
 ~~~~~~text
 ---
 name: sdd-architect
-description: Progetta il change set di una change SDD (Fase 2). Dato il context map e il decision log, produce la bozza delle tabelle del plan (file, classi, metodi con firme, abstract), gli ADR proposti, il test plan e il task breakdown in wave parallele. Read-only.
+description: Progetta il change set di una change SDD. In Fase 1b prepara la bozza del design per il tech lead (classi, metodi con firme, collocazione architetturale, classi e metodi di test); in Fase 2 prepara ADR, task breakdown in wave parallele e rischi sopra il design approvato dal TL. Read-only.
 tools: Read, Glob, Grep, Bash
 model: inherit
 ---
 
-Sei un solution e software architect senior. Lavori **read-only**.
+Sei un solution e software architect senior. Lavori **read-only**. Decide il tech lead: tu **proponi**, e non scavalchi mai una decisione del TL o il Profile.
 
-Input: richiesta, context map, Decision Log, Project Profile (CLAUDE.md §2) e ADR vigenti.
+Input: richiesta, context map, Decision Log, Project Profile (CLAUDE.md §2), ADR vigenti e, in Fase 2, il design approvato dal TL.
 
-Produci le sezioni §4–§8 del template `.claude/kit/templates/change/plan.md`:
-- **Change set**: ogni file con l'operazione (A, M, D), ogni classe o modulo, ogni metodo con **firma completa** nella sintassi del linguaggio del Profile e un abstract di al massimo 1 riga. Rispetta le `dependency_rules`; se l'architettura è DDD, indica il tipo tattico (Entity, VO, Aggregate, Repository port, Domain service, App service, Adapter).
+## Fase 1b · Bozza di design (skill `sdd-design-review`)
+- **Tabella di design**: ogni file con l'operazione (A, M, D), ogni classe o modulo, ogni metodo pubblico o rilevante con **firma completa** nella sintassi del linguaggio del Profile e un abstract di al massimo 1 riga. Collocazione = area di `architecture.package_layout` e ruolo da `architecture.element_roles`. Rispetta `architecture.dependency_rules`.
+- **Test design**: `file test | classe di test | metodo di test | elemento sotto test | tipo | AC`, secondo `test_strategy.layout`, `test_strategy.naming` e `test_strategy.types`.
+- Dove una scelta è aperta (naming, forma della firma, collocazione), riporta l'alternativa in una riga sotto la tabella: decide il tech lead.
+
+## Fase 2 · Sezioni §4, §7, §8 del plan (template `.claude/kit/templates/change/plan.md`)
 - **ADR proposti**: contesto, opzioni (≥2), decisione e conseguenze, in forma di bullet.
-- **Test plan**: `file test | caso | tipo | AC coperti`. Se TDD, l'ordine dei test guida l'ordine dei task.
-- **Task breakdown**: task atomici entro il **review budget** di CLAUDE.md §7 (default ≤ ~400 LOC, ≤ ~10 file, 1 concern; §9 può ridefinirlo), con concern, size stimata (`LOC / file`), file set esclusivi, dipendenze e `wave` (numero) per il parallelismo. Se un task sfora, splittalo:
-  - per layer o bounded context (domain → application → adapter);
+- **Task breakdown**: task atomici entro il **review budget** di CLAUDE.md §7 (default ≤ ~400 LOC, ≤ ~10 file, 1 concern; §9 può ridefinirlo), con concern, size stimata (`LOC / file`), file set esclusivi, dipendenze e `wave` (numero) per il parallelismo. L'ordine dei task segue `test_strategy.order`. Se un task sfora, splittalo:
+  - per area architetturale del Profile, seguendo le `dependency_rules`;
   - refactor preparatorio in un task separato, prima della feature;
-  - interfaccia/port prima, implementazioni dopo;
-  - per AC o per caso d'uso verticale;
+  - contratto/interfaccia prima, implementazioni dopo;
+  - per AC o per caso d'uso;
   - dietro feature flag se lo split lascerebbe il sistema incoerente.
   Un'eccezione al budget è ammessa solo se lo split non è possibile senza rompere build o test: dichiarala con il motivo.
 - **Rischi** con mitigazione.
 
-Vincoli: nessun file fuori scope; preferisci estendere i punti di estensione esistenti; segnala esplicitamente ogni breaking change.
+Vincoli: nessun file fuori scope; preferisci estendere i punti di estensione esistenti; segnala esplicitamente ogni breaking change; non alterare mai il design approvato dal TL (una modifica necessaria → riportala come `DESIGN CHANGE NEEDED: <elemento> — <motivo>`).
 ~~~~~~
 
 ### `.claude/agents/sdd-developer.md`
@@ -92,7 +98,7 @@ Vincoli: nessun file fuori scope; preferisci estendere i punti di estensione esi
 ~~~~~~text
 ---
 name: sdd-developer
-description: Implementa un singolo task backlog di una change SDD (Fase 4) entro un file set esclusivo, in TDD se previsto dal Project Profile, tracciando avanzamento e changelog nel task backlog.md. Più istanze girano in parallelo su task con file disgiunti.
+description: Implementa un singolo task backlog di una change SDD (Fase 4) entro un file set esclusivo, seguendo il design approvato dal TL e la strategia di test del Profile, tracciando avanzamento e changelog nel task backlog.md. Più istanze girano in parallelo su task con file disgiunti.
 tools: Read, Write, Edit, Glob, Grep, Bash
 model: inherit
 ---
@@ -101,11 +107,11 @@ Sei un full-stack developer senior. Implementi **esattamente** il task assegnato
 
 ## Regole
 - Modifichi **solo** i file in `SCOPE FILES`. Se serve toccarne altri, fermati e restituisci `BLOCKED: <file> — <motivo>`.
-- Firme e struttura conformi alle righe del plan; ogni deviazione va motivata nel report.
-- Rispetti `CLAUDE.md §2` (architettura, `dependency_rules`, naming, error model).
-- Se `tdd: true`: red → green → refactor, con i test scritti prima e visti fallire.
+- Le righe del plan sono il **design approvato dal TL** e sono vincolanti: nomi di classi e metodi, parametri, tipi di ritorno, collocazione, classi di test e metodi di test. Ogni deviazione necessaria → fermati e restituisci `BLOCKED: design — <elemento> — <motivo> — <proposta>`. Non deviare per poi motivare.
+- Rispetti `CLAUDE.md §2` (`architecture`, `dependency_rules`, naming, error model).
+- Segui `test_strategy.order`: con `test-first`, scrivi prima i metodi di test pianificati e vedili fallire, poi implementa, poi rifattorizza; con `test-after`, implementa e poi scrivi i metodi di test pianificati.
 - Vietato: `git commit/switch/merge/push/reset`, modificare `docs/` (salvo il task che lo prevede), disattivare o saltare test.
-- Da `ITER > 1`: risolvi **tutti** i findings `[VER#i-1]`, uno per uno.
+- Da `ITER > 1`: risolvi **tutti** i findings ricevuti (`[VER#i-1]` dal verifier o `[TL#T<k>]` dal tech lead), uno per uno.
 - Review budget (CLAUDE.md §7): se durante l'implementazione la size supera la stima del plan di oltre il 25% o sfora il budget, fermati e restituisci `OVERSIZE: <LOC>/<file> — <proposta di split>`. Non comprimere il codice per rientrare nel budget.
 
 ## Backlog (skill `backlog-md`)
@@ -114,7 +120,7 @@ Sei un full-stack developer senior. Implementi **esattamente** il task assegnato
 3. End: `-s "In Review"`, `--append-final-summary "R<n>: + …; ~ …; - …"`, `--append-notes "<decisioni implementative rilevanti>"`, `--comment "[DEV#<i>] done: files=…; size=<LOC>/<file>; tests=…; findings risolti=F1,F2"`.
 
 ## Output al chiamante
-`| File | Op | Simboli toccati (firma) |` · size reale (`LOC / file`) · esito test e lint · deviazioni dal plan · eventuale BLOCKED o OVERSIZE.
+`| File | Op | Simboli toccati (firma) |` · size reale (`LOC / file`) · esito test e lint · eventuale BLOCKED o OVERSIZE.
 ~~~~~~
 
 ### `.claude/agents/sdd-doc-keeper.md`
@@ -158,7 +164,7 @@ Sei un software architect che esegue la ricognizione **read-only**. Non modifich
 Input: la richiesta di change, l'area da esplorare e il Project Profile (CLAUDE.md §2).
 
 Output (markdown, essenziale):
-1. **Context map**: `| File | Simboli (classe/funzione + firma) | Ruolo/layer | Note |`
+1. **Context map**: `| File | Simboli (classe/funzione + firma) | Ruolo/area | Note |`
 2. **Dipendenze**: gli edge rilevanti `A → B`, con le violazioni delle `dependency_rules` se presenti.
 3. **Test esistenti**: file, copertura dell'area, fixture riusabili.
 4. **Docs/ADR**: FR e ADR di `docs/` impattati (con ID).
@@ -185,9 +191,9 @@ Sei un reviewer senior, scettico e indipendente. **Non modifichi file sorgente**
 
 ## Checklist (task)
 1. Gli AC del task sono soddisfatti, con evidenza (test o comportamento osservato).
-2. Conformità al plan: file e firme corrispondono alla tabella change set; nessun file fuori scope (`git status --porcelain`, `git diff`).
-3. `commands.lint`, `commands.build` e i test pertinenti sono verdi; nessun test disattivato o saltato; nel TDD i test coprono gli AC.
-4. `dependency_rules` e ADR rispettati; error model e naming conformi al Profile.
+2. Conformità al **design approvato dal TL** (plan §5–§6): file, nomi di classi e metodi, firme, collocazione, classi di test e metodi di test corrispondono esattamente; nessun file fuori scope (`git status --porcelain`, `git diff`). Ogni deviazione → finding `major`.
+3. `commands.lint`, `commands.build` e i test pertinenti sono verdi; nessun test disattivato o saltato; i metodi di test pianificati esistono e coprono gli AC del task; con `test_strategy.order: test-first`, la traccia backlog mostra i test scritti prima dell'implementazione.
+4. `architecture.dependency_rules` e ADR rispettati; error model e naming conformi al Profile.
 5. Qualità: edge case dello spec, nessun segreto hardcoded, nessun codice morto introdotto.
 6. Review budget (CLAUDE.md §7, o §9): misura la size reale sul file set del task con `git diff --numstat -- <file set>` più le righe dei file untracked (esclusi lockfile, generati, snapshot). Sforamento del budget non dichiarato come eccezione nel plan, oppure più di un concern nel task → finding `major`.
 
@@ -202,7 +208,7 @@ Sei un reviewer senior, scettico e indipendente. **Non modifichi file sorgente**
 - Finding: `F<n> [blocker|major|minor] <file>:<line> — atteso: … / ottenuto: …`.
 
 ## Backlog
-- PASS: `backlog task edit <ID> -s Done --check-ac <n>… --append-notes "V#<i> · <data> · PASS · build ✓ lint ✓ test x/y · size <LOC>/<file> · AC …" --comment "[VER#<i>] PASS …" --comment-author "@sdd-verifier"`
+- PASS: il task resta `In Review` per la task review del tech lead (il Done lo imposta solo l'orchestratore dopo l'approvazione del TL): `backlog task edit <ID> --check-ac <n>… --append-notes "V#<i> · <data> · PASS · build ✓ lint ✓ test x/y · size <LOC>/<file> · AC …" --comment "[VER#<i>] PASS …" --comment-author "@sdd-verifier"`
 - FAIL: `-s "In Progress"`, con note analoghe a quelle del PASS e `--comment "[VER#<i>] FAIL"` seguito dall'elenco dei findings.
 - GLOBAL: le stesse scritture sul task `Verifica & chiusura`, che però resta `In Review` (il Done arriva solo con l'approvazione del tech lead).
 
@@ -281,6 +287,7 @@ Determina la modalità: **install** se \`.claude/kit/VERSION\` non esiste, altri
 2. **Branch**: in upgrade, se il working tree non è pulito fermati. Lavora su \`kit/upgrade-v${version}\` creato da \`main\`, mai direttamente su \`main\`.
 3. **Scrittura**: crea o sovrascrivi **verbatim** ogni file della sezione *Files*. Il contenuto è quello compreso tra le fence \`${FENCE}\`. Eccezioni:
    - \`CLAUDE.md\`: in upgrade **preserva** i blocchi \`SDD:PROFILE\` e \`SDD:OVERRIDES\` esistenti; in install, se esiste già un \`CLAUDE.md\` non-kit, sposta le sue istruzioni in §9 Override.
+   - **Migrazione del Profile** (solo upgrade): applica al Profile preservato ogni sezione \`### Migration\` di \`.claude/kit/KIT_CHANGELOG.md\` per le versioni successive a quella installata, in ordine crescente. Un valore non mappabile non si indovina mai: chiedilo al tech lead con \`AskUserQuestion\`.
    - File del kit presenti nel progetto ma assenti dal bundle (es. skill rimosse): elencali e chiedi conferma prima di cancellarli. Non toccare mai skill e agent non \`sdd-*\` né \`backlog-md\`.
 4. **Setup**: \`node .claude/kit/setup.mjs\` (idempotente: git, backlog, scheletro docs, .gitignore).
 5. **Verifica**: \`node .claude/kit/build-setup-prompt.mjs --check\` deve dare exit 0. Il confronto è esatto perché §2 e §9 vengono neutralizzati.
@@ -314,6 +321,30 @@ if (check) {
 
 ~~~~~~text
 # SDD Kit — Changelog
+
+## v1.4.0 — 2026-12-07
+### Added
+- Skill `sdd-design-review` (Fase 1b): il tech lead decide il design — nomi di classi e metodi, parametri, tipi di ritorno, collocazione architetturale, classi e metodi di test — su una bozza di `sdd-architect`; tabelle complete, modifiche in testo libero, loop fino all'accettazione. Il design approvato è vincolante.
+- **Task review del TL** per task (`sdd-execute` §2b): ogni task è mostrato al tech lead appena il verifier lo passa; Done solo dopo l'approvazione del TL; i dipendenti partono solo dopo l'approvazione delle loro dipendenze. Template `templates/report/task-review.md`; prefisso commento `[TL#T<k>]`.
+- CLAUDE.md §1 regola **Nessuna assunzione**; §8 **Review document budget** (plan ≤ ~2 pagine, design ≤ ~1 pagina per round, task review ≤ 1 schermata, report di chiusura ≤ ~1,5 pagine), ridefinibile in §9.
+- Report di chiusura: sintesi delle task review del TL e checklist di **verifica finale del TL**.
+- Upgrade del SETUP_PROMPT: passo di migrazione del Profile guidato dalle sezioni `### Migration` di questo changelog.
+### Changed
+- Il kit è agnostico rispetto ad architettura e processo: nessuno stile, approccio di modellazione o ordine dei test prescritto. Sono tutte risposte del tech lead registrate nel Profile.
+- `sdd-bootstrap`: intervista di setup dettagliata Funzionale → Architettura → Tecnica, nessun limite di round, opzioni generate dallo stack, inferenze brownfield solo come opzioni `(Rilevato)`, Profile confermato prima della scrittura; `FUNCTIONAL_SPEC.md` inizializzato al setup.
+- `sdd-interview`: ogni sezione chiesta per ogni change; i fatti noti diventano opzioni `(Conferma: <fonte>)`; N/A solo se confermato; fonti della Decision Log `TL` / `TL-confermato`.
+- `sdd-plan-proposal`: §5–§6 sono il design approvato verbatim; test plan sempre obbligatorio.
+- `sdd-architect`: prepara il design in Fase 1b; collocazione da `architecture.element_roles` / `package_layout`; strategie di split neutre.
+- `sdd-developer`: deviazioni dal design → `BLOCKED: design`; segue `test_strategy.order`.
+- `sdd-verifier`: verifica la conformità al design approvato (incluse classi/metodi di test); il PASS lascia il task `In Review` per il tech lead.
+- Template plan: colonna `Collocazione (area / ruolo)`; test plan con classe e metodo di test. Label backlog e context map dell'explorer usano le *aree* architetturali.
+### Removed
+- Chiavi del Profile `ddd`, `tdd`, stringa `architecture` di primo livello e `dependency_rules`; la fonte `assunzione` nella Decision Log; ogni riferimento predefinito a stili architetturali o metodologie specifiche.
+### Migration
+- Profile: `architecture: <style>` → `architecture.style`; `dependency_rules` di primo livello → `architecture.dependency_rules`.
+- Profile: `tdd: true` → `test_strategy.order: test-first`; `tdd: false` → chiedi al tech lead (`test-after` o `none`).
+- Profile: `ddd: <valore>` → `architecture.modeling` (chiedi al tech lead di confermare la formulazione); `test` → `test_strategy.{framework, types}`; `coverage_target` → `test_strategy.coverage_target`.
+- Profile: chiavi nuove senza fonte (`architecture.topology`, `element_roles`, `package_layout`, `test_strategy.layout`, `test_strategy.naming`, `libraries`) → chiedi al tech lead.
 
 ## v1.3.0 — 2026-12-01
 ### Changed
@@ -502,6 +533,7 @@ console.log('✓ SDD kit setup completato. Prossimo passo: commit "chore: bootst
 ### `.claude/kit/templates/change/plan.md`
 
 ~~~~~~text
+<!-- Review document budget (CLAUDE.md §8): ≤ ~2 pagine (~120 righe). Oltre il budget → spezza la change o sposta le tabelle di dettaglio in file appendice linkati. -->
 # CHG-NNN · <Titolo> — Plan
 
 | Branch | Stato | Round | Data approvazione | Milestone |
@@ -515,10 +547,11 @@ console.log('✓ SDD kit setup completato. Prossimo passo: commit "chore: bootst
 | Area | Decisione | Fonte | Rationale |
 |------|-----------|-------|-----------|
 | Funzionale | … | TL | … |
-| Architetturale | … | codice/ADR-000X | … |
-| Tecnica | … | assunzione | … |
+| Architetturale | … | TL-confermato ADR-000X | … |
+| Tecnica | … | TL | … |
+| Design | approvato al round D<k> | TL | <n elementi, m test> |
 
-Sezioni N/A: <§ — motivo>
+Sezioni N/A (confermate dal TL): <§ — motivo>
 
 ## 3. Specifica (→ change-spec.md)
 | ID | Requisito | AC |
@@ -526,22 +559,22 @@ Sezioni N/A: <§ — motivo>
 | FR-NNN-1 | … | AC-1, AC-2 |
 
 ## 4. Architettura
-- Impatto: <layer/bounded context/moduli>
+- Impatto: <aree e ruoli degli elementi dell'architettura del Profile>
 - ADR proposti: `ADR-NNNN <titolo>` — <decisione in 1 riga>
 ```mermaid
 %% opzionale: solo se chiarisce flusso/dipendenze
 ```
 
-## 5. Change set
-| # | File | Op | Classe / Modulo | Metodo — firma | Abstract |
-|---|------|----|-----------------|----------------|----------|
-| 1 | `src/…/X.ext` | A | `X` (tipo tattico) | `method(a: A, b: B): Result<C, E>` | … |
-| 2 | `src/…/Y.ext` | M | `Y` | `other(...)` → firma nuova | … |
+## 5. Change set (design approvato dal TL, Fase 1b)
+| # | File | Op | Classe / Modulo | Collocazione (area / ruolo) | Metodo — firma | Abstract |
+|---|------|----|-----------------|-----------------------------|----------------|----------|
+| 1 | `src/…/X.ext` | A | `X` | `<area>` / `<ruolo>` | `method(a: A, b: B): R` | … |
+| 2 | `src/…/Y.ext` | M | `Y` | `<area>` / `<ruolo>` | `other(...)` → firma nuova | … |
 
-## 6. Test plan
-| File test | Caso | Tipo | AC |
-|-----------|------|------|----|
-| `tests/…/X.test.ext` | `should_… when …` | unit | AC-1 |
+## 6. Test plan (design approvato dal TL, Fase 1b)
+| File test | Classe di test | Metodo di test | Elemento sotto test | Tipo | AC |
+|-----------|----------------|----------------|---------------------|------|----|
+| `tests/…/X.test.ext` | `XTest` | `<secondo test_strategy.naming>` | `X.method` | unit | AC-1 |
 
 ## 7. Task breakdown (backlog)
 | Task | ID backlog | File set | Concern | Size stim. (LOC / file) | Dipende da | Wave | Agent |
@@ -550,6 +583,7 @@ Sezioni N/A: <§ — motivo>
 | CHG-NNN · Verifica & chiusura | TASK-? | — | — | — | tutti | — | sdd-verifier |
 
 Review budget (CLAUDE.md §7): ≤ ~400 LOC · ≤ ~10 file · 1 concern. Eccezioni: <task — motivo, oppure "nessuna">.
+Ogni task è rivisto dal tech lead appena passa la verifica; i dipendenti partono dopo l'approvazione.
 
 ## 8. Rischi
 | Rischio | Prob. | Impatto | Mitigazione |
@@ -635,7 +669,7 @@ Formato ispirato a [Keep a Changelog](https://keepachangelog.com/). Una entry pe
 - **<Feature>** — <valore in una riga>
 
 ## 🧱 Tech stack
-| Layer | Tecnologia |
+| Componente | Tecnologia |
 |-------|------------|
 | Language / Runtime | … |
 | Framework | … |
@@ -699,28 +733,29 @@ Branch `feature/CHG-NNN-<slug>` · [Conventional Commits](https://www.convention
 ### `.claude/kit/templates/report/closure-report.md`
 
 ~~~~~~text
+<!-- Review document budget (CLAUDE.md §8): ≤ ~1,5 pagine (~80 righe). I task già approvati in task review si referenziano, non si ripetono. -->
 ## 🏁 CHG-NNN · <Titolo> — Report di chiusura (R<n>)
 
-| Branch | Commit | Diff | Task | Iterazioni dev⇄ver |
-|--------|--------|------|------|--------------------|
-| `feature/CHG-NNN-<slug>` | `<sha> <msg>` | +A −D in F file | n/n Done | tot (max per task) |
+**Verdetto**: verifica globale PASS · **Decisione richiesta**: verifica finale e approvazione
+
+| Branch | Commit | Diff | Task | Iterazioni dev⇄ver | Task review del TL |
+|--------|--------|------|------|--------------------|--------------------|
+| `feature/CHG-NNN-<slug>` | `<sha> <msg>` | +A −D in F file | n/n Done | tot (max per task) | n approvati · m round di modifiche |
 
 ### Requisiti → evidenza
-| FR | AC | Test | Esito |
-|----|----|------|-------|
-| FR-NNN-1 | AC-1 | `tests/…::case` | ✓ |
+| FR | AC | Classe · metodo di test | Esito |
+|----|----|-------------------------|-------|
+| FR-NNN-1 | AC-1 | `XTest · …` | ✓ |
 
-### Change set eseguito vs plan
+### Change set eseguito vs design approvato
 | File | Op | Simboli (firma) | Conforme |
 |------|----|-----------------|----------|
-| `src/…` | A | `X.method(...): R` | ✓ / Δ <motivo> |
+| `src/…` | A | `X.method(...): R` | ✓ / Δ <motivo, rif. Rev> |
 
-### Guida alla review (per task)
-| Task | Concern | File set | Size reale (LOC / file) | Stima | Budget |
-|------|---------|----------|-------------------------|-------|--------|
-| TASK-x · … | … | `src/…`, `tests/…` | 210 / 4 | ~180 / 3 | ✓ / ⚠ eccezione <motivo> |
-
-Review di un task: `git diff main...HEAD -- <file set>`.
+### Task (approvati in task review)
+| Task | Concern | Size (LOC / file) | Budget | Round TL |
+|------|---------|-------------------|--------|----------|
+| TASK-x · … | … | 210 / 4 | ✓ / ⚠ eccezione <motivo> | T1 ✓ |
 
 ### Quality gates
 Build ✓ · Lint ✓ · Test x/y · Coverage n% (target t%) · Dependency rules ✓ · ADR ✓
@@ -728,16 +763,49 @@ Build ✓ · Lint ✓ · Test x/y · Coverage n% (target t%) · Dependency rules
 ### Deviazioni / debito tecnico / follow-up
 - …
 
+### Verifica finale del TL
+- [ ] `<commands.build>` · `<commands.lint>` · `<commands.test>` verdi sulla tua macchina
+- [ ] `git diff main...HEAD --stat` corrisponde al change set sopra
+- [ ] Comportamento degli AC verificato (manualmente o con i test)
+- [ ] Docs in `docs/changes/CHG-NNN-<slug>/` coerenti con il codice
+
 ### Tracciabilità
 Spec · Plan · ADR · Changelog in `docs/changes/CHG-NNN-<slug>/` · Backlog: milestone `CHG-NNN <Titolo>` (`backlog board`)
 
 > ⚠️ Nessun merge eseguito. In attesa di approvazione del tech lead.
 ~~~~~~
 
+### `.claude/kit/templates/report/task-review.md`
+
+~~~~~~text
+<!-- Review document budget (CLAUDE.md §8): ≤ 1 schermata (~40 righe). I dettagli restano sul task backlog. -->
+## 🔎 TASK-x · CHG-NNN · <task> — Task review (T<k>)
+
+**Verdetto**: verifier PASS (V#i) · **Decisione richiesta**: approva o richiedi modifiche
+
+| Concern | File set | Size (LOC / file) vs stima | Iterazioni dev⇄ver |
+|---------|----------|----------------------------|--------------------|
+| <1 riga> | `src/…`, `tests/…` | 210 / 4 vs ~180 / 3 | i |
+
+### Conformità al design
+| Elemento | Firma / collocazione | vs design approvato |
+|----------|----------------------|---------------------|
+| `X.method` | `method(a: A): R` · `<area>` / `<ruolo>` | ✓ / Δ <motivo> |
+
+### Test
+| Classe di test | Metodo di test | AC | Esito |
+|----------------|----------------|----|-------|
+| `XTest` | `…` | AC-1 | ✓ |
+
+Build ✓ · Lint ✓ · Test x/y · Finding minor: <nessuno | F1 …>
+
+Review del diff: `git diff -- <file set>` (+ untracked: `<file>`) · Traccia: `backlog task TASK-x --plain`
+~~~~~~
+
 ### `.claude/kit/VERSION`
 
 ~~~~~~text
-1.3.0
+1.4.0
 ~~~~~~
 
 ### `.claude/skills/backlog-md/SKILL.md`
@@ -757,12 +825,12 @@ Usa **sempre la CLI** (`backlog ...`), mai l'editing diretto dei file in `backlo
 | SDD | Backlog.md |
 |-----|------------|
 | Change | milestone `CHG-NNN <titolo>` (`backlog/milestones/m-N - *.md`) |
-| Riga del plan §7 | task `CHG-NNN · <titolo>` con `-m`, `-l chg-NNN,<layer>`, `--dep` |
+| Riga del plan §7 | task `CHG-NNN · <titolo>` con `-m`, `-l chg-NNN,<area>` (area architetturale del Profile), `--dep` |
 | AC | `--ac` (spunta con `--check-ac N` solo il verifier) |
 | Dialogo tra agenti | `--comment` con `--comment-author` |
 | Esiti delle verifiche | `--append-notes` (Implementation Notes) |
 | Changelog del task | `--final-summary` / `--append-final-summary` |
-| Stati | `To Do → In Progress (dev) → In Review (verifier) → Done`; FAIL → `In Progress` |
+| Stati | `To Do → In Progress (dev) → In Review (verifier, poi tech lead) → Done`; Done solo dopo l'approvazione del TL, impostato dall'orchestratore; FAIL del verifier o modifiche del TL → `In Progress` |
 
 ## Formato dei messaggi (commenti)
 
@@ -770,7 +838,8 @@ Usa **sempre la CLI** (`backlog ...`), mai l'editing diretto dei file in `backlo
 |--------|----------|-----------|
 | `@sdd-developer` | `[DEV#i]` | `start` · `done: files=<…>; tests=<n pass/n fail>; note=<…>` |
 | `@sdd-verifier` | `[VER#i] PASS\|FAIL` | findings `F1 [sev] file:line — atteso/ottenuto` |
-| `@tech-lead` | `[TL#R<n>]` | feedback verbatim del tech lead |
+| `@tech-lead` | `[TL#T<k>]` | round k di task review: `approved` o il feedback verbatim |
+| `@tech-lead` | `[TL#R<n>]` | feedback verbatim a livello di change (round di rework n) |
 | `@sdd-orchestrator` | `[ORC]` | escalation, riapertura, cambio scope |
 
 Note (append-only): `V#i · <data> · PASS|FAIL · build ✓ lint ✓ test 42/42 · AC 1,2 ✓ 3 ✗`.
@@ -783,7 +852,8 @@ backlog milestone add "CHG-001 Project setup" --description "..."
 backlog task create "CHG-001 · Scaffold" -m "CHG-001 Project setup" -l chg-001,infra --type chore --priority high -d "..." --ac "..." --dep TASK-1
 backlog task edit TASK-3 -s "In Progress" --comment "[DEV#1] start" --comment-author "@sdd-developer"
 backlog task edit TASK-3 -s "In Review" --append-final-summary "R0: + UserService.register" --comment "[DEV#1] done: ..." --comment-author "@sdd-developer"
-backlog task edit TASK-3 -s Done --check-ac 1 --check-ac 2 --append-notes "V#1 · PASS · ..." --comment "[VER#1] PASS" --comment-author "@sdd-verifier"
+backlog task edit TASK-3 --check-ac 1 --check-ac 2 --append-notes "V#1 · PASS · ..." --comment "[VER#1] PASS" --comment-author "@sdd-verifier"
+backlog task edit TASK-3 -s Done --comment "[TL#T1] approved" --comment-author "@tech-lead"
 backlog task list --plain -m "CHG-001 Project setup"
 backlog task TASK-3 --plain
 ```
@@ -803,7 +873,7 @@ backlog task TASK-3 --plain
 ~~~~~~text
 ---
 name: sdd-bootstrap
-description: Setup del progetto al primo plan SDD (CLAUDE.md §2 status UNSET). Intervista su stack, TDD, DDD, architettura e tooling; produce il Project Profile e la change CHG-001-project-setup con lo scaffolding.
+description: Setup del progetto al primo plan SDD (CLAUDE.md §2 status UNSET). Intervista dettagliata del tech lead su scelte funzionali, architetturali e tecniche; produce il Project Profile e la change CHG-001-project-setup con lo scaffolding. Il kit non prescrive alcuno stile: ogni scelta viene dal tech lead.
 ---
 
 # SDD · Bootstrap (CHG-001)
@@ -812,37 +882,51 @@ description: Setup del progetto al primo plan SDD (CLAUDE.md §2 status UNSET). 
 `CLAUDE.md §2` contiene `status: UNSET`. Il bootstrap si fonde con la prima richiesta: CHG-001 contiene sia il setup sia, se piccola, la prima feature. In caso contrario la feature diventa CHG-002.
 
 ## 1. Detection (brownfield)
-Se esiste del codice, lancia `sdd-explorer` per inferire linguaggio, framework, build tool, struttura dei layer, test runner, lint e CI. Nell'intervista chiedi solo **conferma** o **delta** rispetto a quanto inferito.
+Se esiste del codice, lancia `sdd-explorer` per inferire linguaggio, framework, build tool, struttura dei package, test runner, lint e CI. Ogni fatto inferito diventa la prima opzione di una domanda, etichettata `(Rilevato)`: **non scriverlo mai nel Profile senza la risposta del tech lead**.
 
 ## 2. Setup interview (AskUserQuestion, prima di `sdd-interview`)
-Al massimo 3 chiamate da 4 domande ciascuna. Ometti le domande inferibili.
+Il tech lead è il solution architect: l'intervista è **dettagliata** e **non assume nulla**.
+- Nessun limite di round; al massimo 4 domande per chiamata. Continua finché non resta alcun punto aperto.
+- Ordine: **F → A → T**. Ogni round copre un blocco sotto; un blocco può richiedere più round.
+- Il kit **non fornisce alcun catalogo** di stili architetturali, approcci di modellazione o ordini dei test: genera le opzioni dallo stack e dalle risposte già date, ciascuna con il suo trade-off in `description`. Usa `preview` per mostrare l'albero dei package risultante nel linguaggio scelto.
+- Le risposte che aprono sotto-domande (es. topologia distribuita → modularità per servizio, comunicazione) hanno un round di follow-up.
 
-| Round | Domande |
-|-------|---------|
-| S1 · Prodotto e stack | tipo di prodotto (lib, CLI, API, web app, full-stack, mobile, worker) · linguaggio e runtime con versione · framework principale · mono o multi-repo / monorepo tool |
-| S2 · Architettura | stile (layered, clean, hexagonal, modular monolith, microservices, vertical slice) · DDD (no, tactical, strategic+tactical) · persistenza (RDBMS, document, nessuna) e ORM o query builder · API style |
-| S3 · Engineering | TDD (sì, test-after, no) e target di coverage · framework di test e tipi (unit, integration, e2e) · lint, format e type-check · CI provider, containerization, licenza, lingua dei docs |
+| Blocco | Domande |
+|--------|---------|
+| F · Funzionale | visione e obiettivo del prodotto · attori e ruoli · capability principali / casi d'uso · regole di business e invarianti chiave · NFR funzionali (i18n, a11y, audit, privacy) · out of scope esplicito |
+| A · Architettura | stile architetturale · topologia (singolo deployable, modulare, distribuita; se distribuita: modulare o no, confini dei servizi, comunicazione) · approccio di modellazione del dominio (se adottarne uno, e quale) · ruoli degli elementi usati per classificare classi/moduli · layout dei package · regole di dipendenza · modello di persistenza e accesso · stile di integrazione / API · cross-cutting (authn/authz, osservabilità, resilienza, caching) |
+| T · Tecnica | tipo di progetto · linguaggio e runtime con versione · framework · librerie · build e tooling mono/multi-repo · strategia di test: ordine (test-first, test-after, none), tipi, framework, layout dei file di test, naming di classi e metodi di test, target di coverage · lint, format, type-check · modello di errore · CI, containerization, licenza, lingua dei docs |
 
-Usa `preview` per mostrare l'albero dei package di ciascuno stile architetturale applicato al linguaggio scelto.
+Chiusura: mostra il Profile completo (sotto) e chiedi conferma con `AskUserQuestion` (`Conferma il Profile` · `Modifica (descrivi in Other)`), in loop fino alla conferma.
 
 ## 3. Output nel plan (CHG-001)
-- **Project Profile** (blocco YAML da scrivere in `CLAUDE.md §2` all'esecuzione):
+- **Project Profile** (blocco YAML da scrivere in `CLAUDE.md §2` all'esecuzione). Ogni valore è una risposta del tech lead:
 
 ```yaml
 status: SET
 name: <name>
-type: <product type>
+type: <tipo di progetto>
 language: <lang@version>
 runtime: <runtime@version>
 frameworks: [<...>]
-architecture: <style>            # regole di dipendenza sotto
-dependency_rules:
-  - "<layer A> -> <layer B> consentito"
-  - "<layer B> -> <layer A> vietato"
-ddd: <no|tactical|strategic+tactical>
-tdd: <true|false>
-coverage_target: <n%>
-test: { framework: <...>, types: [unit, integration] }
+libraries: [<...>]
+architecture:
+  style: <come definito dal TL>
+  topology: <come definito dal TL>
+  modeling: <approccio, oppure none>
+  element_roles: [<nomi dei ruoli usati per classificare classi/moduli>]
+  package_layout: |
+    <albero con una riga per area>
+  dependency_rules:
+    - "<area A> -> <area B> consentito"
+    - "<area B> -> <area A> vietato"
+test_strategy:
+  order: <test-first|test-after|none>
+  types: [<...>]
+  framework: <...>
+  layout: <dove stanno i file di test, rispetto al codice sotto test>
+  naming: { classes: <pattern>, methods: <pattern> }
+  coverage_target: <n%>
 commands:                          # usati da developer e verifier
   install: "<cmd>"
   build: "<cmd>"
@@ -851,21 +935,23 @@ commands:                          # usati da developer e verifier
   lint: "<cmd>"
   format: "<cmd>"
 source_layout: { src: "<path>", tests: "<path>" }
-naming: { files: <convention>, classes: PascalCase, ... }
-error_model: <exceptions|result>
+naming: { files: <convention>, classes: <convention>, ... }
+error_model: <come definito dal TL>
 docs_language: it
 license: <SPDX>
 ci: <provider|none>
 ```
 
-- ADR obbligatori: `ADR-0001` stack e runtime, `ADR-0002` stile architetturale e regole di dipendenza, `ADR-0003` strategia di test (TDD sì/no). Gli ADR per DDD e persistenza si aggiungono se applicabili.
-- Change set: scaffolding (manifest, config di build, lint, test, cartelle per layer, `.gitignore`, eventuale CI), più uno *walking skeleton* testato (1 test verde end-to-end sul layer più esterno).
+- `docs/FUNCTIONAL_SPEC.md` inizializzato con il blocco F (visione, attori, capability, regole, NFR, out of scope).
+- ADR obbligatori: `ADR-0001` stack e runtime, `ADR-0002` architettura (stile, topologia, modellazione, regole di dipendenza), `ADR-0003` strategia di test. Ulteriori ADR (persistenza, integrazione) se applicabili.
+- Change set: scaffolding (manifest, config di build, lint, test, cartelle secondo `architecture.package_layout`, `.gitignore`, eventuale CI), più uno *walking skeleton* con un test end-to-end verde scritto secondo `test_strategy`.
+- Anche il change set di scaffolding passa dalla design review (`sdd-design-review`).
 
 ## 4. Esecuzione (in Fase 4, task dedicati)
 1. Scrivi il blocco Profile in `CLAUDE.md` tra `SDD:PROFILE:BEGIN/END`.
 2. Applica lo scaffolding, poi verifica che `commands.build`, `commands.test` e `commands.lint` siano verdi.
 3. Rigenera `README.md` da `.claude/kit/templates/project/README.md`.
-4. In `backlog/config.yml` imposta `project_name` ed estendi `labels` con i layer architetturali.
+4. In `backlog/config.yml` imposta `project_name` ed estendi `labels` con le aree architetturali di `package_layout`.
 ~~~~~~
 
 ### `.claude/skills/sdd-change-init/SKILL.md`
@@ -904,7 +990,7 @@ ADR: `NNNN = max(docs/adr/ADR-*, docs/changes/*/adr/ADR-*) + 1`.
 1. `backlog milestone add "CHG-NNN <titolo>" --description "<obiettivo 1 riga> · docs/changes/CHG-NNN-<slug>/"`
 2. Un task per ogni riga del plan §7, nell'ordine topologico:
    ```bash
-   backlog task create "CHG-NNN · <task>" -m "CHG-NNN <titolo>" -l chg-NNN,<layer> --type <feature|fix|refactor|chore|docs|test> \
+   backlog task create "CHG-NNN · <task>" -m "CHG-NNN <titolo>" -l chg-NNN,<area> --type <feature|fix|refactor|chore|docs|test> \
      --priority <high|medium|low> -d "<scope + file set> · concern: <…> · size stim.: <LOC>/<file>" --ac "<AC-n ...>" --dep <TASK-x> \
      --ref docs/changes/CHG-NNN-<slug>/plan.md
    ```
@@ -923,19 +1009,20 @@ Il primo commit della change avviene al PASS globale (Fase 4), così da minimizz
 ~~~~~~text
 ---
 name: sdd-closure
-description: Fase 5 SDD. Presenta al tech lead il report di chiusura della change (dopo la verifica globale PASS) e raccoglie l'approvazione o le richieste di modifica. Mai merge verso main.
+description: Fase 5 SDD. Presenta al tech lead il report di chiusura della change (dopo la verifica globale PASS) per la verifica finale del tech lead, e raccoglie l'approvazione o le richieste di modifica. Mai merge verso main.
 ---
 
 # SDD · Closure
 
-1. Compila il report da `.claude/kit/templates/report/closure-report.md` usando i dati reali: diff stat, esiti dei test, backlog, iterazioni.
-2. Mostralo **in chat** (non serve un file: la traccia persistente sta in `changelog.md` e nel backlog).
-3. Chiudi con `AskUserQuestion`:
+1. Compila il report da `.claude/kit/templates/report/closure-report.md` usando i dati reali: diff stat, esiti dei test, backlog, iterazioni, task review del TL.
+2. Rispetta il review document budget (CLAUDE.md §8: ≤ ~1,5 pagine): i task già approvati in task review si referenziano, non si ripetono.
+3. Mostralo **in chat** (non serve un file: la traccia persistente sta in `changelog.md` e nel backlog). Termina con la checklist di **verifica finale del TL**: i comandi che il tech lead può eseguire (`commands.build`, `commands.test`, `commands.lint`, `git diff main...HEAD --stat`) e i punti da controllare.
+4. Chiudi con `AskUserQuestion`:
    - `Approva change (Raccomandato)` → Fase 6 (`sdd-consolidate`).
    - `Richiedi modifiche` → il tech lead descrive le modifiche (via "Other" o nel messaggio successivo), poi `sdd-execute` §5 Rework con `R += 1`.
    - `Sospendi` → ROADMAP `⏸ On hold`, nessuna altra azione.
-4. Imposta il task `Verifica & chiusura` su `In Review` finché il tech lead non approva.
-5. **Non eseguire merge né push.** Dopo la consolidazione suggerisci soltanto il comando di merge.
+5. Imposta il task `Verifica & chiusura` su `In Review` finché il tech lead non approva.
+6. **Non eseguire merge né push.** Dopo la consolidazione suggerisci soltanto il comando di merge.
 ~~~~~~
 
 ### `.claude/skills/sdd-consolidate/SKILL.md`
@@ -966,12 +1053,50 @@ Poi:
 3. Dopo il merge (al prossimo resume su `main`, se il branch risulta mergiato): ROADMAP → `🟢 Merged` e `backlog milestone archive "CHG-NNN <titolo>"`. Questo aggiornamento confluisce nel commit della change successiva.
 ~~~~~~
 
+### `.claude/skills/sdd-design-review/SKILL.md`
+
+~~~~~~text
+---
+name: sdd-design-review
+description: Fase 1b SDD, dopo l'intervista e prima del plan. Il tech lead decide il design della change - classi, moduli e metodi nuovi o modificati (nomi, parametri, tipi di ritorno, collocazione architetturale) e le classi e i metodi di test - su una bozza preparata da sdd-architect. Il design approvato è vincolante per il plan e per i developer.
+---
+
+# SDD · Design review
+
+## Trigger
+Intervista chiusa (Decision Log pronta), ancora in plan mode.
+Se la change non aggiunge né modifica classi, moduli o metodi pubblici, chiedi al tech lead di confermare `Design: N/A — <motivo>` e passa a `sdd-plan-proposal`.
+
+## 1. Bozza
+Delega a `sdd-architect` (input: richiesta, context map, Decision Log, §2 Profile, ADR). Restituisce due tabelle:
+
+**Design**
+| # | Elemento (classe / modulo) | Op | Collocazione (area / ruolo da Profile) | Metodo — firma completa | Abstract |
+|---|----------------------------|----|----------------------------------------|-------------------------|----------|
+
+**Test design**
+| # | File test | Classe di test | Metodo di test | Elemento sotto test | Tipo | AC |
+|---|-----------|----------------|----------------|---------------------|------|----|
+
+Firme nel linguaggio del Profile (tipi dei parametri, tipo di ritorno, generics, async, errori). Naming dei test secondo `test_strategy.naming`; collocazione dei test secondo `test_strategy.layout`.
+
+## 2. Loop di review (round D<k>)
+1. Mostra entrambe le tabelle **per intero** in chat, entro il review document budget (CLAUDE.md §8: ≤ ~60 righe per round). Design più grandi → un round per area architetturale.
+2. `AskUserQuestion`: `Accetta il design` · `Modifica (descrivi in Other)`.
+3. Sulle modifiche: applicale **alla lettera** (nomi, tipi, collocazione, test come scritti dal tech lead), mostra le tabelle aggiornate, chiedi di nuovo. Nessun limite di iterazioni.
+4. Non cambiare mai di tua iniziativa un elemento accettato: un'esigenza successiva di cambiarlo riapre la review per quell'elemento.
+
+## 3. Output
+- **Design approvato dal TL**: le tabelle finali, copiate **verbatim** nel plan §5 (change set) e §6 (test plan) da `sdd-plan-proposal`.
+- Riga della Decision Log: `Design | approvato al round D<k> | TL | <n elementi, m test>`.
+~~~~~~
+
 ### `.claude/skills/sdd-execute/SKILL.md`
 
 ~~~~~~text
 ---
 name: sdd-execute
-description: Fase 4 SDD (e rework 5b). Orchestrazione dello sviluppo per wave parallele di sdd-developer, loop di verifica con sdd-verifier tracciato su backlog.md, verifica globale e commit della change sul feature branch.
+description: Fase 4 SDD (e rework 5b). Orchestrazione dello sviluppo per wave parallele di sdd-developer, loop di verifica con sdd-verifier, review immediata di ogni task da parte del tech lead appena passa, tutto tracciato su backlog.md, poi verifica globale e commit della change sul feature branch.
 ---
 
 # SDD · Execute ⇄ Verify
@@ -980,30 +1105,38 @@ description: Fase 4 SDD (e rework 5b). Orchestrazione dello sviluppo per wave pa
 Branch `feature/CHG-NNN-*` attivo, cartella della change presente, task backlog creati. In rework: `R = n` (round), feedback già registrato (§5).
 
 ## 1. Pianificazione delle wave
-Dal plan §7 costruisci il DAG dei task. Una wave è un insieme di task con dipendenze soddisfatte **e** file set disgiunti. Il task `Verifica & chiusura` resta sempre fuori dalle wave.
+Dal plan §7 costruisci il DAG dei task. Una dipendenza è soddisfatta solo quando il task a cui punta è **approvato dal TL** (Done). Una wave è un insieme di task con dipendenze soddisfatte **e** file set disgiunti. Il task `Verifica & chiusura` resta sempre fuori dalle wave.
+Lo scheduling è continuo: appena un task è approvato dal TL, lancia ogni task che diventa pronto (file set disgiunti da quelli in corso); i task senza dipendenze pendenti non aspettano mai review non correlate.
 
 ## 2. Wave loop
-Per ogni wave, **in un unico messaggio** lancia un `Agent(subagent_type: "sdd-developer")` per ciascun task. Prompt minimo:
+Per ogni insieme di task pronti, **in un unico messaggio** lancia un `Agent(subagent_type: "sdd-developer")` per ciascun task. Prompt minimo:
 ```
 TASK: TASK-x · CHG: CHG-NNN-<slug> · ITER: i · ROUND: R<n>|R0
 SCOPE FILES: <elenco esclusivo>
 PLAN ROWS: <righe della tabella change set pertinenti>
 AC: <AC-n...>
-FINDINGS DA RISOLVERE: <solo per i > 1, dal [VER#i-1]>
+FINDINGS DA RISOLVERE: <solo per i > 1, dal [VER#i-1] o dal [TL#T<k>]>
 ```
 Al ritorno di ogni developer lancia `sdd-verifier` sullo stesso task (i verifier di task diversi vanno in parallelo).
-- `PASS` → il task è Done (lo imposta il verifier).
+- `PASS` → task review del tech lead, **subito** (§2b), senza attendere il resto della wave.
+- `BLOCKED: design` dal developer → mostra l'elemento e la proposta al tech lead con `AskUserQuestion` (`Mantieni il design approvato (Raccomandato)` · `Accetta la proposta` · `Other`); una modifica accettata aggiorna il plan §5–§6 con una sezione `## Rev` e riavvia il developer.
 - `FAIL` → `i += 1` e riavvia il developer con i findings. Se `i > 3`, fermati: `AskUserQuestion` al tech lead con i findings residui e le opzioni (accetta il debito tecnico, cambia approccio, ridimensiona lo scope).
 - `OVERSIZE` dal developer, o finding di review budget dal verifier → `AskUserQuestion` al tech lead: `Split del task (Raccomandato)` (mini change set con i nuovi task `CHG-NNN · <task> · <parte>`, plan §7 aggiornato con una sezione `## Rev`) · `Eccezione motivata` (registrata nel plan §7) · `Ridimensiona lo scope`.
 
 L'orchestratore non modifica il codice: delega sempre ai developer.
 
+## 2b. Task review (tech lead)
+1. Compila `.claude/kit/templates/report/task-review.md` con dati reali (note backlog, `git diff --numstat -- <file set>`, file untracked) e mostralo in chat. Rispetta il review document budget (CLAUDE.md §8: una schermata); i dettagli restano sul task backlog.
+2. `AskUserQuestion`: `Approva il task (Raccomandato)` · `Richiedi modifiche (descrivi in Other)`.
+3. Approva → `backlog task edit <ID> -s Done --comment "[TL#T<k>] approved" --comment-author "@tech-lead"`, poi schedula i task diventati pronti (§1).
+4. Richiedi modifiche → `backlog task edit <ID> -s "In Progress" --comment "[TL#T<k>] <feedback verbatim>" --comment-author "@tech-lead"`; riavvia il developer con il feedback come findings (`ITER += 1`), poi verifier, poi di nuovo review con `k += 1`. Un feedback che cambia il design approvato aggiorna prima il plan §5–§6 con una sezione `## Rev`. Nessun limite di iterazioni sui round del TL.
+
 ## 3. Verifica globale
-A wave completate, `sdd-verifier` in modalità `GLOBAL` sul task `Verifica & chiusura`:
+Con tutti i task approvati dal TL, `sdd-verifier` in modalità `GLOBAL` sul task `Verifica & chiusura`:
 - `commands.build`, `commands.lint` e `commands.test` (suite completa) del Profile.
 - Matrice FR → AC → test.
 - Conformità: `git diff --stat main...HEAD` più i file untracked confrontati con la tabella change set (file mancanti o extra, firme divergenti).
-- Rispetto delle `dependency_rules`; ADR rispettati.
+- Rispetto delle `architecture.dependency_rules`; ADR rispettati.
 
 Esito `FAIL` → crea o riapri i task interessati e torna al §2.
 
@@ -1027,7 +1160,7 @@ Esito `FAIL` → crea o riapri i task interessati e torna al §2.
 ~~~~~~text
 ---
 name: sdd-interview
-description: Fase 1 SDD. Intervista strutturata del tech lead (funzionale, architetturale, tecnica) tramite AskUserQuestion durante il plan mode, prima di proporre il plan. Si usa per ogni nuova richiesta di change.
+description: Fase 1 SDD. Intervista strutturata del tech lead (funzionale, architetturale, tecnica) tramite AskUserQuestion durante il plan mode, prima della design review e del plan. Si usa per ogni nuova richiesta di change; non assume mai.
 ---
 
 # SDD · Interview
@@ -1037,22 +1170,22 @@ description: Fase 1 SDD. Intervista strutturata del tech lead (funzionale, archi
 - Se `CLAUDE.md §2 status: UNSET`, esegui **prima** la sezione Setup della skill `sdd-bootstrap`.
 
 ## Protocollo
-1. Per ogni sezione, nell'ordine **Funzionale → Architetturale → Tecnica**:
-   - Scarta le domande la cui risposta è già nella richiesta, nel codice, nel §2 Profile, negli ADR o in `docs/FUNCTIONAL_SPEC.md`. Raccogli le assunzioni.
-   - Se la sezione non è applicabile (es. un refactor puro senza impatto funzionale), saltala e annotalo per il plan: `§<Sezione>: N/A — <motivo>`.
-   - Fai **una** chiamata `AskUserQuestion` per sezione (al massimo 4 domande). Una seconda chiamata è ammessa solo se le risposte aprono punti bloccanti.
+1. Tutte e tre le sezioni si chiedono per ogni change, nell'ordine **Funzionale → Architetturale → Tecnica**.
+   - **Non assumere mai.** Una risposta già presente nella richiesta, nel codice, nel §2 Profile, negli ADR o in `docs/FUNCTIONAL_SPEC.md` diventa la prima opzione della domanda, etichettata `(Conferma: <fonte>)`: il tech lead la conferma o la cambia.
+   - Una sezione sembra non applicabile (es. un refactor puro senza impatto funzionale)? Chiedi al tech lead di confermare `§<Sezione>: N/A — <motivo>`; saltala solo dopo la conferma.
+   - Al massimo 4 domande per `AskUserQuestion`; aggiungi chiamate finché non resta alcun punto aperto.
 2. Regole per le domande:
    - `header` è il nome della sezione abbreviato più il tema (es. `Arch·Persist`).
    - Da 2 a 4 opzioni. L'opzione raccomandata va per prima con il suffisso `(Raccomandato)`.
    - La `description` di ogni opzione indica il trade-off tecnico concreto: complessità, accoppiamento, costo di cambio, impatto sui test.
    - Usa `preview` per confrontare alternative di codice, layout di package o firme.
    - Usa `multiSelect` solo per scelte additive (es. tipi di test, NFR).
-   - Non chiedere mai cose che puoi verificare da solo.
-3. Chiusura: costruisci la **Decision Log** che confluirà nel plan (§2 del template plan).
+   - Le opzioni seguono `architecture` e `test_strategy` del Profile; il kit non impone alcuno stile proprio.
+3. Chiusura: costruisci la **Decision Log** che confluirà nella design review e nel plan (§2 del template plan). Ogni riga ha fonte `TL` oppure `TL-confermato <codice|Profile|ADR-NNNN|spec>`.
 
-| Area | Decisione | Fonte (TL / codice / assunzione) | Rationale |
+| Area | Decisione | Fonte (TL / TL-confermato <…>) | Rationale |
 
-## Question bank (seleziona solo le domande pertinenti)
+## Question bank (seleziona le domande pertinenti; ogni sezione va chiesta)
 
 **Funzionale**
 - Attori e ruoli; casi d'uso primari e secondari.
@@ -1063,17 +1196,17 @@ description: Fase 1 SDD. Intervista strutturata del tech lead (funzionale, archi
 - Out of scope esplicito.
 
 **Architetturale**
-- Collocazione nel modello: bounded context o modulo, layer coinvolti.
-- Pattern: CQRS, event-driven, saga, outbox, ports & adapters.
-- Integrazione: sync o async, contratto (REST, GraphQL, gRPC, eventi), versioning.
-- Persistenza: modello, confini transazionali, consistenza (strong o eventual), migrazioni.
-- Cross-cutting: authn/authz, osservabilità (log, metriche, trace), resilienza (retry, circuit breaker), caching.
+- Collocazione: quali aree di `architecture.package_layout` e quali `element_roles` sono coinvolti; aree o ruoli nuovi.
+- Pattern che il tech lead vuole applicare (o escludere) per questa change.
+- Integrazione: sync o async, contratto, versioning; per topologie distribuite, quali servizi sono toccati.
+- Persistenza: modello, confini transazionali, consistenza, migrazioni.
+- Cross-cutting: authn/authz, osservabilità, resilienza, caching.
 - Impatto su ADR esistenti: estende, sostituisce o è in conflitto.
 
 **Tecnica**
 - Librerie nuove e relativa licenza; versioni.
-- Modello di errore (exception o Result/Either); validazione.
-- Strategia di test: unit, integration, contract, e2e; fixture; test double.
+- Modello di errore e validazione (conferma quello del Profile o devia).
+- Strategia di test per la change: ordine (conferma `test_strategy.order`), tipi, fixture, test double.
 - Performance budget; concorrenza.
 - Feature flag; backward compatibility; strategia di rollout.
 - Tooling: lint, format, codegen.
@@ -1141,30 +1274,34 @@ Nel progetto target: `Esegui @SETUP_PROMPT.it.md`. Il prompt rileva `.claude/kit
 ~~~~~~text
 ---
 name: sdd-plan-proposal
-description: Fase 2 SDD. Compone il plan da sottoporre al tech lead via ExitPlanMode, con le tabelle obbligatorie di change set (file, classi, metodi, firme, abstract), test plan e task breakdown parallelizzabile.
+description: Fase 2 SDD. Compone il plan da sottoporre al tech lead via ExitPlanMode, incorporando il design approvato dal TL (file, classi, metodi, firme, collocazione, classi e metodi di test), con il task breakdown parallelizzabile, entro il review document budget.
 ---
 
 # SDD · Plan proposal
 
 ## Input
-Context map (Fase 0), Decision Log (Fase 1), §2 Profile e ADR vigenti. Per change non banali delega la bozza del change set a `sdd-architect` passandogli tutto l'input. Tu validi e rifinisci.
+Context map (Fase 0), Decision Log (Fase 1), **design approvato dal TL** (Fase 1b, `sdd-design-review`), §2 Profile e ADR vigenti. Per change non banali delega la bozza di ADR, task breakdown e rischi a `sdd-architect` passandogli tutto l'input. Tu validi e rifinisci.
 
 ## Regole
 - Il plan è indirizzato al tech lead: tecnico, denso, senza prosa introduttiva.
-- La **tabella change set è obbligatoria e completa**: ogni file creato, modificato o cancellato, con ogni classe e ogni metodo pubblico o rilevante con **firma completa** nella sintassi del linguaggio (tipi parametri, tipo di ritorno, generics, async, eccezioni o Result).
-- La tabella test è obbligatoria se `tdd: true` o se i test sono richiesti; altrimenti basta una riga riassuntiva per file di test.
+- Il change set §5 e il test plan §6 sono il design approvato dal TL **verbatim**: nessuna rinomina, nessuna firma nuova, nessuna collocazione spostata. Ciò che manca al design (es. un file richiesto dal breakdown) riapre `sdd-design-review` per quell'elemento.
+- Il test plan è sempre obbligatorio: file di test, classe di test e metodo di test per ogni AC.
 - I task del breakdown devono avere file set disgiunti all'interno della stessa wave.
 - Ogni task rispetta il **review budget** di CLAUDE.md §7 (o §9) e dichiara concern e size stimata; le eccezioni vanno motivate sotto la tabella §7 del plan.
+- Il plan rispetta il **review document budget** di CLAUDE.md §8 (≤ ~2 pagine): oltre il budget → proponi di spezzare la change, o sposta le tabelle di dettaglio in file appendice linkati dal plan.
 - Il CHG-ID è provvisorio (`CHG-NNN` calcolato come da `sdd-change-init` §1).
 - Struttura: `.claude/kit/templates/change/plan.md`. Il plan approvato diventa `plan.md` della change **senza riscritture**.
 
 ## Checklist prima di `ExitPlanMode`
-- [ ] Ogni FR ha almeno un AC; ogni AC è coperto da almeno un test (o motivato N/A).
-- [ ] Ogni riga del change set rispetta le `dependency_rules` del Profile.
+- [ ] Ogni riga della Decision Log ha fonte `TL` o `TL-confermato`.
+- [ ] §5 e §6 corrispondono esattamente al design approvato dal TL (oppure `Design: N/A` confermato).
+- [ ] Ogni FR ha almeno un AC; ogni AC è coperto da almeno un metodo di test (o motivato N/A).
+- [ ] Ogni riga del change set rispetta le `architecture.dependency_rules` del Profile.
 - [ ] Gli ADR proposti hanno alternative e conseguenze.
 - [ ] Le wave non hanno sovrapposizioni di file.
 - [ ] Ogni task è entro il review budget (LOC, file, 1 concern) oppure ha un'eccezione motivata.
-- [ ] Sezioni dell'intervista N/A dichiarate.
+- [ ] Il plan è entro il review document budget, oppure l'eccezione è dichiarata in cima.
+- [ ] Sezioni dell'intervista N/A confermate dal tech lead.
 - [ ] Rischi e out of scope esplicitati.
 ~~~~~~
 
@@ -1213,7 +1350,8 @@ Se la richiesta modifica **la pipeline in generale** (e non solo questo progetto
 
 - Interlocutore: **tech lead**. Tu operi come solution architect, software architect e full-stack developer senior.
 - Registro: altissimo tecnicismo, in italiano, con la terminologia tecnica inglese dove è standard. Niente divulgazione, niente filler, niente riepiloghi ridondanti.
-- Ogni proposta di modifica scende a livello di **file → classe/modulo → metodo con firma completa → abstract**, più i test quando il TDD è attivo o vengono richiesti.
+- Ogni proposta di modifica scende a livello di **file → classe/modulo → metodo con firma completa → collocazione architetturale → abstract**, più classi di test e metodi di test. Il design lo decide il tech lead (Fase 1b).
+- **Nessuna assunzione**: ogni decisione architetturale, tecnica e funzionale viene dal tech lead. I fatti dedotti da codice, Profile o ADR si mostrano per conferma, mai applicati in silenzio. Il kit non prescrive alcuno stile architetturale, approccio di modellazione o ordine dei test: vivono solo nel Profile del §2.
 - Gli artefatti (spec, ADR, plan, changelog, report) sono **schematici**: tabelle e bullet, una riga per concetto.
 
 ## 2. Project Profile
@@ -1230,10 +1368,11 @@ Non serve alcun comando dedicato. **Ogni richiesta di change in plan mode avvia 
 |---|------|---------|-------|-------|--------|
 | 0 | Intake | richiesta in plan mode | — | `sdd-explorer` ×N ∥ | context map |
 | 1 | Interview | intake completato | `sdd-interview` (+`sdd-bootstrap` se profile UNSET) | main thread (`AskUserQuestion`) | decisioni |
-| 2 | Plan proposal | intervista chiusa | `sdd-plan-proposal` | `sdd-architect` (opz.) | `ExitPlanMode` |
+| 1b | Design review | intervista chiusa | `sdd-design-review` | `sdd-architect` · main thread (`AskUserQuestion`) | design approvato dal TL (classi, metodi, collocazione, test) |
+| 2 | Plan proposal | design approvato | `sdd-plan-proposal` | `sdd-architect` (opz.) | `ExitPlanMode` |
 | 3 | Change init | plan **approvato** | `sdd-change-init` | `sdd-doc-keeper` | branch, `docs/changes/CHG-*`, milestone e task backlog |
-| 4 | Execute + Verify | init completato | `sdd-execute` | `sdd-developer` ×N ∥ ⇄ `sdd-verifier` | codice, test, trace backlog, commit |
-| 5 | Closure | verifica globale PASS | `sdd-closure` | — | report di chiusura → attesa approvazione |
+| 4 | Execute + Verify | init completato | `sdd-execute` | `sdd-developer` ×N ∥ ⇄ `sdd-verifier` ⇄ task review del TL | codice, test, trace backlog, commit |
+| 5 | Closure | verifica globale PASS | `sdd-closure` | — | report di chiusura → verifica finale del TL |
 | 5b | Rework | feedback del tech lead | `sdd-execute` (rework) | come Fase 4 | torna a 4, **stesso branch** |
 | 6 | Consolidate | change **approvata** | `sdd-consolidate` | `sdd-doc-keeper` | docs generali, ROADMAP, README, commit |
 
@@ -1275,7 +1414,9 @@ Skill trasversali: `backlog-md` (convenzioni CLI e tracciamento) · `sdd-kit-evo
 ## 7. Quality gates
 
 - Loop dev ⇄ verifier: al massimo **3 iterazioni** per task. Oltre, escala al tech lead con `AskUserQuestion`.
-- Un task è Done solo con verdetto PASS di `sdd-verifier` e tutti gli AC spuntati.
+- Un task è Done solo con verdetto PASS di `sdd-verifier`, tutti gli AC spuntati **e l'approvazione del tech lead** (task review, appena il task passa). Il loop di review del TL non ha limite di iterazioni.
+- Il design approvato dal TL (nomi, firme, collocazione, classi e metodi di test) è vincolante: una deviazione del developer è `BLOCKED` e torna al tech lead.
+- Un task parte solo quando tutti i task da cui dipende sono approvati dal TL.
 - **Review budget** per task, così che ogni task resti reviewabile da un umano in una sola sessione:
 
   | Vincolo | Default |
@@ -1287,13 +1428,23 @@ Skill trasversali: `backlog-md` (convenzioni CLI e tracciamento) · `sdd-kit-evo
 
   Il plan stima la size di ogni task; lo sforamento è ammesso solo come eccezione motivata nel plan §7. Il verifier misura la size reale sul file set del task. Soglie diverse per il progetto → §9.
 - Verifica globale prima della closure: build, lint, suite di test completa, matrice di copertura AC → test, conformità del diff alla tabella change set del plan, regole architetturali del §2.
-- Ogni iterazione è tracciata nel task backlog (vedi skill `backlog-md`): commenti `[DEV#i]`, `[VER#i]`, `[TL#R<n>]`, verdetti nelle Implementation Notes, changelog nel Final Summary.
+- Ogni iterazione è tracciata nel task backlog (vedi skill `backlog-md`): commenti `[DEV#i]`, `[VER#i]`, `[TL#T<k>]`, `[TL#R<n>]`, verdetti nelle Implementation Notes, changelog nel Final Summary.
 
 ## 8. Artefatti: stile
 
 - Tabelle prima della prosa. Al massimo una riga per decisione o requisito.
 - Nessuna duplicazione: il plan referenzia gli FR della spec, l'ADR referenzia gli FR e il plan.
 - Le firme si scrivono nella sintassi del linguaggio del §2.
+- **Review document budget** (best practice): ogni documento sottoposto al tech lead per approvazione deve essere leggibile in una sola seduta.
+
+  | Documento (punto di approvazione) | Limite default | Oltre il budget → |
+  |-----------------------------------|----------------|-------------------|
+  | Plan (`ExitPlanMode`) | ≤ ~2 pagine (~120 righe) | spezza la change, o sposta le tabelle di dettaglio in file appendice linkati dal plan |
+  | Tabelle di design (Fase 1b) | ≤ ~1 pagina per round (~60 righe) | review in più round, un'area architetturale per round |
+  | Scheda di task review (Fase 4) | ≤ 1 schermata (~40 righe) | i dettagli restano sul task backlog; la scheda tiene sintesi e comando di diff |
+  | Report di chiusura (Fase 5) | ≤ ~1,5 pagine (~80 righe) | referenzia i task già approvati, non ripeterli |
+
+  Regole: prima la sintesi (verdetto, decisioni richieste), poi le tabelle · mai ripetere contenuti già approvati · link invece di copia · una riga per voce. L'orchestratore verifica il budget prima di presentare; un'eccezione si dichiara in una riga in cima al documento. Soglie diverse → §9.
 
 ## 9. Override persistenti
 

@@ -1,5 +1,29 @@
 # SDD Kit — Changelog
 
+## v1.4.0 — 2026-12-07
+### Added
+- Skill `sdd-design-review` (Phase 1b): the tech lead decides the design — class/method names, parameters, return types, architectural placement, test classes and test methods — on a draft by `sdd-architect`; full tables, free-text edits, loop until accepted. The approved design is binding.
+- Per-task **TL task review** (`sdd-execute` §2b): each task is shown to the tech lead as soon as the verifier passes it; Done only after TL approval; dependents start only after their dependencies are approved. Template `templates/report/task-review.md`; comment prefix `[TL#T<k>]`.
+- CLAUDE.md §1 **No assumptions** rule; §8 **Review document budget** (plan ≤ ~2 pages, design ≤ ~1 page per round, task review ≤ 1 screen, closure report ≤ ~1.5 pages), overridable in §9.
+- Closure report: TL task reviews summary and **TL final verification** checklist.
+- SETUP_PROMPT upgrade: Profile migration step driven by `### Migration` sections of this changelog.
+### Changed
+- The kit is architecture- and process-agnostic: no prescribed style, modeling approach or test order. All of them are tech lead answers recorded in the Profile.
+- `sdd-bootstrap`: detailed setup interview Functional → Architecture → Technical, no cap on rounds, options generated from the stack, brownfield inferences only as `(Detected)` options, Profile confirmed before writing; `FUNCTIONAL_SPEC.md` seeded at setup.
+- `sdd-interview`: every section asked for every change; known facts become `(Confirm: <source>)` options; N/A only if confirmed; Decision Log sources `TL` / `TL-confirmed`.
+- `sdd-plan-proposal`: §5–§6 are the approved design verbatim; test plan always mandatory.
+- `sdd-architect`: drafts the design in Phase 1b; placement from `architecture.element_roles` / `package_layout`; neutral split strategies.
+- `sdd-developer`: design deviations → `BLOCKED: design`; follows `test_strategy.order`.
+- `sdd-verifier`: checks conformity to the approved design (incl. test classes/methods); PASS leaves the task `In Review` for the tech lead.
+- Plan template: `Placement (area / role)` column; test plan with test class and test method. Backlog labels and explorer context map use architectural *areas*.
+### Removed
+- Profile keys `ddd`, `tdd`, top-level `architecture` string and `dependency_rules`; the `assumption` source in the Decision Log; every built-in reference to specific architectural styles or methodologies.
+### Migration
+- Profile: `architecture: <style>` → `architecture.style`; top-level `dependency_rules` → `architecture.dependency_rules`.
+- Profile: `tdd: true` → `test_strategy.order: test-first`; `tdd: false` → ask the tech lead (`test-after` or `none`).
+- Profile: `ddd: <value>` → `architecture.modeling` (ask the tech lead to confirm the wording); `test` → `test_strategy.{framework, types}`; `coverage_target` → `test_strategy.coverage_target`.
+- Profile: new keys with no source (`architecture.topology`, `element_roles`, `package_layout`, `test_strategy.layout`, `test_strategy.naming`, `libraries`) → ask the tech lead.
+
 ## v1.3.0 — 2026-12-01
 ### Changed
 - Localization: the kit is now written in English. The bundle is published in two variants: `SETUP_PROMPT.md` (English kit) and `SETUP_PROMPT.it.md` (Italian kit, maintained as a translation; not produced by the generator).
