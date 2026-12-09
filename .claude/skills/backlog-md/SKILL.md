@@ -17,7 +17,7 @@ description: Conventions for managing milestones and tasks with the Backlog.md C
 | Dialogue between agents | `--comment` with `--comment-author` |
 | Verification outcomes | `--append-notes` (Implementation Notes) |
 | Task changelog | `--final-summary` / `--append-final-summary` |
-| Statuses | `To Do → In Progress (dev) → In Review (verifier, then tech lead) → Done`; Done only after TL approval, set by the orchestrator; verifier FAIL or TL changes → `In Progress` |
+| Statuses | `To Do → In Progress (dev) → In Review (verifier) → Done`; Done set by the orchestrator on verifier PASS (the `Verification & closure` task only after the tech lead's final approval); verifier FAIL or rework → `In Progress` |
 
 ## Message format (comments)
 
@@ -25,7 +25,6 @@ description: Conventions for managing milestones and tasks with the Backlog.md C
 |--------|--------|---------|
 | `@sdd-developer` | `[DEV#i]` | `start` · `done: files=<…>; tests=<n pass/n fail>; note=<…>` |
 | `@sdd-verifier` | `[VER#i] PASS\|FAIL` | findings `F1 [sev] file:line — expected/got` |
-| `@tech-lead` | `[TL#T<k>]` | task review round k: `approved` or the feedback verbatim |
 | `@tech-lead` | `[TL#R<n>]` | change-level feedback verbatim (rework round n) |
 | `@sdd-orchestrator` | `[ORC]` | escalation, reopening, scope change |
 
@@ -40,7 +39,7 @@ backlog task create "CHG-001 · Scaffold" -m "CHG-001 Project setup" -l chg-001,
 backlog task edit TASK-3 -s "In Progress" --comment "[DEV#1] start" --comment-author "@sdd-developer"
 backlog task edit TASK-3 -s "In Review" --append-final-summary "R0: + UserService.register" --comment "[DEV#1] done: ..." --comment-author "@sdd-developer"
 backlog task edit TASK-3 --check-ac 1 --check-ac 2 --append-notes "V#1 · PASS · ..." --comment "[VER#1] PASS" --comment-author "@sdd-verifier"
-backlog task edit TASK-3 -s Done --comment "[TL#T1] approved" --comment-author "@tech-lead"
+backlog task edit TASK-3 -s Done --comment "[ORC] Done (verifier PASS)" --comment-author "@sdd-orchestrator"
 backlog task list --plain -m "CHG-001 Project setup"
 backlog task TASK-3 --plain
 ```

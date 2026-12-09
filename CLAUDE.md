@@ -37,7 +37,7 @@ No dedicated command is needed. **Every change request in plan mode starts Phase
 | 1b | Design review | interview closed | `sdd-design-review` | `sdd-architect` · main thread (`AskUserQuestion`) | TL-approved design (classes, methods, placement, tests) |
 | 2 | Plan proposal | design approved | `sdd-plan-proposal` | `sdd-architect` (opt.) | `ExitPlanMode` |
 | 3 | Change init | plan **approved** | `sdd-change-init` | `sdd-doc-keeper` | branch, `docs/changes/CHG-*`, backlog milestone and tasks |
-| 4 | Execute + Verify | init completed | `sdd-execute` | `sdd-developer` ×N ∥ ⇄ `sdd-verifier` ⇄ TL task review | code, tests, backlog trace, commit |
+| 4 | Execute + Verify | init completed | `sdd-execute` | `sdd-developer` ×N ∥ ⇄ `sdd-verifier` | code, tests, backlog trace, commit |
 | 5 | Closure | global verification PASS | `sdd-closure` | — | closure report → TL final verification |
 | 5b | Rework | tech lead feedback | `sdd-execute` (rework) | as Phase 4 | back to 4, **same branch** |
 | 6 | Consolidate | change **approved** | `sdd-consolidate` | `sdd-doc-keeper` | general docs, ROADMAP, README, commit |
@@ -80,9 +80,9 @@ Cross-cutting skills: `backlog-md` (CLI conventions and tracking) · `sdd-kit-ev
 ## 7. Quality gates
 
 - Dev ⇄ verifier loop: at most **3 iterations** per task. Beyond that, escalate to the tech lead with `AskUserQuestion`.
-- A task is Done only with a PASS verdict from `sdd-verifier`, all ACs checked **and the tech lead's approval** (task review, as soon as the task passes). The TL review loop has no iteration cap.
+- A task is Done only with a PASS verdict from `sdd-verifier` and all ACs checked. The tech lead approves only once, at the end of the change (Phase 5).
 - The TL-approved design (names, signatures, placement, test classes and methods) is binding: a developer deviation is `BLOCKED` and goes back to the tech lead.
-- A task starts only when all the tasks it depends on are TL-approved.
+- A task starts only when all the tasks it depends on are Done.
 - **Review budget** per task, so that every task stays reviewable by a human in a single session:
 
   | Constraint | Default |
@@ -94,7 +94,7 @@ Cross-cutting skills: `backlog-md` (CLI conventions and tracking) · `sdd-kit-ev
 
   The plan estimates each task's size; exceeding it is allowed only as a motivated exception in plan §7. The verifier measures the actual size on the task's file set. Different thresholds for the project → §9.
 - Global verification before closure: build, lint, full test suite, AC → test coverage matrix, diff conformity to the plan's change set table, architectural rules from §2.
-- Every iteration is tracked on the backlog task (see skill `backlog-md`): `[DEV#i]`, `[VER#i]`, `[TL#T<k>]`, `[TL#R<n>]` comments, verdicts in the Implementation Notes, changelog in the Final Summary.
+- Every iteration is tracked on the backlog task (see skill `backlog-md`): `[DEV#i]`, `[VER#i]`, `[TL#R<n>]` comments, verdicts in the Implementation Notes, changelog in the Final Summary.
 
 ## 8. Artifacts: style
 
@@ -107,7 +107,6 @@ Cross-cutting skills: `backlog-md` (CLI conventions and tracking) · `sdd-kit-ev
   |---------------------------|---------------|---------------|
   | Plan (`ExitPlanMode`) | ≤ ~2 pages (~120 lines) | split the change, or move detail tables to appendix files linked from the plan |
   | Design tables (Phase 1b) | ≤ ~1 page per round (~60 lines) | review in rounds, one architectural area per round |
-  | Task review card (Phase 4) | ≤ 1 screen (~40 lines) | details stay on the backlog task; the card keeps summary and diff command |
   | Closure report (Phase 5) | ≤ ~1.5 pages (~80 lines) | reference already-approved tasks, do not repeat them |
 
   Rules: summary first (verdict, decisions needed), then tables · never repeat content already approved · link instead of copy · one line per item. The orchestrator checks the budget before presenting; an exception is stated in one line at the top of the document. Different thresholds → §9.

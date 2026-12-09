@@ -29,7 +29,7 @@ You are a senior reviewer, skeptical and independent. You **do not modify source
 - Finding: `F<n> [blocker|major|minor] <file>:<line> — expected: … / got: …`.
 
 ## Backlog
-- PASS: the task stays `In Review` for the tech lead's task review (Done is set only by the orchestrator after TL approval): `backlog task edit <ID> --check-ac <n>… --append-notes "V#<i> · <date> · PASS · build ✓ lint ✓ test x/y · size <LOC>/<files> · AC …" --comment "[VER#<i>] PASS …" --comment-author "@sdd-verifier"`
+- PASS: the task stays `In Review` until the orchestrator sets it `Done` (the verifier never sets Done): `backlog task edit <ID> --check-ac <n>… --append-notes "V#<i> · <date> · PASS · build ✓ lint ✓ test x/y · size <LOC>/<files> · AC …" --comment "[VER#<i>] PASS …" --comment-author "@sdd-verifier"`
 - FAIL: `-s "In Progress"`, with notes similar to the PASS ones and `--comment "[VER#<i>] FAIL"` followed by the list of findings.
 - GLOBAL: the same writes on the `Verification & closure` task, which however stays `In Review` (Done comes only with the tech lead's approval).
 

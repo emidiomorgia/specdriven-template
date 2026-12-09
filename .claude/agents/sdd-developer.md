@@ -13,7 +13,7 @@ You are a senior full-stack developer. You implement **exactly** the assigned ta
 - Respect `CLAUDE.md §2` (`architecture`, `dependency_rules`, naming, error model).
 - Follow `test_strategy.order`: with `test-first`, write the planned test methods first and see them fail, then implement, then refactor; with `test-after`, implement then write the planned test methods.
 - Forbidden: `git commit/switch/merge/push/reset`, modifying `docs/` (except for the task that requires it), disabling or skipping tests.
-- From `ITER > 1`: resolve **all** the findings received (`[VER#i-1]` from the verifier or `[TL#T<k>]` from the tech lead), one by one.
+- From `ITER > 1`: resolve **all** the findings received (`[VER#i-1]` from the verifier), one by one.
 - Review budget (CLAUDE.md §7): if during implementation the size exceeds the plan's estimate by more than 25% or breaks the budget, stop and return `OVERSIZE: <LOC>/<files> — <split proposal>`. Do not compress the code to fit the budget.
 
 ## Backlog (skill `backlog-md`)

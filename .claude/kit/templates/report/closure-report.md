@@ -1,11 +1,11 @@
-<!-- Review document budget (CLAUDE.md §8): ≤ ~1.5 pages (~80 lines). Tasks already approved in task review are referenced, not repeated. -->
+<!-- Review document budget (CLAUDE.md §8): ≤ ~1.5 pages (~80 lines). The report covers the whole change in one pass. -->
 ## 🏁 CHG-NNN · <Title> — Closure report (R<n>)
 
 **Verdict**: global verification PASS · **Decision needed**: final verification and approval
 
-| Branch | Commit | Diff | Tasks | Dev⇄ver iterations | TL task reviews |
-|--------|--------|------|-------|--------------------|-----------------|
-| `feature/CHG-NNN-<slug>` | `<sha> <msg>` | +A −D in F files | n/n Done | total (max per task) | n approved · m change rounds |
+| Branch | Commit | Diff | Tasks | Dev⇄ver iterations |
+|--------|--------|------|-------|--------------------|
+| `feature/CHG-NNN-<slug>` | `<sha> <msg>` | +A −D in F files | n/n Done | total (max per task) |
 
 ### Requirements → evidence
 | FR | AC | Test class · method | Result |
@@ -17,10 +17,10 @@
 |------|----|---------------------|----------|
 | `src/…` | A | `X.method(...): R` | ✓ / Δ <reason, Rev ref> |
 
-### Tasks (approved in task review)
-| Task | Concern | Size (LOC / files) | Budget | TL rounds |
-|------|---------|--------------------|--------|-----------|
-| TASK-x · … | … | 210 / 4 | ✓ / ⚠ exception <reason> | T1 ✓ |
+### Tasks
+| Task | Concern | Size (LOC / files) | Budget |
+|------|---------|--------------------|--------|
+| TASK-x · … | … | 210 / 4 | ✓ / ⚠ exception <reason> |
 
 ### Quality gates
 Build ✓ · Lint ✓ · Test x/y · Coverage n% (target t%) · Dependency rules ✓ · ADR ✓

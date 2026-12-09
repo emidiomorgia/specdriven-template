@@ -26,7 +26,7 @@
 - **Tech-lead design**: the tech lead decides classes, methods, signatures, placement, test classes and test methods before the plan.
 - **Tech-lead-grade plan**: mandatory table file → class → method with signature → placement → abstract, test plan, and tasks in parallel waves.
 - **Reviewable tasks**: every task honors a review budget (LOC, files, 1 concern) measured by the verifier, and is reviewed by the tech lead as soon as it passes.
-- **Readable reviews**: plan, design, task review and closure report each fit a page budget.
+- **Readable reviews**: plan, design and closure report each fit a page budget.
 - **Parallel agents**: explorers at intake, developers on disjoint file sets, an independent verifier.
 - **Full traceability**: every dev ⇄ verifier iteration is recorded as a comment on the Backlog.md tasks.
 - **Git safe**: one feature branch per change, minimal commits, **never merge to `main`**.
@@ -41,9 +41,7 @@ flowchart LR
   DR --> P[Plan<br/>ExitPlanMode]
   P -->|approve| C[Change init<br/>branch + docs + backlog]
   C --> D[Dev ×N ∥] <--> V[Verifier]
-  V -->|PASS| TR[Task review<br/>tech lead]
-  TR -->|changes| D
-  TR -->|all approved| G[Global verification]
+  V -->|PASS: task Done| G[Global verification]
   G --> CL[Closure report<br/>TL final verification]
   CL -->|changes requested| D
   CL -->|approve| K[Consolidate<br/>docs · roadmap · README]
@@ -57,7 +55,7 @@ flowchart LR
 | Design review | `sdd-design-review` | `sdd-architect`, main thread |
 | Plan | `sdd-plan-proposal` | `sdd-architect` |
 | Change init | `sdd-change-init` | `sdd-doc-keeper` |
-| Execute ⇄ Verify ⇄ Task review | `sdd-execute`, `backlog-md` | `sdd-developer`, `sdd-verifier`, tech lead |
+| Execute ⇄ Verify | `sdd-execute`, `backlog-md` | `sdd-developer`, `sdd-verifier` |
 | Closure / Rework | `sdd-closure` | — |
 | Consolidate | `sdd-consolidate` | `sdd-doc-keeper` |
 

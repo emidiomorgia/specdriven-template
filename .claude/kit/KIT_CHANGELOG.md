@@ -1,5 +1,13 @@
 # SDD Kit — Changelog
 
+## v1.5.0 — 2026-12-09
+### Changed
+- Single tech lead approval of the change, at the end (Phase 5 closure), as before v1.4.0: a task is Done on verifier PASS, set by the orchestrator; dependent tasks start when their dependencies are Done.
+- Phase 1b design review and the plan approval are unchanged.
+- Closure report: no TL task reviews columns; it covers the whole change.
+### Removed
+- Per-task TL task review (`sdd-execute` §2b), template `templates/report/task-review.md`, comment prefix `[TL#T<k>]`, the task review card in the §8 budget table.
+
 ## v1.4.0 — 2026-12-07
 ### Added
 - Skill `sdd-design-review` (Phase 1b): the tech lead decides the design — class/method names, parameters, return types, architectural placement, test classes and test methods — on a draft by `sdd-architect`; full tables, free-text edits, loop until accepted. The approved design is binding.
