@@ -1,5 +1,10 @@
 # SDD Kit — Changelog
 
+## v1.5.1 — 2026-12-09
+### Changed
+- CLAUDE.md §1: explicit working relationship (tech lead coordinates, the assistant is the senior developer under their direction) and the rule that every summary, report or review is human readable.
+- CLAUDE.md §8: review budget extended to any other summary or report to the tech lead (≤ ~1 screen, ~40 lines).
+
 ## v1.5.0 — 2026-12-09
 ### Changed
 - Single tech lead approval of the change, at the end (Phase 5 closure), as before v1.4.0: a task is Done on verifier PASS, set by the orchestrator; dependent tasks start when their dependencies are Done.
