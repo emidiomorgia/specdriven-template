@@ -1,29 +1,30 @@
-<!-- Review document budget (CLAUDE.md §8): ≤ ~1.5 pages (~80 lines). The report covers the whole change in one pass. -->
-## 🏁 CHG-NNN · <Title> — Closure report (R<n>)
+<!-- Review document budget (CLAUDE.md §8): ≤ ~2 pages (~100 lines). The report covers the whole change in one pass. Over budget → move detail tables to a linked appendix. -->
+## 🏁 CHG-NNN · <Title> — Closure review (R<n>)
 
-**Verdict**: global verification PASS · **Decision needed**: final verification and approval
+**Verdict**: global verification PASS (verified by `sdd-verifier`, independent of the developers) · **Decision needed**: final verification and approval
 
 | Branch | Commit | Diff | Tasks | Dev⇄ver iterations |
 |--------|--------|------|-------|--------------------|
 | `feature/CHG-NNN-<slug>` | `<sha> <msg>` | +A −D in F files | n/n Done | total (max per task) |
 
-### Requirements → evidence
+### Functional
+- <what the change delivers for users/actors, in tech lead language, ≤ 5 lines>
+
 | FR | AC | Test class · method | Result |
 |----|----|---------------------|--------|
 | FR-NNN-1 | AC-1 | `XTest · …` | ✓ |
 
-### Change set executed vs approved design
-| File | Op | Symbols (signature) | Conforms |
-|------|----|---------------------|----------|
-| `src/…` | A | `X.method(...): R` | ✓ / Δ <reason, Rev ref> |
+### Architectural
+- <placement, patterns, dependency rules, ADRs applied or proposed, ≤ 5 lines>
 
-### Tasks
-| Task | Concern | Size (LOC / files) | Budget |
-|------|---------|--------------------|--------|
-| TASK-x · … | … | 210 / 4 | ✓ / ⚠ exception <reason> |
+### Technical
+- <libraries, error model, tests, performance, build/lint/test outcome, ≤ 5 lines>
+- Quality gates: Build ✓ · Lint ✓ · Test x/y · Coverage n% (target t%) · Dependency rules ✓ · ADR ✓
 
-### Quality gates
-Build ✓ · Lint ✓ · Test x/y · Coverage n% (target t%) · Dependency rules ✓ · ADR ✓
+### Executed change set (vs approved design)
+| File | Op | Class / Module | Method — full signature | Abstract (what was implemented) | Conforms |
+|------|----|----------------|-------------------------|---------------------------------|----------|
+| `src/…` | A | `X` | `method(a: A): R` | … | ✓ / Δ <reason, Rev ref> |
 
 ### Deviations / technical debt / follow-ups
 - …
@@ -35,6 +36,6 @@ Build ✓ · Lint ✓ · Test x/y · Coverage n% (target t%) · Dependency rules
 - [ ] Docs in `docs/changes/CHG-NNN-<slug>/` consistent with the code
 
 ### Traceability
-Spec · Plan · ADR · Changelog in `docs/changes/CHG-NNN-<slug>/` · Backlog: milestone `CHG-NNN <Title>` (`backlog board`)
+Spec · Plan · ADR · Changelog in `docs/changes/CHG-NNN-<slug>/` · Backlog: milestone `CHG-NNN <Title>` (`backlog board`) · Task sizes and budget: see backlog / `changelog.md`
 
-> ⚠️ No merge performed. Awaiting tech lead approval.
+> ⚠️ No merge performed. Awaiting tech lead approval. If you request changes, the next round re-presents this review (R<n+1>).

@@ -24,7 +24,7 @@ The tech lead is the solution architect: the interview is **detailed** and **ass
 | A · Architecture | architectural style · topology (single deployable, modular, distributed; if distributed: modular or not, service boundaries, communication) · domain modeling approach (whether to adopt one, and which) · element roles used to classify classes/modules · package layout · dependency rules · persistence model and access · integration / API style · cross-cutting (authn/authz, observability, resilience, caching) |
 | T · Technical | project type · language and runtime with version · frameworks · libraries · build and mono/multi-repo tooling · test strategy: order (test-first, test-after, none), types, framework, test file layout, test class and test method naming, coverage target · lint, format, type-check · error model · CI, containerization, license, docs language |
 
-Closing: show the full Profile (below) and ask for confirmation with `AskUserQuestion` (`Confirm Profile` · `Edit (describe in Other)`), looping until confirmed.
+Closing: show the **F/A/T recap** (Functional · Architectural · Technical, one line per decision, human readable) followed by the full Profile (below), and ask for confirmation with `AskUserQuestion` (`Confirm Profile` · `Edit (describe in Other)`), looping until confirmed.
 
 ## 3. Output in the plan (CHG-001)
 - **Project Profile** (YAML block to write into `CLAUDE.md §2` at execution). Every value is a tech lead answer:
@@ -72,7 +72,7 @@ ci: <provider|none>
 - `docs/FUNCTIONAL_SPEC.md` seeded with block F (vision, actors, capabilities, rules, NFRs, out of scope).
 - Mandatory ADRs: `ADR-0001` stack and runtime, `ADR-0002` architecture (style, topology, modeling, dependency rules), `ADR-0003` test strategy. Further ADRs (persistence, integration) where applicable.
 - Change set: scaffolding (manifest, build config, lint, test, folders per `architecture.package_layout`, `.gitignore`, optional CI), plus a *walking skeleton* with one green end-to-end test written per `test_strategy`.
-- The scaffolding change set also goes through the design review (`sdd-design-review`).
+- The scaffolding change set also goes through the design review (`sdd-design-review`); the plan shows it as table file / class / method · signature · abstract.
 
 ## 4. Execution (in Phase 4, dedicated tasks)
 1. Write the Profile block into `CLAUDE.md` between `SDD:PROFILE:BEGIN/END`.

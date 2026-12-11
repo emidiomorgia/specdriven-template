@@ -10,6 +10,7 @@ Context map (Phase 0), Decision Log (Phase 1), **TL-approved design** (Phase 1b,
 
 ## Rules
 - The plan is addressed to the tech lead: technical, dense, no introductory prose.
+- The plan opens with **§0 TL summary**: three blocks **Functional · Architectural · Technical**, human readable, ≤ ~5 lines each (what changes and why, from the Decision Log). §5 follows with one row per file / class / method: full signature and abstract of the change.
 - §5 change set and §6 test plan are the TL-approved design **verbatim**: no renaming, no new signatures, no moved placement. Anything missing from the design (e.g. a file needed by the breakdown) reopens `sdd-design-review` for that element.
 - The test plan is always mandatory: test file, test class and test method for each AC.
 - The breakdown's tasks must have disjoint file sets within the same wave.
@@ -17,6 +18,11 @@ Context map (Phase 0), Decision Log (Phase 1), **TL-approved design** (Phase 1b,
 - The plan respects the **review document budget** of CLAUDE.md §8 (≤ ~2 pages): over budget → propose splitting the change, or move detail tables to appendix files linked from the plan.
 - The CHG-ID is provisional (`CHG-NNN` computed as per `sdd-change-init` §1).
 - Structure: `.claude/kit/templates/change/plan.md`. The approved plan becomes the change's `plan.md` **without rewrites**.
+
+## Review loop (round P<k>)
+1. `ExitPlanMode` submits the plan.
+2. Approved → Phase 3 (`sdd-change-init`).
+3. Not approved → the tech lead describes the edits; apply them **literally** (tracing any design change through `sdd-design-review`), then submit the **whole updated plan** again with `ExitPlanMode`. No iteration cap. Execution never starts before approval.
 
 ## Checklist before `ExitPlanMode`
 - [ ] Every Decision Log row has source `TL` or `TL-confirmed`.
@@ -29,3 +35,4 @@ Context map (Phase 0), Decision Log (Phase 1), **TL-approved design** (Phase 1b,
 - [ ] The plan is within the review document budget, or the exception is stated at the top.
 - [ ] N/A interview sections confirmed by the tech lead.
 - [ ] Risks and out of scope made explicit.
+- [ ] §0 summary present, covering Functional, Architectural and Technical.

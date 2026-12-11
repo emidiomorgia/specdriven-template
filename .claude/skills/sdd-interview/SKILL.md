@@ -25,6 +25,8 @@ description: SDD Phase 1. Structured interview of the tech lead (functional, arc
 
 | Area | Decision | Source (TL / TL-confirmed <…>) | Rationale |
 
+4. Show the **F/A/T recap**: three short blocks **Functional · Architectural · Technical**, each a bullet list of the decisions taken (one line each, human readable, tech lead register). Confirm with `AskUserQuestion` (`Confirm recap` · `Edit (describe in Other)`), looping until confirmed. Only then proceed to the design review.
+
 ## Question bank (select the relevant questions; every section is asked)
 
 **Functional**

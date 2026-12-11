@@ -5,6 +5,13 @@
 |--------|--------|-------|---------------|-----------|
 | `feature/CHG-NNN-<slug>` | Approved | R0 | YYYY-MM-DD | `CHG-NNN <Title>` |
 
+## 0. TL summary
+| Axis | What changes and why (≤ 5 lines each, human readable) |
+|------|--------------------------------------------------------|
+| Functional | … |
+| Architectural | … |
+| Technical | … |
+
 ## 1. Goal
 - <problem / value, max 3 bullets>
 
@@ -31,6 +38,7 @@ N/A sections (confirmed by TL): <§ — reason>
 ```
 
 ## 5. Change set (TL-approved design, Phase 1b)
+One row per file / class / method: full signature and abstract of the change.
 | # | File | Op | Class / Module | Placement (area / role) | Method — signature | Abstract |
 |---|------|----|----------------|-------------------------|--------------------|----------|
 | 1 | `src/…/X.ext` | A | `X` | `<area>` / `<role>` | `method(a: A, b: B): R` | … |
@@ -48,7 +56,7 @@ N/A sections (confirmed by TL): <§ — reason>
 | CHG-NNN · Verification & closure | TASK-? | — | — | — | all | — | sdd-verifier |
 
 Review budget (CLAUDE.md §7): ≤ ~400 LOC · ≤ ~10 files · 1 concern. Exceptions: <task — reason, or "none">.
-Each task is reviewed by the tech lead as soon as it passes verification; dependents start after approval.
+Each task is verified by `sdd-verifier` (never by the developer); dependents start when their dependencies are Done. The tech lead approves once, at closure.
 
 ## 8. Risks
 | Risk | Prob. | Impact | Mitigation |

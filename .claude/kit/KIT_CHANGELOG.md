@@ -1,5 +1,14 @@
 # SDD Kit — Changelog
 
+## v1.6.0 — 2026-12-12
+### Added
+- Functional · Architectural · Technical (F/A/T) format for every tech lead touchpoint: interview recap (`sdd-interview`, `sdd-bootstrap`), plan §0 TL summary, closure review. Each is followed by a file / class / method table with full signature and abstract.
+- Plan review loop `P<k>` (`sdd-plan-proposal`): plan not approved → edits applied literally → whole plan shown again, until approved.
+- Independent verification rule (CLAUDE.md §7, `sdd-execute`, `sdd-verifier`): the developer never verifies; GLOBAL verifier also returns F/A/T observations.
+### Changed
+- Closure report is now a F/A/T **closure review** with the executed change set table (`Class / Method — signature · abstract`); budget ~1.5 → ~2 pages (~100 lines). Rework re-presents it in the same format.
+- Plan template: new `§0 TL summary`; stale per-task TL review wording removed.
+
 ## v1.5.1 — 2026-12-09
 ### Changed
 - CLAUDE.md §1: explicit working relationship (tech lead coordinates, the assistant is the senior developer under their direction) and the rule that every summary, report or review is human readable.

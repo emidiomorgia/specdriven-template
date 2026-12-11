@@ -21,7 +21,7 @@ PLAN ROWS: <relevant rows of the change set table>
 AC: <AC-n...>
 FINDINGS TO RESOLVE: <only for i > 1, from [VER#i-1]>
 ```
-When each developer returns, launch `sdd-verifier` on the same task (verifiers of different tasks run in parallel).
+When each developer returns, launch `sdd-verifier` on the same task (verifiers of different tasks run in parallel). The verifier is always a **separate agent call** from the developer's: the developer never verifies its own work, and the verifier never edits code.
 - `PASS` → the orchestrator sets the task `Done` (`backlog task edit <ID> -s Done`) and schedules the tasks that became ready (§1). No tech lead review at this stage.
 - `BLOCKED: design` from the developer → show the element and the proposal to the tech lead with `AskUserQuestion` (`Keep approved design (Recommended)` · `Accept proposal` · `Other`); an accepted change updates plan §5–§6 with a `## Rev` section and restarts the developer.
 - `FAIL` → `i += 1` and restart the developer with the findings. If `i > 3`, stop: `AskUserQuestion` to the tech lead with the remaining findings and the options (accept the technical debt, change approach, reduce scope).
@@ -50,4 +50,4 @@ With all tasks Done, `sdd-verifier` in `GLOBAL` mode on the `Verification & clos
 2. Classify the feedback:
    - **In-scope fix**: reopen the existing tasks (`-s "To Do"`).
    - **Scope delta**: show a mini change set (same table as the plan) and ask for confirmation with `AskUserQuestion`, then create the new tasks `CHG-NNN · R<n> · <task>` with label `rework`, each within the review budget of CLAUDE.md §7.
-3. Update `change-spec.md`, `plan.md` and the ADRs with a `## Rev R<n>` section (deltas only), then restart from §1.
+3. Update `change-spec.md`, `plan.md` and the ADRs with a `## Rev R<n>` section (deltas only), then restart from §1. At the end of the round, `sdd-closure` presents the closure report again in the same F/A/T format (R<n>).

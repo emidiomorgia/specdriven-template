@@ -20,6 +20,7 @@ If the request changes **the pipeline in general** (not just this project), it i
 - Every summary, report or review presented to the tech lead is **human readable**: summary first, then tables, short lines, within the §8 budget.
 - Every change proposal goes down to **file → class/module → method with full signature → architectural placement → abstract**, plus test classes and test methods. The tech lead decides the design (Phase 1b).
 - **No assumptions**: every architectural, technical and functional decision comes from the tech lead. Facts inferred from code, Profile or ADRs are shown for confirmation, never applied silently. The kit prescribes no architectural style, modeling approach or test order: they live only in the §2 Profile.
+- **F/A/T format**: interview recaps, plan and final review are always organised on three axes — **Functional · Architectural · Technical** — in a human-readable summary, followed by a table with one row per file / class / method: **full signature + abstract of the change**. Written as to a tech lead: synthetic but complete.
 - Artifacts (spec, ADR, plan, changelog, report) are **schematic**: tables and bullets, one line per concept.
 
 ## 2. Project Profile
@@ -35,12 +36,12 @@ No dedicated command is needed. **Every change request in plan mode starts Phase
 | # | Phase | Trigger | Skill | Agent | Output |
 |---|-------|---------|-------|-------|--------|
 | 0 | Intake | request in plan mode | — | `sdd-explorer` ×N ∥ | context map |
-| 1 | Interview | intake completed | `sdd-interview` (+`sdd-bootstrap` if profile UNSET) | main thread (`AskUserQuestion`) | decisions |
+| 1 | Interview | intake completed | `sdd-interview` (+`sdd-bootstrap` if profile UNSET) | main thread (`AskUserQuestion`) | decisions, F/A/T recap confirmed by the TL |
 | 1b | Design review | interview closed | `sdd-design-review` | `sdd-architect` · main thread (`AskUserQuestion`) | TL-approved design (classes, methods, placement, tests) |
-| 2 | Plan proposal | design approved | `sdd-plan-proposal` | `sdd-architect` (opt.) | `ExitPlanMode` |
+| 2 | Plan proposal | design approved | `sdd-plan-proposal` | `sdd-architect` (opt.) | `ExitPlanMode` with F/A/T summary + change table; rejected → TL edits → plan shown again until approved |
 | 3 | Change init | plan **approved** | `sdd-change-init` | `sdd-doc-keeper` | branch, `docs/changes/CHG-*`, backlog milestone and tasks |
-| 4 | Execute + Verify | init completed | `sdd-execute` | `sdd-developer` ×N ∥ ⇄ `sdd-verifier` | code, tests, backlog trace, commit |
-| 5 | Closure | global verification PASS | `sdd-closure` | — | closure report → TL final verification |
+| 4 | Execute + Verify | init completed | `sdd-execute` | `sdd-developer` ×N ∥ ⇄ `sdd-verifier` (always a distinct agent) | code, tests, backlog trace, commit |
+| 5 | Closure | global verification PASS | `sdd-closure` | — | F/A/T review + executed change table → TL final verification |
 | 5b | Rework | tech lead feedback | `sdd-execute` (rework) | as Phase 4 | back to 4, **same branch** |
 | 6 | Consolidate | change **approved** | `sdd-consolidate` | `sdd-doc-keeper` | general docs, ROADMAP, README, commit |
 
@@ -82,6 +83,7 @@ Cross-cutting skills: `backlog-md` (CLI conventions and tracking) · `sdd-kit-ev
 ## 7. Quality gates
 
 - Dev ⇄ verifier loop: at most **3 iterations** per task. Beyond that, escalate to the tech lead with `AskUserQuestion`.
+- **Independent verification**: the agent that develops never verifies. Every task and the global verification are checked by `sdd-verifier`, in a separate call from the developer's.
 - A task is Done only with a PASS verdict from `sdd-verifier` and all ACs checked. The tech lead approves only once, at the end of the change (Phase 5).
 - The TL-approved design (names, signatures, placement, test classes and methods) is binding: a developer deviation is `BLOCKED` and goes back to the tech lead.
 - A task starts only when all the tasks it depends on are Done.
@@ -109,7 +111,7 @@ Cross-cutting skills: `backlog-md` (CLI conventions and tracking) · `sdd-kit-ev
   |---------------------------|---------------|---------------|
   | Plan (`ExitPlanMode`) | ≤ ~2 pages (~120 lines) | split the change, or move detail tables to appendix files linked from the plan |
   | Design tables (Phase 1b) | ≤ ~1 page per round (~60 lines) | review in rounds, one architectural area per round |
-  | Closure report (Phase 5) | ≤ ~1.5 pages (~80 lines) | reference already-approved tasks, do not repeat them |
+  | Closure report (Phase 5) | ≤ ~2 pages (~100 lines) | reference already-approved tasks, do not repeat them |
   | Any other summary or report to the tech lead (escalations, rework outcome, consolidation) | ≤ ~1 screen (~40 lines) | details stay in the change docs or on the backlog task; link them |
 
   Rules: summary first (verdict, decisions needed), then tables · never repeat content already approved · link instead of copy · one line per item. The orchestrator checks the budget before presenting; an exception is stated in one line at the top of the document. Different thresholds → §9.

@@ -25,8 +25,8 @@
 - **Interview-first, no assumptions**: a structured interview (functional → architectural → technical) through in-IDE questions; inferred facts are only proposed for confirmation.
 - **Tech-lead design**: the tech lead decides classes, methods, signatures, placement, test classes and test methods before the plan.
 - **Tech-lead-grade plan**: mandatory table file → class → method with signature → placement → abstract, test plan, and tasks in parallel waves.
-- **Reviewable tasks**: every task honors a review budget (LOC, files, 1 concern) measured by the verifier, and is reviewed by the tech lead as soon as it passes.
-- **Readable reviews**: plan, design and closure report each fit a page budget.
+- **Reviewable tasks**: every task honors a review budget (LOC, files, 1 concern) measured by the verifier, and is checked by an independent `sdd-verifier`; the tech lead approves once, at closure.
+- **Readable reviews**: plan, design and closure review each fit a page budget, and are always split **Functional · Architectural · Technical** with a file / class / method table (signature + abstract).
 - **Parallel agents**: explorers at intake, developers on disjoint file sets, an independent verifier.
 - **Full traceability**: every dev ⇄ verifier iteration is recorded as a comment on the Backlog.md tasks.
 - **Git safe**: one feature branch per change, minimal commits, **never merge to `main`**.
@@ -42,7 +42,7 @@ flowchart LR
   P -->|approve| C[Change init<br/>branch + docs + backlog]
   C --> D[Dev ×N ∥] <--> V[Verifier]
   V -->|PASS: task Done| G[Global verification]
-  G --> CL[Closure report<br/>TL final verification]
+  G --> CL[Closure review F/A/T<br/>TL final verification]
   CL -->|changes requested| D
   CL -->|approve| K[Consolidate<br/>docs · roadmap · README]
   K --> M[(manual merge<br/>tech lead)]
@@ -85,7 +85,7 @@ The pipeline is normally automatic. To drive it by hand, run the steps **in this
 | 4b | `/sdd-design-review` (agent `sdd-architect`) | you decide classes, methods, signatures, placement, test classes and test methods | approved design |
 | 5 | `/sdd-plan-proposal` (opt. agent `sdd-architect`) | composes the plan around the approved design: change set, test plan, tasks in waves | plan, closed with `ExitPlanMode` |
 
-**Approve the plan** → only now do you leave plan mode.
+**Approve the plan** → only now do you leave plan mode. If you reject it, describe the edits: the whole plan is shown again until approved.
 
 ### After approval
 | Step | Command | What it does | Output |
