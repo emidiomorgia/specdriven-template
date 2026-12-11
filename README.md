@@ -91,8 +91,8 @@ The pipeline is normally automatic. To drive it by hand, run the steps **in this
 | Step | Command | What it does | Output |
 |------|---------|--------------|--------|
 | 6 | `/sdd-change-init` | creates the `feature/CHG-NNN-<slug>` branch and (with `sdd-doc-keeper`) the change documents, milestone and backlog tasks | branch, `docs/changes/CHG-*`, tasks |
-| 7 | `/sdd-execute` | per wave: `sdd-developer` implements each task, `sdd-verifier` verifies it (max 3 iterations), you review it as soon as it passes; then global verification and `feat(CHG-NNN)` commit | code, tests, backlog trace |
-| 8 | `/sdd-closure` | presents the closure report for your final verification and waits for your decision | report |
+| 7 | `/sdd-execute` | per wave: `sdd-developer` implements each task, `sdd-verifier` verifies it (max 3 iterations); on PASS the task is Done; then global verification and `feat(CHG-NNN)` commit | code, tests, backlog trace |
+| 8 | `/sdd-closure` | presents the F/A/T closure review for your final verification and waits for your decision | review |
 | 8b | *(if you request changes)* `/sdd-execute` in rework mode | fixes on the same branch, commit `fix(CHG-NNN): rework R<n>`; then back to step 8 | rework commit |
 | 9 | `/sdd-consolidate` | only after approval: moves spec, ADRs and changelog into the general docs, updates ROADMAP and README, closes the backlog, commit `docs(CHG-NNN)` | general docs |
 | 10 | manual merge to `main` | done by you: the pipeline never merges or pushes | — |
