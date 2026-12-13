@@ -22,7 +22,7 @@
 | Functional | … | TL | … |
 | Architectural | … | TL-confirmed ADR-000X | … |
 | Technical | … | TL | … |
-| Design | approved round D<k> | TL | <n elements, m tests> |
+| Design | approved with plan P<k> | TL | <n elements, m tests> |
 
 N/A sections (confirmed by TL): <§ — reason>
 
@@ -38,14 +38,14 @@ N/A sections (confirmed by TL): <§ — reason>
 %% optional: only if it clarifies flow/dependencies
 ```
 
-## 5. Change set (TL-approved design, Phase 3)
+## 5. Change set (design, binding once the plan is approved)
 One row per file / class / method: full signature and abstract of the change.
 | # | File | Op | Class / Module | Placement (area / role) | Method — signature | Abstract |
 |---|------|----|----------------|-------------------------|--------------------|----------|
 | 1 | `src/…/X.ext` | A | `X` | `<area>` / `<role>` | `method(a: A, b: B): R` | … |
 | 2 | `src/…/Y.ext` | M | `Y` | `<area>` / `<role>` | `other(...)` → new signature | … |
 
-## 6. Test plan (TL-approved design, Phase 3)
+## 6. Test plan (design, binding once the plan is approved)
 | Test file | Test class | Test method | Element under test | Type | AC |
 |-----------|------------|-------------|--------------------|------|----|
 | `tests/…/X.test.ext` | `XTest` | `<per test_strategy.naming>` | `X.method` | unit | AC-1 |

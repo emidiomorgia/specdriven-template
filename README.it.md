@@ -25,7 +25,7 @@ Un **kit** da copiare in qualsiasi repository. Trasforma Claude Code in una pipe
 | Ottieni | Come |
 |---------|------|
 | **Nessuna assunzione** | intervista strutturata (Funzionale → Tecnico → Architetturale); i fatti dedotti vengono solo proposti per conferma |
-| **Il design è tuo** | classi, metodi, firme, collocazione, classi e metodi di test li approvi tu prima di qualsiasi codice |
+| **Il design è tuo** | classi, metodi, firme, collocazione, classi e metodi di test li approvi tu, insieme al plan, prima di qualsiasi codice |
 | **File, non muri di chat** | ogni punto di approvazione è un `.md` aperto nel tuo editor, con il **⏱ tempo di lettura** alla riga 2 |
 | **QA indipendente** | l'agent che scrive il codice non lo verifica mai (`sdd-developer` ≠ `sdd-verifier`) |
 | **Lavoro revisionabile** | task entro ~400 LOC / ~10 file / 1 concern; plan ≤ ~2 pagine; review di chiusura ≤ ~2 pagine |
@@ -52,8 +52,8 @@ flowchart TD
   P3 -.->|"parcheggia la richiesta"| IDEAS
   P2 -->|"ExitPlanMode · branch aperto · file scritti"| A2
   P3 -->|"ExitPlanMode · branch aperto · file scritti"| A3
-  A2["📄 plan.md + change-spec.md<br/>aperti nell'editor"]:::file -->|"approvi / modifichi"| P4
-  A3["📄 plan.md + change-spec.md<br/>aperti nell'editor"]:::file -->|"approvi / modifichi"| P4
+  A2["📄 bozze plan.md + change-spec.md<br/>nessuna approvazione"]:::file -->|"passaggio"| P4
+  A3["📄 bozze plan.md + change-spec.md<br/>nessuna approvazione"]:::file -->|"passaggio"| P4
   subgraph BRANCH["FEATURE BRANCH feature/CHG-NNN-slug"]
     direction TB
     P4["④ Plan<br/>/sdd-plan-proposal<br/>task · bozze ADR · domande opzionali"]:::tl
@@ -81,9 +81,9 @@ flowchart TD
 | # | Fase | Chi | Prompt che la avvia | Comando manuale | Cosa leggi e approvi |
 |---|------|-----|---------------------|-----------------|----------------------|
 | 1 | Setup / upgrade del kit | 🤖 | `Esegui @SETUP_PROMPT.it.md` | uguale | — |
-| 2 | Bootstrap *(solo prima change)* | 👤 | *"Imposta il progetto: …"* in plan mode | `/sdd-bootstrap` | `plan.md` (recap F/A/T, Profile, design dello scaffolding) |
-| 3 | Intervista della change | 👤 | *"Aggiungi la feature X"* (o scegli un'idea) in plan mode | `/sdd-interview` | `plan.md` (recap F/A/T, decisioni, design) + `change-spec.md` |
-| 4 | Plan | 👤 | *"Procedi con il plan"* | `/sdd-plan-proposal` | `plan.md` completo + bozze ADR |
+| 2 | Bootstrap *(solo prima change)* | 👤 | *"Imposta il progetto: …"* in plan mode | `/sdd-bootstrap` | — *(solo bozze: l'unica approvazione è nella Fase 4)* |
+| 3 | Intervista della change | 👤 | *"Aggiungi la feature X"* (o scegli un'idea) in plan mode | `/sdd-interview` | — *(solo bozze: l'unica approvazione è nella Fase 4)* |
+| 4 | Plan | 👤 | *"Procedi con il plan"* | `/sdd-plan-proposal` **`plan.md` completo (recap, design, task, rischi) + bozze ADR: l'unico gate di approvazione** |
 | 5 | Esecuzione | 🤖 | *"Esegui il plan"* | `/sdd-execute` | — |
 | 6 | Verifica | 🤖 | (dentro l'esecuzione) | dentro `/sdd-execute` | `changelog.md` (informativo) |
 | 7 | Review di chiusura | 👤 | *"Presenta la review di chiusura"* | `/sdd-closure` | `closure-report.md` |
@@ -188,7 +188,7 @@ Claude avvia l'intervista di bootstrap. Da qui segui [il ciclo completo](#-un-ci
 ## 🧭 Un ciclo completo: dal progetto vergine alla change chiusa
 Due strade portano allo stesso risultato: **a prompt** (linguaggio naturale, Claude sceglie la skill) o **con comandi manuali** (digiti ogni `/skill`). Questa sezione segue la strada a prompt; la [successiva](#-lo-stesso-ciclo-con-i-comandi-manuali) elenca i comandi.
 
-> **Tempo di lettura** — ogni file che Claude apre nell'editor inizia con `⏱ Reading time: ~N min` (parole ÷ 200). Plan ≤ ~2 pagine, review di chiusura ≤ ~2 pagine, round di design ≤ ~1 pagina.
+> **Tempo di lettura** — ogni file che Claude apre nell'editor inizia con `⏱ Reading time: ~N min` (parole ÷ 200). Plan ≤ ~2 pagine, review di chiusura ≤ ~2 pagine, tabelle di design ≤ ~1 pagina.
 
 ### Passo 1 · Setup del kit (una volta per progetto)
 ```text
@@ -208,8 +208,8 @@ Claude: (sdd-bootstrap) greenfield rilevato. Intervista un blocco alla volta, op
 A intervista chiusa Claude:
 1. prepara la bozza di design dello scaffolding (`sdd-architect`);
 2. esce dal plan mode e apre il branch **`feature/CHG-001-project-setup`**;
-3. scrive `docs/changes/CHG-001-project-setup/plan.md` e `change-spec.md` e **li apre nel tuo editor**;
-4. chiede: **Approva** · **Modifica**. Descrivi le modifiche a parole: vengono applicate alla lettera e il file viene riaperto finché non approvi.
+3. scrive `docs/changes/CHG-001-project-setup/plan.md` e `change-spec.md` come bozze;
+4. **non chiede nulla**: passa direttamente al Passo 4, dove il plan completo (design incluso) si apre nel tuo editor per l'unica approvazione.
 
 ### Passo 3 · Intervista della change (ogni change successiva)
 Plan mode attivo, Profile `SET`.
@@ -217,8 +217,7 @@ Plan mode attivo, Profile `SET`.
 Tu:     Aggiungi la ricerca di disponibilità delle sale.        (oppure: scegli un'idea dal Backlog — Claude le elenca prima)
 Claude: (sdd-interview) intake con sdd-explorer, poi intervista F → T → A, ogni risposta confermata, nulla assunto.
         Sprint: colloca nello Sprint 1 (attivo) · oppure chiudilo e apri lo Sprint 2 (il lavoro non finito viene riportato avanti).
-        A fine intervista: bozza di design → branch feature/CHG-002-availability-search → plan.md + change-spec.md aperti.
-Tu:     Approva   (oppure: "rinomina Slot in TimeSlot" → file aggiornato e riaperto)
+        A fine intervista: bozza di design → branch feature/CHG-002-availability-search → plan.md + change-spec.md scritti come bozze (nessuna approvazione).
 ```
 Cosa leggi in `plan.md` in questo momento:
 
@@ -234,8 +233,8 @@ Cosa leggi in `plan.md` in questo momento:
 Tu:     Procedi con il plan.
 Claude: (sdd-plan-proposal) può farti alcune domande sulla definizione dei task (flag, rollout, opzioni ADR), poi completa plan.md:
         bozze ADR · task in wave parallele (≤ ~400 LOC, ≤ ~10 file, 1 concern ciascuno) · rischi · out of scope
-        → plan.md e bozze ADR aperti nell'editor
-Tu:     Approva.
+        → plan.md (design incluso) e bozze ADR aperti nell'editor
+Tu:     Approva.   (oppure: "rinomina Slot in TimeSlot" → plan aggiornato, task ri-derivati, plan riaperto per intero)
 Claude: plan → Approved · task padre "CHG-002 · …" nello Sprint 1 (l'idea, se c'è, convertita sul posto) + un subtask per ogni task del plan · ROADMAP aggiornata
 ```
 
@@ -297,7 +296,7 @@ Non digiti mai `ExitPlanMode`, la creazione del branch o le approvazioni: le fan
 | `/sdd-kit-evolve` | modifica la pipeline stessa |
 | `/sdd-setup-prompt` · `--check` | rigenera / verifica `SETUP_PROMPT.md` |
 
-> **Resume**: su un branch `feature/CHG-*` Claude legge `plan.md` (`Draft` → torna a intervista/approvazione, `Approved` → esecuzione) e il task padre e i subtask della change, e riprende da dove eri rimasto.
+> **Resume**: su un branch `feature/CHG-*` Claude legge `plan.md` (`Draft` → torna a plan proposal/approvazione, `Approved` → esecuzione) e il task padre e i subtask della change, e riprende da dove eri rimasto.
 
 ---
 
@@ -412,13 +411,13 @@ Distribuzione: copia il nuovo `SETUP_PROMPT.it.md` in ogni progetto ed esegui l'
 | Architetturale | monolite modulare a livelli · il domain non ha dipendenze |
 | Tecnico       | TypeScript 5 / Fastify / Vitest · error model: tipo Result |
 
-## 5. Change set (design approvato dal TL)
+## 5. Change set (design, vincolante dopo l'approvazione del plan)
 | # | File | Op | Classe | Collocazione | Metodo — firma | Abstract |
 |---|------|----|--------|--------------|----------------|----------|
 | 1 | src/domain/booking-service.ts | A | BookingService | domain / service | create(input: NewBooking): Result<Booking, BookingError> | rifiuta le sovrapposizioni, persiste via port |
 | 2 | src/infra/booking-repository.ts | A | BookingRepository | infra / adapter | findOverlapping(room: RoomId, slot: Slot): Promise<Booking[]> | query per sala e fascia oraria |
 ```
-Rispondi *"rinomina `Slot` in `TimeSlot`"* → il file viene aggiornato e riaperto → *Approva*.
+Rispondi *"rinomina `Slot` in `TimeSlot`"* → il plan viene aggiornato e riaperto → *Approva*.
 
 **Esecuzione e chiusura**: wave di `sdd-developer` su file disgiunti, `sdd-verifier` indipendente su ogni task, verifica globale, commit `feat(CHG-001): project setup`. La review di chiusura si apre come `closure-report.md`:
 ```text
@@ -520,7 +519,7 @@ L'intervista gira in plan mode (sola lettura, sicuro per esplorare). Quando si c
 
 <details><summary><b>Ho rifiutato il plan. E ora?</b></summary>
 
-Descrivi le modifiche. Vengono applicate alla lettera, il tempo di lettura viene ricalcolato e l'intero file viene riaperto. Nessun limite di iterazioni. Le modifiche al design ripassano dai round D<k>.
+Descrivi le modifiche. Vengono applicate alla lettera, il tempo di lettura viene ricalcolato e l'intero file viene riaperto. Nessun limite di iterazioni. Le modifiche al design fanno ri-derivare all'architect task e bozze ADR coinvolti, poi l'intero plan viene riaperto.
 </details>
 
 <details><summary><b>Annullo una change a metà.</b></summary>

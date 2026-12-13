@@ -1,6 +1,6 @@
 ---
 name: sdd-bootstrap
-description: SDD Phase 2, project setup (CLAUDE.md §2 status UNSET). Detailed interview of the tech lead on functional, technical and architectural choices in plan mode; at close opens the feature branch of CHG-001-project-setup and writes the draft plan, change-spec and Profile for approval in the editor. The kit prescribes no style: every choice comes from the tech lead.
+description: SDD Phase 2, project setup (CLAUDE.md §2 status UNSET). Detailed interview of the tech lead on functional, technical and architectural choices in plan mode; at close opens the feature branch of CHG-001-project-setup and writes the draft plan, change-spec and Profile as drafts and hands over to Phase 4 (single approval on the complete plan). The kit prescribes no style: every choice comes from the tech lead.
 ---
 
 # SDD · Bootstrap (CHG-001)
@@ -28,8 +28,8 @@ The tech lead is the solution architect: the interview is **detailed** and **ass
 Closing, in this order:
 1. Delegate to `sdd-architect` the **scaffolding design draft** (tables Design + Test design, as in `sdd-design-review`) from the answers.
 2. `ExitPlanMode`, then `sdd-change-init` §A (branch, folder, drafts). No sprint exists yet: A1b records `Open Sprint 1` (end date asked by `sdd-sprint` §1; applied at §B2, together with CHG-001's parent task and subtasks).
-3. Write into CHG-001's draft `plan.md`: §0 **F/A/T recap** (Functional · Architectural · Technical, one line per decision), the `Project Profile` section (below), the Decision Log and the scaffolding design in §5–§6; seed `change-spec.md` with block F. Update `⏱ Reading time`, open `plan.md` in the editor, short verdict in chat.
-4. `AskUserQuestion` (`Approve` · `Edit (describe in Other)`): edits applied literally to the file, which is re-opened; loop (rounds D<k>) until approved. Then Phase 4 (`sdd-plan-proposal`) defines tasks and ADR drafts.
+3. Write into CHG-001's draft `plan.md`: §0 **F/A/T recap** (Functional · Architectural · Technical, one line per decision), the `Project Profile` section (below), the Decision Log and the scaffolding design in §5–§6; seed `change-spec.md` with block F. Update `⏱ Reading time`.
+4. **No approval is asked here**: continue straight to Phase 4 (`sdd-plan-proposal`), which defines tasks and ADR drafts and asks the single approval on the complete plan.
 
 ## 3. Output in the plan (CHG-001)
 - **Project Profile** (YAML block to write into `CLAUDE.md §2` at execution). Every value is a tech lead answer:
@@ -77,7 +77,7 @@ ci: <provider|none>
 - `docs/FUNCTIONAL_SPEC.md` seeded with block F (vision, actors, capabilities, rules, NFRs, out of scope).
 - Mandatory ADRs: `ADR-0001` stack and runtime, `ADR-0002` architecture (style, topology, modeling, dependency rules), `ADR-0003` test strategy. Further ADRs (persistence, integration) where applicable.
 - Change set: scaffolding (manifest, build config, lint, test, folders per `architecture.package_layout`, `.gitignore`, optional CI), plus a *walking skeleton* with one green end-to-end test written per `test_strategy`.
-- The scaffolding change set is drafted by `sdd-architect` and approved with the file; the plan shows it as table file / class / method · signature · abstract.
+- The scaffolding change set is drafted by `sdd-architect` and approved with the plan; the plan shows it as table file / class / method · signature · abstract.
 
 ## 4. Execution (in Phase 5, dedicated tasks)
 1. Write the Profile block into `CLAUDE.md` between `SDD:PROFILE:BEGIN/END`.

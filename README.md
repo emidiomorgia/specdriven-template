@@ -25,7 +25,7 @@ A **kit** you drop into any repository. It turns Claude Code into a disciplined 
 | You get | How |
 |---------|-----|
 | **No assumptions** | a structured interview (Functional → Technical → Architectural); inferred facts are only proposed for confirmation |
-| **You own the design** | classes, methods, signatures, placement, test classes and test methods are approved by you before any code |
+| **You own the design** | classes, methods, signatures, placement, test classes and test methods are approved by you, together with the plan, before any code |
 | **Files, not chat walls** | every approval point is a `.md` opened in your editor, with its **⏱ reading time** on line 2 |
 | **Independent QA** | the agent that writes the code never verifies it (`sdd-developer` ≠ `sdd-verifier`) |
 | **Reviewable work** | tasks capped at ~400 LOC / ~10 files / 1 concern; plan ≤ ~2 pages; closure review ≤ ~2 pages |
@@ -52,8 +52,8 @@ flowchart TD
   P3 -.->|"park the request"| IDEAS
   P2 -->|"ExitPlanMode · branch opened · files written"| A2
   P3 -->|"ExitPlanMode · branch opened · files written"| A3
-  A2["📄 plan.md + change-spec.md<br/>opened in editor"]:::file -->|"you approve / edit"| P4
-  A3["📄 plan.md + change-spec.md<br/>opened in editor"]:::file -->|"you approve / edit"| P4
+  A2["📄 draft plan.md + change-spec.md<br/>no approval yet"]:::file -->|"hand-off"| P4
+  A3["📄 draft plan.md + change-spec.md<br/>no approval yet"]:::file -->|"hand-off"| P4
   subgraph BRANCH["FEATURE BRANCH feature/CHG-NNN-slug"]
     direction TB
     P4["④ Plan<br/>/sdd-plan-proposal<br/>tasks · ADR drafts · optional questions"]:::tl
@@ -81,9 +81,9 @@ flowchart TD
 | # | Phase | Who | Prompt that starts it | Manual command | You read & approve |
 |---|-------|-----|-----------------------|----------------|--------------------|
 | 1 | Kit setup / upgrade | 🤖 | `Run @SETUP_PROMPT.md` | same | — |
-| 2 | Bootstrap *(first change only)* | 👤 | *"Set up the project: …"* in plan mode | `/sdd-bootstrap` | `plan.md` (recap F/A/T, Profile, scaffolding design) |
-| 3 | Change interview | 👤 | *"Add feature X"* (or pick an idea) in plan mode | `/sdd-interview` | `plan.md` (recap F/A/T, decisions, design) + `change-spec.md` |
-| 4 | Plan | 👤 | *"Proceed with the plan"* | `/sdd-plan-proposal` | `plan.md` complete + ADR drafts |
+| 2 | Bootstrap *(first change only)* | 👤 | *"Set up the project: …"* in plan mode | `/sdd-bootstrap` | — *(drafts only: the single approval is in Phase 4)* |
+| 3 | Change interview | 👤 | *"Add feature X"* (or pick an idea) in plan mode | `/sdd-interview` | — *(drafts only: the single approval is in Phase 4)* |
+| 4 | Plan | 👤 | *"Proceed with the plan"* | `/sdd-plan-proposal` **`plan.md` complete (recap, design, tasks, risks) + ADR drafts: the single approval gate** |
 | 5 | Execute | 🤖 | *"Execute the plan"* | `/sdd-execute` | — |
 | 6 | Verify | 🤖 | (inside Execute) | inside `/sdd-execute` | `changelog.md` (informational) |
 | 7 | Closure review | 👤 | *"Present the closure review"* | `/sdd-closure` | `closure-report.md` |
@@ -188,7 +188,7 @@ Claude starts the bootstrap interview. From here follow [the full cycle](#-a-ful
 ## 🧭 A full cycle: from virgin project to closed change
 Two routes lead to the same result: **by prompt** (natural language, Claude picks the skill) or **by manual commands** (you type each `/skill`). This section follows the prompt route; the [next one](#-the-same-cycle-with-manual-commands) lists the commands.
 
-> **Reading time** — every file Claude opens in the editor starts with `⏱ Reading time: ~N min` (words ÷ 200). Plan ≤ ~2 pages, closure review ≤ ~2 pages, design round ≤ ~1 page.
+> **Reading time** — every file Claude opens in the editor starts with `⏱ Reading time: ~N min` (words ÷ 200). Plan ≤ ~2 pages, closure review ≤ ~2 pages, design tables ≤ ~1 page.
 
 ### Step 1 · Kit setup (once per project)
 ```text
@@ -208,8 +208,8 @@ Claude: (sdd-bootstrap) greenfield detected. Interview, one block at a time, opt
 When the interview is closed, Claude:
 1. drafts the scaffolding design (`sdd-architect`);
 2. leaves plan mode, opens branch **`feature/CHG-001-project-setup`**;
-3. writes `docs/changes/CHG-001-project-setup/plan.md` and `change-spec.md` and **opens them in your editor**;
-4. asks: **Approve** · **Edit**. Describe edits in plain words — they are applied literally and the file is re-opened until you approve.
+3. writes `docs/changes/CHG-001-project-setup/plan.md` and `change-spec.md` as drafts;
+4. **asks nothing**: goes straight to Step 4, where the complete plan (design included) is opened in your editor for the single approval.
 
 ### Step 3 · Change interview (every later change)
 Plan mode on, Profile `SET`.
@@ -217,8 +217,7 @@ Plan mode on, Profile `SET`.
 You:    Add room availability search.        (or: pick an idea from the Backlog — Claude lists them first)
 Claude: (sdd-interview) intake with sdd-explorer, then interview F → T → A, each answer confirmed, nothing assumed.
         Sprint: place in Sprint 1 (active) · or close it and open Sprint 2 (unfinished work is carried over).
-        At close: design draft → branch feature/CHG-002-availability-search → plan.md + change-spec.md opened.
-You:    Approve   (or: "rename Slot to TimeSlot" → file updated and re-opened)
+        At close: design draft → branch feature/CHG-002-availability-search → plan.md + change-spec.md written as drafts (no approval yet).
 ```
 What you read in `plan.md` at this point:
 
@@ -234,8 +233,8 @@ What you read in `plan.md` at this point:
 You:    Proceed with the plan.
 Claude: (sdd-plan-proposal) may ask a few questions on task definition (flags, rollout, ADR options), then completes plan.md:
         ADR drafts · tasks in parallel waves (≤ ~400 LOC, ≤ ~10 files, 1 concern each) · risks · out of scope
-        → plan.md and ADR drafts opened in the editor
-You:    Approve.
+        → plan.md (design included) and ADR drafts opened in the editor
+You:    Approve.   (or: "rename Slot to TimeSlot" → file updated, affected tasks re-derived, whole plan re-opened)
 Claude: plan → Approved · parent task "CHG-002 · …" in Sprint 1 (the idea, if any, converted in place) + one subtask per plan task · ROADMAP updated
 ```
 
@@ -297,7 +296,7 @@ You never type `ExitPlanMode`, the branch creation, or the approvals: the skills
 | `/sdd-kit-evolve` | change the pipeline itself |
 | `/sdd-setup-prompt` · `--check` | regenerate / verify `SETUP_PROMPT.md` |
 
-> **Resume**: on a `feature/CHG-*` branch Claude reads `plan.md` (`Draft` → back to the interview/approval, `Approved` → execution) and the change's parent task and subtasks, and continues from where you left.
+> **Resume**: on a `feature/CHG-*` branch Claude reads `plan.md` (`Draft` → back to plan proposal/approval, `Approved` → execution) and the change's parent task and subtasks, and continues from where you left.
 
 ---
 
@@ -412,13 +411,13 @@ Distribute: copy the new `SETUP_PROMPT.md` into each project and run the [upgrad
 | Architectural | layered modular monolith · domain has no dependencies |
 | Technical     | TypeScript 5 / Fastify / Vitest · error model: Result type |
 
-## 5. Change set (TL-approved design)
+## 5. Change set (design, binding once the plan is approved)
 | # | File | Op | Class | Placement | Method — signature | Abstract |
 |---|------|----|-------|-----------|--------------------|----------|
 | 1 | src/domain/booking-service.ts | A | BookingService | domain / service | create(input: NewBooking): Result<Booking, BookingError> | rejects overlaps, persists via port |
 | 2 | src/infra/booking-repository.ts | A | BookingRepository | infra / adapter | findOverlapping(room: RoomId, slot: Slot): Promise<Booking[]> | query by room and time slot |
 ```
-You answer *"rename `Slot` to `TimeSlot`"* → the file is updated and re-opened → *Approve*.
+You answer *"rename `Slot` to `TimeSlot`"* → the plan is updated and re-opened → *Approve*.
 
 **Execution and closure**: waves of `sdd-developer` on disjoint files, independent `sdd-verifier` on each task, global verification, commit `feat(CHG-001): project setup`. The closure review opens as `closure-report.md`:
 ```text
@@ -515,12 +514,12 @@ Claude uses `code -r <file>`. If the `code` CLI is not on your PATH, it prints t
 
 <details><summary><b>Why does the branch appear only after the interview?</b></summary>
 
-The interview runs in plan mode (read-only, safe to explore). When it closes, Claude leaves plan mode, opens the feature branch and writes the files, so you approve real documents instead of chat text.
+The interview runs in plan mode (read-only, safe to explore). When it closes, Claude leaves plan mode, opens the feature branch and writes the drafts; you approve once, on the complete plan, as a real document instead of chat text.
 </details>
 
 <details><summary><b>I rejected the plan. What now?</b></summary>
 
-Describe the edits. They are applied literally, the reading time is recomputed and the whole file is re-opened. There is no iteration cap. Design changes go back through the design rounds D<k>.
+Describe the edits. They are applied literally, the reading time is recomputed and the whole file is re-opened. There is no iteration cap. Design edits make the architect re-derive the affected tasks and ADR drafts, then the whole plan is re-opened.
 </details>
 
 <details><summary><b>I cancel a change halfway.</b></summary>

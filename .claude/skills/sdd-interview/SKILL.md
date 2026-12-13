@@ -1,6 +1,6 @@
 ---
 name: sdd-interview
-description: SDD Phase 3. Structured interview of the tech lead (functional, technical, architectural) through AskUserQuestion in plan mode; at close drafts the design, opens the feature branch and writes the draft plan and change-spec for approval in the editor. Used for every new change request; never assumes.
+description: SDD Phase 3. Structured interview of the tech lead (functional, technical, architectural) through AskUserQuestion in plan mode; at close drafts the design, opens the feature branch and writes the draft plan and change-spec as drafts and hands over to Phase 4 (single approval on the complete plan). Used for every new change request; never assumes.
 ---
 
 # SDD · Interview
@@ -28,8 +28,7 @@ description: SDD Phase 3. Structured interview of the tech lead (functional, tec
 | Area | Decision | Source (TL / TL-confirmed <…>) | Rationale |
 
 4. **Design draft**: delegate to `sdd-architect` (internal step, `sdd-design-review`; the tech lead does not run it) the Design and Test design tables. If the change adds no class, module or public method, record `Design: N/A — <reason>` (confirmed by the tech lead).
-5. **Hand-off**: `ExitPlanMode`; `sdd-change-init` §A (branch, folder, drafts); write the **F/A/T recap** (Functional · Architectural · Technical, one line per decision) into `plan.md` §0 and the Decision Log into §2, FR/NFR/AC into `change-spec.md`, the design tables into plan §5–§6. Update `⏱ Reading time`, open `plan.md` in the editor, short verdict in chat.
-6. `AskUserQuestion` (`Approve` · `Edit (describe in Other)`): edits applied **literally** to the file, which is re-opened; loop (rounds D<k>, no cap; one architectural area per round if over budget) until approved. Never change an approved element on your own. Then Phase 4 (`sdd-plan-proposal`).
+5. **Hand-off**: `ExitPlanMode`; `sdd-change-init` §A (branch, folder, drafts); write the **proposed** F/A/T recap (Functional · Architectural · Technical, one line per decision) into `plan.md` §0 and the Decision Log into §2, FR/NFR/AC into `change-spec.md`, the design tables into plan §5–§6. Update `⏱ Reading time`. **No approval is asked here**: continue straight to Phase 4 (`sdd-plan-proposal`), the single approval gate on the complete plan.
 
 ## Question bank (select the relevant questions; every section is asked)
 
