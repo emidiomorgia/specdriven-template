@@ -1,6 +1,6 @@
 ---
 name: sdd-design-review
-description: SDD Phase 3 (internal step of sdd-interview and sdd-bootstrap; the tech lead does not run it). Drafts, through sdd-architect, the design of the change - classes, modules, methods (names, parameters, return types, architectural placement) and test classes and methods - which the tech lead then decides on the opened plan.md. The approved design is binding for the plan and the developers.
+description: SDD Phase 3 (internal step of sdd-interview and sdd-bootstrap; the tech lead does not run it). Drafts, through sdd-architect, the design of the change - classes, modules, methods (names, parameters, return types, architectural placement) and test classes and methods - which the tech lead decides together with the plan (single approval gate, Phase 4). The design, once the plan is approved, is binding for the plan and the developers.
 ---
 
 # SDD · Design review
@@ -22,12 +22,12 @@ Delegate to `sdd-architect` (input: request, context map, Decision Log, §2 Prof
 
 Signatures in the Profile's language (parameter types, return type, generics, async, errors). Test naming per `test_strategy.naming`; test placement per `test_strategy.layout`.
 
-## 2. Review loop (round D<k>, on the file)
-After `ExitPlanMode` and `sdd-change-init` §A the tables are written **in full** into `plan.md` §5–§6 (≤ ~60 lines per round, CLAUDE.md §8; larger designs → one round per architectural area), together with the recap. The tech lead approves or edits through `AskUserQuestion` on the opened file.
-1. Update `⏱ Reading time`, open `plan.md`, short verdict in chat.
-2. Edits: apply them **literally** (names, types, placement, tests as written by the tech lead), re-open the file, ask again. No iteration cap.
-3. Never change an accepted element on your own: a later need to change it reopens the review for that element.
+## 2. Review (inside the plan gate, round P<k>)
+After `ExitPlanMode` and `sdd-change-init` §A the tables are written **in full** into `plan.md` §5–§6 as the *proposed* design. **No separate approval**: the tech lead reviews and approves them with the complete plan (`sdd-plan-proposal`, round P<k>).
+1. Edits to §5–§6 are applied **literally** (names, types, placement, tests as written by the tech lead); `sdd-architect` then re-derives the affected tasks and ADR drafts.
+2. Design tables over ~60 lines → detail in an appendix file linked from the plan (CLAUDE.md §8).
+3. After plan approval never change an element on your own: a later need to change it goes back to the tech lead.
 
 ## 3. Output
-- **TL-approved design**: the final tables in plan §5 (change set) and §6 (test plan); `sdd-plan-proposal` keeps them **verbatim**.
-- Decision Log row: `Design | approved round D<k> | TL | <n elements, m tests>`.
+- **Design**: the tables in plan §5 (change set) and §6 (test plan); binding once the plan is `Approved`.
+- Decision Log row: `Design | approved with plan P<k> | TL | <n elements, m tests>` (written at approval).

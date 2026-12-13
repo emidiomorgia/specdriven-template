@@ -1,5 +1,13 @@
 # SDD Kit — Changelog
 
+## v2.3.0 — 2026-12-13
+### Changed
+- **Single approval gate before execution.** The interview (Phases 2–3) no longer ends with an approval: it writes the drafts (recap, Decision Log, proposed design in plan §5–§6, `change-spec.md`) and hands over to Phase 4, where the complete `plan.md` (design, tasks, ADR drafts, risks) is approved once (round P<k>). Rounds D<k> removed.
+- The design becomes binding at plan approval (was: at the design gate). A design edit at the gate makes `sdd-architect` re-derive the affected tasks and ADR drafts; the whole plan is re-opened.
+- Design tables over ~60 lines go to an appendix file linked from the plan (CLAUDE.md §8); per-area design rounds removed.
+- Touched: CLAUDE.md §3 (draft-on-branch, rows 2–4, resume), §4/§8; skills `sdd-interview`, `sdd-bootstrap`, `sdd-design-review`, `sdd-plan-proposal`, `sdd-change-init`; agent `sdd-architect`; plan template (§5/§6 headings, Decision Log row); READMEs.
+### Migration
+- In-flight change on a feature branch with `Status: Draft` and §5–§6 already written: resume at Phase 4 (`sdd-plan-proposal`); no artifact rewrite needed. Decision Log row `approved round D<k>` stays valid as history.
 ## v2.2.0 — 2026-12-13
 ### Added
 - **Sprint model on Backlog.md**: milestone `Sprint N` = sprint · parent task `CHG-NNN · <title>` = change (user story) · subtasks = plan tasks. Subtasks carry their own `-m "Sprint N"` (Backlog.md does not inherit it).

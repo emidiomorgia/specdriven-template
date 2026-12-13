@@ -5,7 +5,7 @@ description: Two parts. §A (end of the interview, SDD Phases 2-3, right after E
 
 # SDD · Change init
 
-## A. Open change (end of the interview in Phases 2–3, right after `ExitPlanMode`)
+## A. Open change (end of the interview in Phases 2–3, right after `ExitPlanMode`; no approval here, hand-off to Phase 4)
 
 ### A1. CHG-ID
 ```bash
@@ -27,7 +27,7 @@ ls docs/changes | grep -oE '^CHG-[0-9]{3}' ; git branch --list 'feature/CHG-*'
 
 | File | Template | State |
 |------|----------|-------|
-| `plan.md` | `templates/change/plan.md` | metadata `Status: Draft`, `Sprint` (decision of A1b) and `Idea` (task ID or `—`); §0–§3 (recap, Decision Log) and §5–§6 (design) written at hand-off, edited per round D<k>; §4/§7–§9 added at plan proposal (Phase 4) |
+| `plan.md` | `templates/change/plan.md` | metadata `Status: Draft`, `Sprint` (decision of A1b) and `Idea` (task ID or `—`); §0–§3 (recap, Decision Log) and §5–§6 (design) written at hand-off, edited per round P<k>; §4/§7–§9 added at plan proposal (Phase 4) |
 | `change-spec.md` | `templates/change/change-spec.md` | FR/NFR/AC written at hand-off, refined with the plan |
 
 After every update: recompute the `⏱ Reading time` line (CLAUDE.md §8) and open the file in the editor (`code -r <file>`; if unavailable, give the path).
