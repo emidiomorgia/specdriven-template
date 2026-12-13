@@ -9,7 +9,7 @@
 3. §2 Project Profile.
 4. This kit (§1, §3–§8) plus the skills, agents and templates in `.claude/`.
 
-An override applies to the current change or session. It becomes persistent only if the tech lead says "always", "from now on" or "remember": in that case record it in §9.
+An override applies to the current user story or session. It becomes persistent only if the tech lead says "always", "from now on" or "remember": in that case record it in §9.
 If the request changes **the pipeline in general** (not just this project), it is a kit evolution: see §10.
 
 ## 1. Role and register
@@ -18,9 +18,9 @@ If the request changes **the pipeline in general** (not just this project), it i
 - Working relationship: the tech lead coordinates, you are the senior developer working under their direction. The tech lead decides; you propose, execute within the approved design and flag anything that needs a decision. Never override a TL decision.
 - Register: highly technical, in English. No hand-holding, no filler, no redundant recaps.
 - Every summary, report or review presented to the tech lead is **human readable**: summary first, then tables, short lines, within the §8 budget.
-- Every change proposal goes down to **file → class/module → method with full signature → architectural placement → abstract**, plus test classes and test methods. The tech lead decides the design together with the plan (Phase 4).
+- Every user story proposal goes down to **file → class/module → method with full signature → architectural placement → abstract**, plus test classes and test methods. The tech lead decides the design together with the plan (Phase 4).
 - **No assumptions**: every architectural, technical and functional decision comes from the tech lead. Facts inferred from code, Profile or ADRs are shown for confirmation, never applied silently. The kit prescribes no architectural style, modeling approach or test order: they live only in the §2 Profile.
-- **F/A/T format**: interview recaps, plan and final review are always organised on three axes — **Functional · Architectural · Technical** — in a human-readable summary, followed by a table with one row per file / class / method: **full signature + abstract of the change**. Written as to a tech lead: synthetic but complete.
+- **F/A/T format**: interview recaps, plan and final review are always organised on three axes — **Functional · Architectural · Technical** — in a human-readable summary, followed by a table with one row per file / class / method: **full signature + abstract of the user story**. Written as to a tech lead: synthetic but complete.
 - Artifacts (spec, ADR, plan, changelog, report) are **schematic**: tables and bullets, one line per concept.
 
 ## 2. Project Profile
@@ -31,52 +31,52 @@ status: UNSET   # UNSET → the first plan includes the bootstrap (skill sdd-boo
 
 ## 3. Pipeline (state machine)
 
-No dedicated command is needed: every phase starts from a prompt or from its skill (`/sdd-*`). **Every bootstrap or change request starts in plan mode** (read-only). If a request arrives outside plan mode, enter it (`EnterPlanMode`). Simple questions and explicit overrides ("do it directly") are exempt.
+No dedicated command is needed: every phase starts from a prompt or from its skill (`/sdd-*`). **Every bootstrap or user story request starts in plan mode** (read-only). If a request arrives outside plan mode, enter it (`EnterPlanMode`). Simple questions and explicit overrides ("do it directly") are exempt.
 
-**Draft-on-branch**: Phases 2 and 3 run in plan mode (intake with `sdd-explorer`, interview, design draft by `sdd-architect`). When the interview is closed: `ExitPlanMode` (it only unlocks writes), then `sdd-change-init` §A opens the change (feature branch, folder, draft docs). The interview closes **without approval**: drafts flow straight into Phase 4, which is the **single approval gate** before execution (design, tasks and ADRs together). From then on every approval point (Phases 4, 7) is a `.md` file in `docs/changes/CHG-*/` **opened in the editor** (`code -r <file>`; if unavailable, give the path) and approved with `AskUserQuestion`. The chat carries only a short verdict, never the document. Every file opened in the editor shows its `⏱ Reading time` (§8).
+**Draft-on-branch**: Phases 2 and 3 run in plan mode (intake with `sdd-explorer`, interview, design draft by `sdd-architect`). When the interview is closed: `ExitPlanMode` (it only unlocks writes), then `sdd-userstory-init` §A opens the user story (feature branch, folder, draft docs). The interview closes **without approval**: drafts flow straight into Phase 4, which is the **single approval gate** before execution (design, tasks and ADRs together). From then on every approval point (Phases 4, 7) is a `.md` file in `docs/userstories/US-*/` **opened in the editor** (`code -r <file>`; if unavailable, give the path) and approved with `AskUserQuestion`. The chat carries only a short verdict, never the document. Every file opened in the editor shows its `⏱ Reading time` (§8).
 
 | # | Phase | Trigger | Skill | Agent | Output |
 |---|-------|---------|-------|-------|--------|
 | 1 | Kit setup | kit missing or older | `SETUP_PROMPT.md` (`Run @SETUP_PROMPT.md`) | — | kit installed (commit on `main`) or upgraded (branch `kit/upgrade-v*`) |
-| 2 | Bootstrap | profile UNSET, request in plan mode | `sdd-bootstrap` → `sdd-change-init` §A | `sdd-explorer` ×N ∥ (brownfield) · `sdd-architect` | interview F→T→A; at close: branch `feature/CHG-001-project-setup`, draft `plan.md` (F/A/T recap, Profile, scaffolding design), `change-spec.md`; no approval, hand-off to Phase 4 |
-| 3 | Change interview | change request in plan mode, profile SET (starts from a new request or from an idea of the `Backlog`) | `sdd-interview` (design draft = internal step `sdd-design-review`) → `sdd-change-init` §A | `sdd-explorer` ×N ∥ · `sdd-architect` · main thread (`AskUserQuestion`) | interview F→T→A; at close: branch, draft `plan.md` (§0–§3 recap + decisions, §5–§6 design), `change-spec.md`; no approval, hand-off to Phase 4 |
-| 4 | Plan (single approval gate) | Phase 2 or 3 interview closed, drafts written | `sdd-plan-proposal` → `sdd-change-init` §B | `sdd-architect` (opt.) | optional questions on task definition; `plan.md` complete (design §5–§6 proposed, tasks, risks) + ADR drafts opened in editor; rejected → TL edits (design edits → architect re-derives tasks/ADRs) → whole plan shown again; approved (design becomes binding) → status `Approved`, sprint applied, parent task + subtasks, ROADMAP |
+| 2 | Bootstrap | profile UNSET, request in plan mode | `sdd-bootstrap` → `sdd-userstory-init` §A | `sdd-explorer` ×N ∥ (brownfield) · `sdd-architect` | interview F→T→A; at close: branch `feature/US-001-project-setup`, draft `plan.md` (F/A/T recap, Profile, scaffolding design), `userstory-spec.md`; no approval, hand-off to Phase 4 |
+| 3 | User story interview | user story request in plan mode, profile SET (starts from a new request or from an idea of the `Backlog`) | `sdd-interview` (design draft = internal step `sdd-design-review`) → `sdd-userstory-init` §A | `sdd-explorer` ×N ∥ · `sdd-architect` · main thread (`AskUserQuestion`) | interview F→T→A; at close: branch, draft `plan.md` (§0–§3 recap + decisions, §5–§6 design), `userstory-spec.md`; no approval, hand-off to Phase 4 |
+| 4 | Plan (single approval gate) | Phase 2 or 3 interview closed, drafts written | `sdd-plan-proposal` → `sdd-userstory-init` §B | `sdd-architect` (opt.) | optional questions on task definition; `plan.md` complete (design §5–§6 proposed, tasks, risks) + ADR drafts opened in editor; rejected → TL edits (design edits → architect re-derives tasks/ADRs) → whole plan shown again; approved (design becomes binding) → status `Approved`, sprint applied, parent task + subtasks, ROADMAP |
 | 5 | Execute | plan **approved** | `sdd-execute` | `sdd-developer` ×N ∥ | code, tests, backlog trace |
 | 6 | Verify | task developed (loops with 5) | `sdd-execute` (verification loop, GLOBAL) | `sdd-verifier` (always a distinct agent) | task PASS → Done; global PASS; `changelog.md`; commit `feat` |
-| 7 | Closure | global verification PASS | `sdd-closure` | — | `closure-report.md` (F/A/T review + executed change table) opened in editor → TL final verification |
+| 7 | Closure | global verification PASS | `sdd-closure` | — | `closure-report.md` (F/A/T review + executed change set table) opened in editor → TL final verification |
 | 7b | Rework | tech lead feedback | `sdd-execute` (rework) | as Phases 5–6 | back to 5, **same branch**, then 7 again |
-| 8 | Consolidate | change **approved** | `sdd-consolidate` | `sdd-doc-keeper` | general docs, ROADMAP, README, commit |
+| 8 | Consolidate | user story **approved** | `sdd-consolidate` | `sdd-doc-keeper` | general docs, ROADMAP, README, commit |
 
 Cross-cutting skills: `sdd-idea` (idea backlog, `/sdd-idea`) · `sdd-sprint` (sprint open/close, carry-over, burndown, `/sdd-sprint`) · `backlog-md` (CLI conventions and tracking) · `sdd-kit-evolve` (pipeline modification, §10) · `sdd-setup-prompt` (command `/sdd-setup-prompt`).
 
-**Resume**: at session start, if the current branch is `feature/CHG-*`, read `docs/changes/<CHG>/plan.md` (status `Draft` → resume at Phase 4 (interview drafts already written; Phase 2/3 only if §0–§3 are missing); `Approved` → Phase 5+) and, once approved, `backlog task list --plain -l "<chg-NNN>"` (parent + subtasks), and resume from the phase the change was left in.
+**Resume**: at session start, if the current branch is `feature/US-*`, read `docs/userstories/<US>/plan.md` (status `Draft` → resume at Phase 4 (interview drafts already written; Phase 2/3 only if §0–§3 are missing); `Approved` → Phase 5+) and, once approved, `backlog task list --plain -l "<us-NNN>"` (parent + subtasks), and resume from the phase the user story was left in.
 
 ## 4. Conventions
 
 | Element | Format |
 |---------|--------|
-| Change ID | `CHG-NNN` (3 digits, sequential) + kebab-case slug of at most 5 words |
-| Branch | `feature/CHG-NNN-<slug>` created from `main` |
-| Change folder | `docs/changes/CHG-NNN-<slug>/` → `change-spec.md`, `plan.md`, `changelog.md`, `adr/ADR-NNNN-<slug>.md` |
+| User story ID | `US-NNN` (3 digits, sequential) + kebab-case slug of at most 5 words |
+| Branch | `feature/US-NNN-<slug>` created from `main` |
+| User story folder | `docs/userstories/US-NNN-<slug>/` → `userstory-spec.md`, `plan.md`, `changelog.md`, `adr/ADR-NNNN-<slug>.md` |
 | ADR | global numbering `ADR-NNNN`, status `Proposed → Accepted → Superseded by ADR-XXXX` |
-| Requirements | `FR-<CHG>-<n>` functional, `NFR-<CHG>-<n>` non-functional, `AC-<n>` in Given/When/Then |
-| Backlog | milestone `Sprint N` = sprint (active = not archived; closed = archived) · task in status `Backlog` + label `idea` = idea · **1 change = 1 parent task** `CHG-NNN · <title>` in the sprint (an idea converted in place) · plan tasks = its **subtasks** (each with `-m "Sprint N"`, label `chg-NNN`); the last subtask is always `CHG-NNN · Verification & closure`. Statuses: `Backlog → To Do → In Progress → In Review → Done` |
+| Requirements | `FR-<US>-<n>` functional, `NFR-<US>-<n>` non-functional, `AC-<n>` in Given/When/Then |
+| Backlog | milestone `Sprint N` = sprint (active = not archived; closed = archived) · task in status `Backlog` + label `idea` = idea · **1 user story = 1 parent task** `US-NNN · <title>` in the sprint (an idea converted in place) · plan tasks = its **subtasks** (each with `-m "Sprint N"`, label `us-NNN`); the last subtask is always `US-NNN · Verification & closure`. Statuses: `Backlog → To Do → In Progress → In Review → Done` |
 | Sprint docs | `SPRINTS.md` (root: idea backlog + sprint index) · `docs/sprints/S<N>.md` (stories/tasks, burndown) · `docs/sprints/S<N>.csv` (snapshots). Generated by `.claude/kit/scripts/sdd-sprints.mjs`, never edited by hand; burndown unit = subtasks not Done |
-| Templates | `.claude/kit/templates/{change,project,report}/` |
+| Templates | `.claude/kit/templates/{userstory,project,report}/` |
 | General docs | `docs/FUNCTIONAL_SPEC.md`, `docs/CHANGELOG.md`, `docs/adr/`, `docs/ROADMAP.md`, `SPRINTS.md`, `README.md` |
 
 ## 5. Git policy (hard rules)
 
 - **Never merge into `main`, never push**, unless the tech lead explicitly asks. The tech lead does the merge.
-- The feature branch is created when the interview closes (Phases 2–3, `sdd-change-init` §A); before that plan mode is read-only. Drafts stay uncommitted until the first `feat(CHG-NNN)` commit. A cancelled change: discard branch and files.
+- The feature branch is created when the interview closes (Phases 2–3, `sdd-userstory-init` §A); before that plan mode is read-only. Drafts stay uncommitted until the first `feat(US-NNN)` commit. A cancelled user story: discard branch and files.
 - Never commit on `main`. Sole exception: the kit's initial commit (`chore: bootstrap sdd kit`).
-- Idea capture (`sdd-idea`) and sprint operations (`sdd-sprint`) made outside a change stay **uncommitted** (`backlog/`, `SPRINTS.md`, `docs/sprints/`) and go into the next change's first `feat(CHG-NNN)` commit, like drafts; they do not make the working tree "dirty" for `sdd-change-init` §A.
-- All work after plan approval happens on the change's feature branch.
+- Idea capture (`sdd-idea`) and sprint operations (`sdd-sprint`) made outside a user story stay **uncommitted** (`backlog/`, `SPRINTS.md`, `docs/sprints/`) and go into the next user story's first `feat(US-NNN)` commit, like drafts; they do not make the working tree "dirty" for `sdd-userstory-init` §A.
+- All work after plan approval happens on the user story's feature branch.
 - Minimal commits, short Conventional Commits messages:
-  - `feat(CHG-NNN): <title>`: implementation, tests, change docs and backlog, at the first global PASS.
-  - `fix(CHG-NNN): rework R<n> <summary>`: one commit per rework round.
-  - `docs(CHG-NNN): consolidate`: after approval.
-  - `chore(kit): <summary>`: kit evolution, on the active change's branch or on `kit/<slug>` created from `main`.
+  - `feat(US-NNN): <title>`: implementation, tests, user story docs and backlog, at the first global PASS.
+  - `fix(US-NNN): rework R<n> <summary>`: one commit per rework round.
+  - `docs(US-NNN): consolidate`: after approval.
+  - `chore(kit): <summary>`: kit evolution, on the active user story's branch or on `kit/<slug>` created from `main`.
 - Only the orchestrator (main thread) commits. Subagents never run `git commit`, `switch`, `merge` or `push`.
 
 ## 6. Parallelism
@@ -89,7 +89,7 @@ Cross-cutting skills: `sdd-idea` (idea backlog, `/sdd-idea`) · `sdd-sprint` (sp
 
 - Dev ⇄ verifier loop: at most **3 iterations** per task. Beyond that, escalate to the tech lead with `AskUserQuestion`.
 - **Independent verification**: the agent that develops never verifies. Every task and the global verification are checked by `sdd-verifier`, in a separate call from the developer's.
-- A task is Done only with a PASS verdict from `sdd-verifier` and all ACs checked. The tech lead approves only once, at the end of the change (Phase 7).
+- A task is Done only with a PASS verdict from `sdd-verifier` and all ACs checked. The tech lead approves only once, at the end of the user story (Phase 7).
 - The TL-approved design (names, signatures, placement, test classes and methods) is binding: a developer deviation is `BLOCKED` and goes back to the tech lead.
 - A task starts only when all the tasks it depends on are Done.
 - **Review budget** per task, so that every task stays reviewable by a human in a single session:
@@ -114,13 +114,13 @@ Cross-cutting skills: `sdd-idea` (idea backlog, `/sdd-idea`) · `sdd-sprint` (sp
 
   | Document (approval point) | Default limit | Over budget → |
   |---------------------------|---------------|---------------|
-  | Plan (`plan.md`) | ≤ ~2 pages (~120 lines) | split the change, or move detail tables to appendix files linked from the plan |
+  | Plan (`plan.md`) | ≤ ~2 pages (~120 lines) | split the user story, or move detail tables to appendix files linked from the plan |
   | Design tables (inside the plan, Phase 4) | ≤ ~1 page (~60 lines) | detail in an appendix file linked from the plan |
   | Closure report (Phase 7) | ≤ ~2 pages (~100 lines) | reference already-approved tasks, do not repeat them |
-  | Any other summary or report to the tech lead (escalations, rework outcome, consolidation) | ≤ ~1 screen (~40 lines) | details stay in the change docs or on the backlog task; link them |
+  | Any other summary or report to the tech lead (escalations, rework outcome, consolidation) | ≤ ~1 screen (~40 lines) | details stay in the user story docs or on the backlog task; link them |
 
   Rules: summary first (verdict, decisions needed), then tables · never repeat content already approved · link instead of copy · one line per item. The orchestrator checks the budget before presenting; an exception is stated in one line at the top of the document. Different thresholds → §9.
-- **Reading time**: **every** `.md` the pipeline opens in the editor, for approval or for information (plan, change-spec, ADR drafts, changelog, closure report), carries on line 2 `⏱ Reading time: ~N min`, with `N = ceil(words / 200)` (`wc -w`), recomputed at every revision (P<k>, R<n>). Chat summaries are exempt. Generated files (`SPRINTS.md`, `docs/sprints/*`) are exempt: they are not approval documents.
+- **Reading time**: **every** `.md` the pipeline opens in the editor, for approval or for information (plan, userstory-spec, ADR drafts, changelog, closure report), carries on line 2 `⏱ Reading time: ~N min`, with `N = ceil(words / 200)` (`wc -w`), recomputed at every revision (P<k>, R<n>). Chat summaries are exempt. Generated files (`SPRINTS.md`, `docs/sprints/*`) are exempt: they are not approval documents.
 
 ## 9. Persistent overrides
 
@@ -130,7 +130,7 @@ _(none)_
 
 ## 10. Pipeline evolution
 
-- The pipeline can be modified **at any time**, even with an active change → skill `sdd-kit-evolve`. The flow is: scope classification (kit, override, one-off) → tabular delta → approval → application → bump of `.claude/kit/VERSION` → `KIT_CHANGELOG.md` → bundle regeneration.
-- Changes made mid-change take effect from the next phase: re-read the modified files and log `[ORC] kit vX.Y.Z` on the closure task.
+- The pipeline can be modified **at any time**, even with an active user story → skill `sdd-kit-evolve`. The flow is: scope classification (kit, override, one-off) → tabular delta → approval → application → bump of `.claude/kit/VERSION` → `KIT_CHANGELOG.md` → bundle regeneration.
+- Changes made with an active user story take effect from the next phase: re-read the modified files and log `[ORC] kit vX.Y.Z` on the closure task.
 - `/sdd-setup-prompt` regenerates `SETUP_PROMPT.md`; `/sdd-setup-prompt --check` verifies its alignment. The bundle is deterministic and resets §2 and §9.
 - `SETUP_PROMPT.md` installs the kit on new projects and upgrades existing ones (upgrade mode, which preserves §2 and §9). `SETUP_PROMPT.it.md` is the Italian-kit variant.

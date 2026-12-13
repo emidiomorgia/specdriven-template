@@ -1,13 +1,13 @@
 ---
 name: sdd-bootstrap
-description: SDD Phase 2, project setup (CLAUDE.md §2 status UNSET). Detailed interview of the tech lead on functional, technical and architectural choices in plan mode; at close opens the feature branch of CHG-001-project-setup and writes the draft plan, change-spec and Profile as drafts and hands over to Phase 4 (single approval on the complete plan). The kit prescribes no style: every choice comes from the tech lead.
+description: SDD Phase 2, project setup (CLAUDE.md §2 status UNSET). Detailed interview of the tech lead on functional, technical and architectural choices in plan mode; at close opens the feature branch of US-001-project-setup and writes the draft plan, userstory-spec and Profile as drafts and hands over to Phase 4 (single approval on the complete plan). The kit prescribes no style: every choice comes from the tech lead.
 ---
 
-# SDD · Bootstrap (CHG-001)
+# SDD · Bootstrap (US-001)
 
 ## Trigger
-`CLAUDE.md §2` contains `status: UNSET`. CHG-001 is the **project setup change only**; the first feature is CHG-002 (Phase 3).
-The interview runs in **plan mode** (read-only). Only when it is closed: `ExitPlanMode`, then `sdd-change-init` §A opens CHG-001 (branch `feature/CHG-001-project-setup`, draft `plan.md` and `change-spec.md`).
+`CLAUDE.md §2` contains `status: UNSET`. US-001 is the **project setup user story only**; the first feature is US-002 (Phase 3).
+The interview runs in **plan mode** (read-only). Only when it is closed: `ExitPlanMode`, then `sdd-userstory-init` §A opens US-001 (branch `feature/US-001-project-setup`, draft `plan.md` and `userstory-spec.md`).
 
 ## 1. Detection (brownfield)
 If code exists, launch `sdd-explorer` to infer language, framework, build tool, package structure, test runner, lint and CI. Every inferred fact becomes the first option of a question, labeled `(Detected)`: **never write it into the Profile without the tech lead's answer**.
@@ -27,11 +27,11 @@ The tech lead is the solution architect: the interview is **detailed** and **ass
 
 Closing, in this order:
 1. Delegate to `sdd-architect` the **scaffolding design draft** (tables Design + Test design, as in `sdd-design-review`) from the answers.
-2. `ExitPlanMode`, then `sdd-change-init` §A (branch, folder, drafts). No sprint exists yet: A1b records `Open Sprint 1` (end date asked by `sdd-sprint` §1; applied at §B2, together with CHG-001's parent task and subtasks).
-3. Write into CHG-001's draft `plan.md`: §0 **F/A/T recap** (Functional · Architectural · Technical, one line per decision), the `Project Profile` section (below), the Decision Log and the scaffolding design in §5–§6; seed `change-spec.md` with block F. Update `⏱ Reading time`.
+2. `ExitPlanMode`, then `sdd-userstory-init` §A (branch, folder, drafts). No sprint exists yet: A1b records `Open Sprint 1` (end date asked by `sdd-sprint` §1; applied at §B2, together with US-001's parent task and subtasks).
+3. Write into US-001's draft `plan.md`: §0 **F/A/T recap** (Functional · Architectural · Technical, one line per decision), the `Project Profile` section (below), the Decision Log and the scaffolding design in §5–§6; seed `userstory-spec.md` with block F. Update `⏱ Reading time`.
 4. **No approval is asked here**: continue straight to Phase 4 (`sdd-plan-proposal`), which defines tasks and ADR drafts and asks the single approval on the complete plan.
 
-## 3. Output in the plan (CHG-001)
+## 3. Output in the plan (US-001)
 - **Project Profile** (YAML block to write into `CLAUDE.md §2` at execution). Every value is a tech lead answer:
 
 ```yaml

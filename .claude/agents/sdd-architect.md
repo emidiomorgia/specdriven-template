@@ -14,7 +14,7 @@ Input: request, context map, Decision Log, Project Profile (CLAUDE.md §2), curr
 - **Test design**: `test file | test class | test method | element under test | type | AC`, following `test_strategy.layout`, `test_strategy.naming` and `test_strategy.types`.
 - Where a choice is open (naming, signature shape, placement), give the alternative in one line under the table: the tech lead decides.
 
-## Phase 4 · Plan sections §4, §7, §8 (template `.claude/kit/templates/change/plan.md`)
+## Phase 4 · Plan sections §4, §7, §8 (template `.claude/kit/templates/userstory/plan.md`)
 - **Proposed ADRs**: context, options (≥2), decision and consequences, as bullets.
 - **Task breakdown**: atomic tasks within the **review budget** of CLAUDE.md §7 (default ≤ ~400 LOC, ≤ ~10 files, 1 concern; §9 may redefine it), with concern, estimated size (`LOC / files`), exclusive file sets, dependencies and `wave` (number) for parallelism. Task order follows `test_strategy.order`. If a task exceeds the budget, split it:
   - by architectural area of the Profile, following `dependency_rules`;

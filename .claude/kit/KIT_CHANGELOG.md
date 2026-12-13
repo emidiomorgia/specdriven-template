@@ -1,5 +1,23 @@
 # SDD Kit — Changelog
 
+## v3.0.0 — 2026-12-14
+### Changed
+- **"Change" → "user story"** everywhere (the unit of work is the parent task of a sprint, split into tasks). Not published before: no migration path from `CHG-*`.
+
+| Old | New |
+|-----|-----|
+| change · change request · Change interview | user story · user story request · User story interview |
+| `CHG-NNN` · `FR-<CHG>-<n>` | `US-NNN` · `FR-<US>-<n>` |
+| `feature/CHG-NNN-<slug>` | `feature/US-NNN-<slug>` |
+| `docs/changes/CHG-NNN-<slug>/` · `change-spec.md` | `docs/userstories/US-NNN-<slug>/` · `userstory-spec.md` |
+| skill `sdd-change-init` · `templates/change/` | skill `sdd-userstory-init` · `templates/userstory/` |
+| label `chg-nnn` · task `CHG-NNN · <title>` · commits `feat(CHG-NNN)` | label `us-nnn` · task `US-NNN · <title>` · commits `feat(US-NNN)` |
+
+  "Change set" (the file/class/method design table) keeps its name.
+### Added
+- **Sprint progress charts** (`sdd-sprints.mjs`): a Mermaid pie (tasks Done vs Open) and a bar chart by status, next to the burndown in `docs/sprints/S<N>.md` (closed sprint: Done vs Carried over) and repeated for the active sprint in `SPRINTS.md`.
+- README (EN+IT): section "Backlog.md compatibility and tracking pages" (native `backlog/` data, `SPRINTS.md`, `docs/sprints/S<N>.md`, `docs/ROADMAP.md`, `backlog board|browser`); progress charts in the sprint example.
+
 ## v2.3.0 — 2026-12-13
 ### Changed
 - **Single approval gate before execution.** The interview (Phases 2–3) no longer ends with an approval: it writes the drafts (recap, Decision Log, proposed design in plan §5–§6, `change-spec.md`) and hands over to Phase 4, where the complete `plan.md` (design, tasks, ADR drafts, risks) is approved once (round P<k>). Rounds D<k> removed.

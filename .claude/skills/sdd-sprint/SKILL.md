@@ -1,12 +1,12 @@
 ---
 name: sdd-sprint
-description: Sprint lifecycle on Backlog.md milestones (milestone `Sprint N` = sprint). Open, close with automatic carry-over of unfinished stories and tasks, status, and regeneration of SPRINTS.md and the per-sprint burndown docs. Command /sdd-sprint; also called by sdd-change-init.
+description: Sprint lifecycle on Backlog.md milestones (milestone `Sprint N` = sprint). Open, close with automatic carry-over of unfinished stories and tasks, status, and regeneration of SPRINTS.md and the per-sprint burndown docs. Command /sdd-sprint; also called by sdd-userstory-init.
 argument-hint: "[status | open | close | report]"
 ---
 
 # SDD · Sprint
 
-Model: milestone `Sprint N` (optional `--due-date`) = sprint · parent task `CHG-NNN · …` = change/user story · subtask = task. Unit of the burndown: **subtasks not Done**. The active sprint is the non-archived milestone titled `Sprint N` (at most one).
+Model: milestone `Sprint N` (optional `--due-date`) = sprint · parent task `US-NNN · …` = user story · subtask = task. Unit of the burndown: **subtasks not Done**. The active sprint is the non-archived milestone titled `Sprint N` (at most one).
 
 ## Commands
 | Command | Action |
@@ -23,7 +23,7 @@ Model: milestone `Sprint N` (optional `--due-date`) = sprint · parent task `CHG
 4. `node .claude/kit/scripts/sdd-sprints.mjs sync --event "open"`.
 
 ## 2. Close (+ open the next sprint)
-Preconditions: an active sprint exists. Tasks are read from the current working copy: when a change is in flight, run it **on that change's branch** (Backlog.md does not see tasks that exist only on other branches). Show the tech lead the list to be carried over before applying.
+Preconditions: an active sprint exists. Tasks are read from the current working copy: when a user story is in flight, run it **on that user story's branch** (Backlog.md does not see tasks that exist only on other branches). Show the tech lead the list to be carried over before applying.
 Order matters (the csv rows):
 1. `sync --event "close"`: final row of the closing sprint (while it is still the only sprint).
 2. Open `Sprint N+1` as in §1 steps 1–3 (no sync yet).
@@ -32,8 +32,8 @@ Order matters (the csv rows):
 5. `sync --event "carry-over in: <k> subtasks"`: first row of Sprint N+1 (`total` = carried subtasks).
 6. No commit by itself (CLAUDE.md §5): files go into the next `feat`/`fix` commit.
 
-## 3. Placement of a new change (called by `sdd-change-init` §A)
-`AskUserQuestion`: `Place in Sprint N (active) (Recommended)` · `Close Sprint N and open Sprint N+1` (carry-over of unfinished work, then the new change goes in N+1). No active sprint → open one (§1). The choice is recorded in `plan.md` metadata and **applied** at `sdd-change-init` §B2.
+## 3. Placement of a new user story (called by `sdd-userstory-init` §A)
+`AskUserQuestion`: `Place in Sprint N (active) (Recommended)` · `Close Sprint N and open Sprint N+1` (carry-over of unfinished work, then the new user story goes in N+1). No active sprint → open one (§1). The choice is recorded in `plan.md` metadata and **applied** at `sdd-userstory-init` §B2.
 
 ## Rules
 - A sprint holds subtasks by their **own** milestone: every subtask is created with `-m "Sprint N"` (Backlog.md does not inherit it from the parent).
