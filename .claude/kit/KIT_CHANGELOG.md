@@ -1,5 +1,15 @@
 # SDD Kit — Changelog
 
+## v2.0.0 — 2026-12-13
+### Added
+- Draft-on-branch: the feature branch and the draft `plan.md` / `change-spec.md` exist from the start of Phase 1 (`sdd-change-init` §A). Every approval point (F/A/T recap, design rounds, plan, closure report) is a `.md` file **opened in the editor** and approved with `AskUserQuestion`; chat carries only a short verdict.
+- Reading time: every `.md` submitted for approval carries `⏱ Reading time: ~N min` on line 2 (`ceil(words/200)`), recomputed at every revision (CLAUDE.md §8, templates).
+- Closure report is a file: `docs/changes/CHG-*/closure-report.md`, rewritten at each rework round.
+### Changed
+- Plan mode covers Phase 0 only and ends with `ExitPlanMode` (it just unlocks writes); `ExitPlanMode` no longer approves the plan.
+- `sdd-change-init` split in §A Open change (Phase 1) and §B Approve (Phase 3: plan status, ADR files, backlog, ROADMAP). Plan template status `Draft → Approved`.
+- Resume rule reads the plan status (`Draft`/`Approved`). Bootstrap (CHG-001) follows the same loop: Profile and recap live in its `plan.md`.
+
 ## v1.6.0 — 2026-12-12
 ### Added
 - Functional · Architectural · Technical (F/A/T) format for every tech lead touchpoint: interview recap (`sdd-interview`, `sdd-bootstrap`), plan §0 TL summary, closure review. Each is followed by a file / class / method table with full signature and abstract.

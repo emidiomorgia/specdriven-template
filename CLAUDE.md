@@ -33,21 +33,23 @@ status: UNSET   # UNSET → the first plan includes the bootstrap (skill sdd-boo
 
 No dedicated command is needed. **Every change request in plan mode starts Phase 0.** If a change request arrives outside plan mode, enter plan mode (`EnterPlanMode`). Simple questions and explicit overrides ("do it directly") are exempt.
 
+**Draft-on-branch**: plan mode covers Phase 0 only (read-only). Phase 0 ends with `ExitPlanMode` (it only unlocks writes). From the start of Phase 1 the change exists on its feature branch, and every approval point (recap, design, plan, closure) is a `.md` file in `docs/changes/CHG-*/` **opened in the editor** (`code -r <file>`; if unavailable, give the path) and approved with `AskUserQuestion`. The chat carries only a short verdict, never the document.
+
 | # | Phase | Trigger | Skill | Agent | Output |
 |---|-------|---------|-------|-------|--------|
-| 0 | Intake | request in plan mode | — | `sdd-explorer` ×N ∥ | context map |
-| 1 | Interview | intake completed | `sdd-interview` (+`sdd-bootstrap` if profile UNSET) | main thread (`AskUserQuestion`) | decisions, F/A/T recap confirmed by the TL |
-| 1b | Design review | interview closed | `sdd-design-review` | `sdd-architect` · main thread (`AskUserQuestion`) | TL-approved design (classes, methods, placement, tests) |
-| 2 | Plan proposal | design approved | `sdd-plan-proposal` | `sdd-architect` (opt.) | `ExitPlanMode` with F/A/T summary + change table; rejected → TL edits → plan shown again until approved |
-| 3 | Change init | plan **approved** | `sdd-change-init` | `sdd-doc-keeper` | branch, `docs/changes/CHG-*`, backlog milestone and tasks |
+| 0 | Intake | request in plan mode | — | `sdd-explorer` ×N ∥ | context map; `ExitPlanMode` |
+| 1 | Interview | intake completed | `sdd-change-init` §A (open change) → `sdd-interview` (+`sdd-bootstrap` if profile UNSET) | main thread (`AskUserQuestion`) | branch + draft `plan.md`/`change-spec.md`; decisions, F/A/T recap in the draft, confirmed by the TL |
+| 1b | Design review | interview closed | `sdd-design-review` | `sdd-architect` · main thread (`AskUserQuestion`) | TL-approved design (classes, methods, placement, tests) written in `plan.md` §5–§6 |
+| 2 | Plan proposal | design approved | `sdd-plan-proposal` | `sdd-architect` (opt.) | `plan.md` opened in editor, approved via `AskUserQuestion`; rejected → TL edits → plan shown again until approved |
+| 3 | Change init | plan **approved** | `sdd-change-init` §B | `sdd-doc-keeper` | plan status `Approved`, ADR files, backlog milestone and tasks, ROADMAP |
 | 4 | Execute + Verify | init completed | `sdd-execute` | `sdd-developer` ×N ∥ ⇄ `sdd-verifier` (always a distinct agent) | code, tests, backlog trace, commit |
-| 5 | Closure | global verification PASS | `sdd-closure` | — | F/A/T review + executed change table → TL final verification |
+| 5 | Closure | global verification PASS | `sdd-closure` | — | `closure-report.md` (F/A/T review + executed change table) opened in editor → TL final verification |
 | 5b | Rework | tech lead feedback | `sdd-execute` (rework) | as Phase 4 | back to 4, **same branch** |
 | 6 | Consolidate | change **approved** | `sdd-consolidate` | `sdd-doc-keeper` | general docs, ROADMAP, README, commit |
 
 Cross-cutting skills: `backlog-md` (CLI conventions and tracking) · `sdd-kit-evolve` (pipeline modification, §10) · `sdd-setup-prompt` (command `/sdd-setup-prompt`).
 
-**Resume**: at session start, if the current branch is `feature/CHG-*`, read `docs/changes/<CHG>/plan.md` and `backlog task list --plain -m "<CHG>"`, and resume from the phase the change was left in.
+**Resume**: at session start, if the current branch is `feature/CHG-*`, read `docs/changes/<CHG>/plan.md` (status `Draft` → resume at Phase 1/1b/2 per the sections already filled; `Approved` → Phase 3+) and, once approved, `backlog task list --plain -m "<CHG>"`, and resume from the phase the change was left in.
 
 ## 4. Conventions
 
@@ -65,6 +67,7 @@ Cross-cutting skills: `backlog-md` (CLI conventions and tracking) · `sdd-kit-ev
 ## 5. Git policy (hard rules)
 
 - **Never merge into `main`, never push**, unless the tech lead explicitly asks. The tech lead does the merge.
+- The feature branch is created at the start of Phase 1 (`sdd-change-init` §A); drafts stay uncommitted until the first `feat(CHG-NNN)` commit. A cancelled change: discard branch and files.
 - Never commit on `main`. Sole exception: the kit's initial commit (`chore: bootstrap sdd kit`).
 - All work after plan approval happens on the change's feature branch.
 - Minimal commits, short Conventional Commits messages:
@@ -109,12 +112,13 @@ Cross-cutting skills: `backlog-md` (CLI conventions and tracking) · `sdd-kit-ev
 
   | Document (approval point) | Default limit | Over budget → |
   |---------------------------|---------------|---------------|
-  | Plan (`ExitPlanMode`) | ≤ ~2 pages (~120 lines) | split the change, or move detail tables to appendix files linked from the plan |
+  | Plan (`plan.md`) | ≤ ~2 pages (~120 lines) | split the change, or move detail tables to appendix files linked from the plan |
   | Design tables (Phase 1b) | ≤ ~1 page per round (~60 lines) | review in rounds, one architectural area per round |
   | Closure report (Phase 5) | ≤ ~2 pages (~100 lines) | reference already-approved tasks, do not repeat them |
   | Any other summary or report to the tech lead (escalations, rework outcome, consolidation) | ≤ ~1 screen (~40 lines) | details stay in the change docs or on the backlog task; link them |
 
   Rules: summary first (verdict, decisions needed), then tables · never repeat content already approved · link instead of copy · one line per item. The orchestrator checks the budget before presenting; an exception is stated in one line at the top of the document. Different thresholds → §9.
+- **Reading time**: every `.md` submitted for approval (plan, change-spec, closure report) carries on line 2 `⏱ Reading time: ~N min`, with `N = ceil(words / 200)` (`wc -w`), recomputed at every revision (D<k>, P<k>, R<n>). Chat summaries are exempt.
 
 ## 9. Persistent overrides
 

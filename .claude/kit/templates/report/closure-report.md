@@ -1,5 +1,6 @@
 <!-- Review document budget (CLAUDE.md §8): ≤ ~2 pages (~100 lines). The report covers the whole change in one pass. Over budget → move detail tables to a linked appendix. -->
 ## 🏁 CHG-NNN · <Title> — Closure review (R<n>)
+⏱ Reading time: ~N min  <!-- ceil(words/200), recompute at every revision -->
 
 **Verdict**: global verification PASS (verified by `sdd-verifier`, independent of the developers) · **Decision needed**: final verification and approval
 

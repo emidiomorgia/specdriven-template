@@ -37,17 +37,18 @@ Who does what: 👤 = the tech lead (you) decides · 🤖 = Claude executes. Eve
 
 ```mermaid
 flowchart TD
-  subgraph PM["① Plan mode: you decide"]
+  subgraph PM["① Draft on branch: you decide"]
     direction TB
-    R["👤 Request<br/>(plan mode)"] --> E["🤖 Intake<br/>agent: sdd-explorer ×3 ∥"]
-    E --> I["👤 Interview F/A/T<br/>skills: /sdd-interview · /sdd-bootstrap"]
+    R["👤 Request<br/>(plan mode)"] --> E["🤖 Intake<br/>agent: sdd-explorer ×3 ∥<br/>ExitPlanMode"]
+    E --> O["🤖 Open change<br/>skill: /sdd-change-init §A<br/>branch + draft plan.md"]
+    O --> I["👤 Interview F/A/T<br/>skills: /sdd-interview · /sdd-bootstrap"]
     I --> DR["👤 Design review<br/>skill: /sdd-design-review<br/>agent: sdd-architect"]
-    DR --> P["👤 Plan + F/A/T summary<br/>skill: /sdd-plan-proposal<br/>ExitPlanMode"]
+    DR --> P["👤 Plan + F/A/T summary<br/>skill: /sdd-plan-proposal<br/>plan.md opened in editor"]
     P -->|"rejected: your edits"| P
   end
   subgraph EX["② Execution: Claude works"]
     direction TB
-    C["🤖 Change init<br/>skill: /sdd-change-init<br/>agent: sdd-doc-keeper"] --> D["🤖 Develop ×N ∥<br/>skill: /sdd-execute<br/>agent: sdd-developer"]
+    C["🤖 Change init §B<br/>skill: /sdd-change-init<br/>agent: sdd-doc-keeper"] --> D["🤖 Develop ×N ∥<br/>skill: /sdd-execute<br/>agent: sdd-developer"]
     D --> V["🤖 Verify (independent)<br/>agent: sdd-verifier"]
     V -->|"FAIL (max 3)"| D
     V -->|"PASS: task Done"| G["🤖 Global verification<br/>agent: sdd-verifier GLOBAL"]
@@ -66,13 +67,13 @@ flowchart TD
 
 | Phase | Manual command | Skill | Agent | You… |
 |-------|----------------|-------|-------|------|
-| 0 Intake | describe the request in plan mode | — | `sdd-explorer` ×3 ∥ | — |
-| 1 Interview | `/sdd-interview` (`/sdd-bootstrap` if the Profile is `UNSET`) | `sdd-interview`, `sdd-bootstrap` | main thread | answer, confirm the F/A/T recap |
+| 0 Intake | describe the request in plan mode | — | `sdd-explorer` ×3 ∥ | — (ends with `ExitPlanMode`) |
+| 1 Interview | `/sdd-change-init` §A, then `/sdd-interview` (`/sdd-bootstrap` if the Profile is `UNSET`) | `sdd-change-init`, `sdd-interview`, `sdd-bootstrap` | main thread | answer, confirm the F/A/T recap in the opened `plan.md` |
 | 1b Design review | `/sdd-design-review` | `sdd-design-review` | `sdd-architect` | accept or edit classes, methods, tests |
 | 2 Plan | `/sdd-plan-proposal` | `sdd-plan-proposal` | `sdd-architect` (opt.) | approve, or describe edits (plan shown again) |
-| 3 Change init | `/sdd-change-init` | `sdd-change-init` | `sdd-doc-keeper` | — |
+| 3 Change init | `/sdd-change-init` §B | `sdd-change-init` | `sdd-doc-keeper` | — |
 | 4 Execute ⇄ Verify | `/sdd-execute` | `sdd-execute`, `backlog-md` | `sdd-developer` ×N ∥ ⇄ `sdd-verifier` | — |
-| 5 Closure | `/sdd-closure` | `sdd-closure` | — | approve, request changes, or suspend |
+| 5 Closure | `/sdd-closure` | `sdd-closure` | — | read the opened `closure-report.md`; approve, request changes, or suspend |
 | 5b Rework | `/sdd-execute` (rework) | `sdd-execute` | as phase 4 | review the new closure review |
 | 6 Consolidate | `/sdd-consolidate` | `sdd-consolidate` | `sdd-doc-keeper` | merge by hand |
 
@@ -192,24 +193,25 @@ Application: branch `kit/<slug>` from `main` (or the active change branch) → e
 ## 🎮 Manual step-by-step execution
 The pipeline is normally automatic. To drive it by hand, run the steps **in this order**. Skills are invoked with `/<name>`; agents by asking for them in natural language (e.g. "use sdd-explorer on ..."). Move to the next step only when the previous one has produced its output.
 
-### Before the plan (plan mode on)
+### Before the plan (plan mode on until step 2; then on the feature branch)
 | Step | Command | What it does | Output |
 |------|---------|--------------|--------|
 | 1 | describe the request in plan mode | starts Phase 0 (intake) | — |
 | 2 | agent `sdd-explorer` (up to 3 in parallel, one per area) | read-only reconnaissance: files, symbols, dependencies, tests, relevant ADRs | context map |
+| 2b | `ExitPlanMode`, then `/sdd-change-init` §A | unlocks writes; creates branch `feature/CHG-NNN-<slug>` and the draft `plan.md` / `change-spec.md` (uncommitted) | branch, drafts |
 | 3 | `/sdd-bootstrap` (only if Profile is `UNSET`) | detailed functional, architectural and technical setup interview; prepares `CHG-001-project-setup` | Project Profile |
-| 4 | `/sdd-interview` | functional, architectural and technical interview via `AskUserQuestion`, no assumptions; closes with the F/A/T recap | decision log |
+| 4 | `/sdd-interview` | functional, architectural and technical interview via `AskUserQuestion`, no assumptions; closes with the F/A/T recap written in the draft `plan.md`, opened in the editor | decision log |
 | 4b | `/sdd-design-review` (agent `sdd-architect`) | you decide classes, methods, signatures, placement, test classes and test methods | approved design |
-| 5 | `/sdd-plan-proposal` (opt. agent `sdd-architect`) | composes the plan: F/A/T summary, change set, test plan, tasks in waves | plan, closed with `ExitPlanMode` |
+| 5 | `/sdd-plan-proposal` (opt. agent `sdd-architect`) | composes the plan: F/A/T summary, change set, test plan, tasks in waves | `plan.md` opened in the editor |
 
-**Approve the plan** → only now do you leave plan mode. If you reject it, describe the edits: the whole plan is shown again until approved.
+**Approve the plan** via `AskUserQuestion` after reading `plan.md` in the editor (every approved `.md` shows its `⏱ Reading time`). If you reject it, describe the edits: the whole plan is re-opened until approved.
 
 ### After approval
 | Step | Command | What it does | Output |
 |------|---------|--------------|--------|
-| 6 | `/sdd-change-init` | creates the `feature/CHG-NNN-<slug>` branch and (with `sdd-doc-keeper`) the change documents, milestone and backlog tasks | branch, `docs/changes/CHG-*`, tasks |
+| 6 | `/sdd-change-init` §B | plan status `Approved`; with `sdd-doc-keeper` the ADR files, milestone and backlog tasks | ADRs, tasks |
 | 7 | `/sdd-execute` | per wave: `sdd-developer` implements each task, `sdd-verifier` verifies it (max 3 iterations); on PASS the task is Done; then global verification and `feat(CHG-NNN)` commit | code, tests, backlog trace |
-| 8 | `/sdd-closure` | presents the F/A/T closure review for your final verification and waits for your decision | review |
+| 8 | `/sdd-closure` | writes `closure-report.md` (F/A/T closure review), opens it for your final verification and waits for your decision | review |
 | 8b | *(if you request changes)* `/sdd-execute` in rework mode | fixes on the same branch, commit `fix(CHG-NNN): rework R<n>`; then back to step 8 | rework commit |
 | 9 | `/sdd-consolidate` | only after approval: moves spec, ADRs and changelog into the general docs, updates ROADMAP and README, closes the backlog, commit `docs(CHG-NNN)` | general docs |
 | 10 | manual merge to `main` | done by you: the pipeline never merges or pushes | — |
@@ -261,9 +263,9 @@ Technical      · TypeScript 5 / Fastify / Vitest · error model: Result type
 | 1 | `BookingService` | A | `domain` / service | `create(input: NewBooking): Result<Booking, BookingError>` | rejects overlaps, persists via port |
 | 2 | `BookingRepository` | A | `infra` / adapter | `findOverlapping(room: RoomId, slot: Slot): Promise<Booking[]>` | query by room and time slot |
 
-**4 · Plan**: `ExitPlanMode` shows the plan, starting with the §0 F/A/T summary, the change set above, the test plan and the task waves (with a 400 LOC / 10 files budget per task). You answer *"approve"*, or *"rename `Slot` to `TimeSlot`"* and the plan is shown again.
+**4 · Plan**: `plan.md` opens in the editor (with its reading time), starting with the §0 F/A/T summary, the change set above, the test plan and the task waves (with a 400 LOC / 10 files budget per task). You answer *"approve"*, or *"rename `Slot` to `TimeSlot`"* and the plan is shown again.
 
-**5 · Change init** (after approval): branch `feature/CHG-001-project-setup`, `docs/changes/CHG-001-*`, milestone and tasks on the backlog (`backlog board`).
+**5 · Change init** (after approval): the branch `feature/CHG-001-project-setup` and `docs/changes/CHG-001-*` already exist since Phase 1; now the plan is marked `Approved`, and ADRs, milestone and tasks are created (`backlog board`).
 
 **6 · Execute ⇄ Verify**: waves of `sdd-developer` on disjoint files, each task checked by an independent `sdd-verifier` (FAIL → fix → re-verify, max 3 iterations); then the global verification (build, lint, full test suite, change set conformity). Commit `feat(CHG-001): project setup and bookings`.
 

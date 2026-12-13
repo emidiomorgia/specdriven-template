@@ -50,4 +50,4 @@ With all tasks Done, `sdd-verifier` in `GLOBAL` mode on the `Verification & clos
 2. Classify the feedback:
    - **In-scope fix**: reopen the existing tasks (`-s "To Do"`).
    - **Scope delta**: show a mini change set (same table as the plan) and ask for confirmation with `AskUserQuestion`, then create the new tasks `CHG-NNN · R<n> · <task>` with label `rework`, each within the review budget of CLAUDE.md §7.
-3. Update `change-spec.md`, `plan.md` and the ADRs with a `## Rev R<n>` section (deltas only), then restart from §1. At the end of the round, `sdd-closure` presents the closure report again in the same F/A/T format (R<n>).
+3. Update `change-spec.md`, `plan.md` and the ADRs with a `## Rev R<n>` section (deltas only), then restart from §1. At the end of the round, `sdd-closure` rewrites `closure-report.md` (R<n>) in the same F/A/T format, updates the reading time and re-opens it.

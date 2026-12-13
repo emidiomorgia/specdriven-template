@@ -1,6 +1,6 @@
 ---
 name: sdd-plan-proposal
-description: SDD Phase 2. Composes the plan to submit to the tech lead via ExitPlanMode, embedding the TL-approved design (files, classes, methods, signatures, placement, test classes and methods), with the parallelizable task breakdown, within the review document budget.
+description: SDD Phase 2. Completes the draft `plan.md` on the feature branch and submits it to the tech lead, opened in the editor, embedding the TL-approved design (files, classes, methods, signatures, placement, test classes and methods), with the parallelizable task breakdown, within the review document budget.
 ---
 
 # SDD · Plan proposal
@@ -16,15 +16,16 @@ Context map (Phase 0), Decision Log (Phase 1), **TL-approved design** (Phase 1b,
 - The breakdown's tasks must have disjoint file sets within the same wave.
 - Every task respects the **review budget** of CLAUDE.md §7 (or §9) and declares concern and estimated size; exceptions must be motivated under the plan's §7 table.
 - The plan respects the **review document budget** of CLAUDE.md §8 (≤ ~2 pages): over budget → propose splitting the change, or move detail tables to appendix files linked from the plan.
-- The CHG-ID is provisional (`CHG-NNN` computed as per `sdd-change-init` §1).
-- Structure: `.claude/kit/templates/change/plan.md`. The approved plan becomes the change's `plan.md` **without rewrites**.
+- The CHG-ID is the one assigned at `sdd-change-init` §A.
+- Structure: `.claude/kit/templates/change/plan.md`. The plan **is** the change's `plan.md` (already on the branch, `Status: Draft`): approval only flips the status, **no rewrites**.
+- Line 2 carries `⏱ Reading time: ~N min` (CLAUDE.md §8), recomputed at every round.
 
 ## Review loop (round P<k>)
-1. `ExitPlanMode` submits the plan.
-2. Approved → Phase 3 (`sdd-change-init`).
-3. Not approved → the tech lead describes the edits; apply them **literally** (tracing any design change through `sdd-design-review`), then submit the **whole updated plan** again with `ExitPlanMode`. No iteration cap. Execution never starts before approval.
+1. Update the reading time, open `plan.md` in the editor, give a short verdict in chat and ask `AskUserQuestion` (`Approve plan` · `Edit (describe in Other)`).
+2. Approved → Phase 3 (`sdd-change-init` §B).
+3. Not approved → the tech lead describes the edits; apply them **literally** (tracing any design change through `sdd-design-review`), then re-open the **whole updated plan** and ask again. No iteration cap. Execution never starts before approval.
 
-## Checklist before `ExitPlanMode`
+## Checklist before asking for approval
 - [ ] Every Decision Log row has source `TL` or `TL-confirmed`.
 - [ ] §5 and §6 match the TL-approved design exactly (or `Design: N/A` confirmed).
 - [ ] Every FR has at least one AC; every AC is covered by at least one test method (or motivated N/A).
@@ -36,3 +37,4 @@ Context map (Phase 0), Decision Log (Phase 1), **TL-approved design** (Phase 1b,
 - [ ] N/A interview sections confirmed by the tech lead.
 - [ ] Risks and out of scope made explicit.
 - [ ] §0 summary present, covering Functional, Architectural and Technical.
+- [ ] `⏱ Reading time` line present and up to date.

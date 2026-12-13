@@ -1,12 +1,13 @@
 ---
 name: sdd-interview
-description: SDD Phase 1. Structured interview of the tech lead (functional, architectural, technical) through AskUserQuestion during plan mode, before the design review and the plan. Used for every new change request; never assumes.
+description: SDD Phase 1. Structured interview of the tech lead (functional, architectural, technical) through AskUserQuestion on the change's feature branch, before the design review and the plan. Used for every new change request; never assumes.
 ---
 
 # SDD · Interview
 
 ## Preconditions
-- Plan mode active and Phase 0 completed: context map produced by `sdd-explorer` (on greenfield projects it may be empty).
+- Phase 0 completed and `ExitPlanMode` done: context map produced by `sdd-explorer` (on greenfield projects it may be empty).
+- Change opened: run `sdd-change-init` §A first (branch `feature/CHG-NNN-<slug>`, draft `plan.md` and `change-spec.md`).
 - If `CLAUDE.md §2 status: UNSET`, run the Setup section of the `sdd-bootstrap` skill **first**.
 
 ## Protocol
@@ -25,7 +26,7 @@ description: SDD Phase 1. Structured interview of the tech lead (functional, arc
 
 | Area | Decision | Source (TL / TL-confirmed <…>) | Rationale |
 
-4. Show the **F/A/T recap**: three short blocks **Functional · Architectural · Technical**, each a bullet list of the decisions taken (one line each, human readable, tech lead register). Confirm with `AskUserQuestion` (`Confirm recap` · `Edit (describe in Other)`), looping until confirmed. Only then proceed to the design review.
+4. Write the **F/A/T recap** into the draft `plan.md` (§0 TL summary and §2 Decision Log) and the FR/NFR/AC into `change-spec.md`: three short blocks **Functional · Architectural · Technical**, each a bullet list of the decisions taken (one line each, human readable, tech lead register). Update the `⏱ Reading time` line, open `plan.md` in the editor and give only a 3-line verdict in chat. Confirm with `AskUserQuestion` (`Confirm recap` · `Edit (describe in Other)`), looping until confirmed (edits applied literally to the file, file re-opened). Only then proceed to the design review.
 
 ## Question bank (select the relevant questions; every section is asked)
 

@@ -7,6 +7,7 @@ description: Project setup at the first SDD plan (CLAUDE.md §2 status UNSET). D
 
 ## Trigger
 `CLAUDE.md §2` contains `status: UNSET`. The bootstrap merges with the first request: CHG-001 contains both the setup and, if small, the first feature. Otherwise the feature becomes CHG-002.
+CHG-001 is opened (`sdd-change-init` §A: branch, draft `plan.md`/`change-spec.md`) **before** the setup interview; detection (§1) may run before, read-only.
 
 ## 1. Detection (brownfield)
 If code exists, launch `sdd-explorer` to infer language, framework, build tool, package structure, test runner, lint and CI. Every inferred fact becomes the first option of a question, labeled `(Detected)`: **never write it into the Profile without the tech lead's answer**.
@@ -24,7 +25,7 @@ The tech lead is the solution architect: the interview is **detailed** and **ass
 | A · Architecture | architectural style · topology (single deployable, modular, distributed; if distributed: modular or not, service boundaries, communication) · domain modeling approach (whether to adopt one, and which) · element roles used to classify classes/modules · package layout · dependency rules · persistence model and access · integration / API style · cross-cutting (authn/authz, observability, resilience, caching) |
 | T · Technical | project type · language and runtime with version · frameworks · libraries · build and mono/multi-repo tooling · test strategy: order (test-first, test-after, none), types, framework, test file layout, test class and test method naming, coverage target · lint, format, type-check · error model · CI, containerization, license, docs language |
 
-Closing: show the **F/A/T recap** (Functional · Architectural · Technical, one line per decision, human readable) followed by the full Profile (below), and ask for confirmation with `AskUserQuestion` (`Confirm Profile` · `Edit (describe in Other)`), looping until confirmed.
+Closing: write the **F/A/T recap** (Functional · Architectural · Technical, one line per decision, human readable) followed by the full Profile (below) into CHG-001's draft `plan.md` (§0 and a `Project Profile` section), update the `⏱ Reading time` line, open the file in the editor and ask for confirmation with `AskUserQuestion` (`Confirm Profile` · `Edit (describe in Other)`), looping until confirmed. Chat carries only a short verdict.
 
 ## 3. Output in the plan (CHG-001)
 - **Project Profile** (YAML block to write into `CLAUDE.md §2` at execution). Every value is a tech lead answer:

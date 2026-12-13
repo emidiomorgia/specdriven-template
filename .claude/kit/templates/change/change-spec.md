@@ -1,4 +1,5 @@
 # CHG-NNN · <Title> — Change Spec
+⏱ Reading time: ~N min  <!-- ceil(words/200), recompute at every revision -->
 
 | Functional area | Actors | Plan | ADR |
 |-----------------|--------|------|-----|

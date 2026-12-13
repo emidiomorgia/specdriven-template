@@ -29,7 +29,7 @@ plus:
 - **Bump**: `MAJOR` (incompatible state machine or artifact format) · `MINOR` (new skill, agent, phase or section) · `PATCH` (wording, clarifications).
 - **Impact on the active change**: from which phase it takes effect, already-produced artifacts to migrate (yes/no).
 
-Approval with `AskUserQuestion`: `Apply (Recommended)` · `Edit the delta` · `Cancel`. For MAJOR deltas use plan mode.
+Approval with `AskUserQuestion`: `Apply (Recommended)` · `Edit the delta` · `Cancel`. For MAJOR deltas use plan mode (the plan file is the delta proposal; leave it with `ExitPlanMode`).
 
 ## 3. Application
 
