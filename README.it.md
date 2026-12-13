@@ -406,6 +406,8 @@ node .claude/kit/build-setup-prompt.mjs --check             # 5. deve restituire
 # 6. aggiorna a mano SETUP_PROMPT.it.md e README.it.md (il kit italiano è mantenuto a parte)
 git add -A && git commit -m "chore(kit): v2.3.0 <sintesi>"  # 7. un solo commit, poi il merge lo fai tu
 ```
+Release: tagga il commit mergiato su `main` (`git tag vX.Y.Z && git push origin vX.Y.Z`); `.github/workflows/release-setup.yml` pubblica una GitHub Release con `SETUP_PROMPT.md` e `SETUP_PROMPT.it.md` come asset.
+
 Distribuzione: copia il nuovo `SETUP_PROMPT.it.md` in ogni progetto ed esegui l'[upgrade](#-aggiornare-il-kit-in-un-progetto).
 
 | Comando | Cosa fa |
@@ -490,6 +492,7 @@ CLAUDE.md                      # regole, state machine, Project Profile, overrid
 SETUP_PROMPT.md                # bundle autosufficiente per installare/aggiornare il kit (EN)
 SETUP_PROMPT.it.md             # stesso bundle, kit italiano
 README.md · README.it.md       # questo file, in inglese e in italiano
+.github/workflows/release-setup.yml   # tag v* su main → GitHub Release con i due setup prompt (solo repo)
 SPRINTS.md                     # (generato nel tuo progetto) backlog di idee + indice sprint
 .claude/
   agents/   sdd-explorer · sdd-architect · sdd-developer · sdd-verifier · sdd-doc-keeper
