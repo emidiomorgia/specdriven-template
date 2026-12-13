@@ -1,4 +1,5 @@
 # CHG-NNN · <Title> — Changelog
+⏱ Reading time: ~N min  <!-- ceil(words/200), recompute at every revision -->
 
 ## R0 — YYYY-MM-DD
 ### Added

@@ -1,15 +1,17 @@
 <div align="center">
 
-# specdriven-demo
+# specdriven-template
 
-**Pipeline Spec-Driven Development per Claude Code: dal plan mode dell'IDE al feature branch verificato, con traccia completa su Backlog.md.**
+### Spec-Driven Development per Claude Code
+**Decidi tu. Claude imposta, costruisce e verifica. Ogni approvazione è un vero file `.md` aperto nel tuo editor.**
 
-[![Workflow](https://img.shields.io/badge/workflow-spec--driven-8A2BE2)](#-pipeline)
-[![Claude Code](https://img.shields.io/badge/Claude%20Code-agents%20%2B%20skills-D97757)](#-kit-structure)
+[![Kit](https://img.shields.io/badge/SDD%20kit-v2.1.0-8A2BE2)](.claude/kit/KIT_CHANGELOG.md)
+[![Claude Code](https://img.shields.io/badge/Claude%20Code-agents%20%2B%20skills-D97757)](#-struttura-del-kit)
 [![Backlog.md](https://img.shields.io/badge/tasks-Backlog.md-0A7EA4)](https://github.com/MrLesk/Backlog.md)
-[![Stack](https://img.shields.io/badge/stack-agnostic-555)](#-installare-il-kit-su-un-nuovo-progetto)
+[![Stack](https://img.shields.io/badge/stack-agnostico-555)](#-il-project-profile)
+[![Git](https://img.shields.io/badge/git-non%20fa%20mai%20merge%20al%20posto%20tuo-2EA043)](#-regole-del-gioco)
 
-[Pipeline](#-pipeline) · [Installa](#-installare-il-kit-su-un-nuovo-progetto) · [Aggiorna](#-aggiornare-il-kit-da-un-file-aggiornato) · [Evolvi](#-evolvere-il-kit) · [Manuale](#-esecuzione-manuale-passo-passo) · [Esempio](#-esempio-dal-setup-alla-prima-change) · [Kit structure](#-kit-structure)
+[Pipeline](#-la-pipeline) · [Avvio rapido](#-avvio-rapido) · [Ciclo completo](#-un-ciclo-completo-dal-progetto-vergine-alla-change-chiusa) · [Comandi manuali](#-lo-stesso-ciclo-con-i-comandi-manuali) · [Installazione](#-installare-il-kit-su-un-nuovo-progetto) · [Upgrade](#-aggiornare-il-kit-in-un-progetto) · [Manutenzione del kit](#-manutenzione-del-kit-in-questo-repository) · [FAQ](#-faq)
 
 🌐 [English](README.md) · **Italiano**
 
@@ -17,73 +19,376 @@
 
 ---
 
-> **Stato progetto:** stack e architettura non ancora definiti. Verranno fissati da `CHG-001` (bootstrap) al primo plan, e questo README sarà rigenerato dal template di progetto.
+## 📖 Di cosa si tratta
+Un **kit** da copiare in qualsiasi repository. Trasforma Claude Code in una pipeline disciplinata: intervista → design → plan → sviluppo parallelo → verifica indipendente → review, con un feature branch per change e **nessun merge senza di te**.
 
-## ✨ Features
-- **Zero comandi**: la pipeline parte da una qualunque richiesta in plan mode.
-- **Agnostica rispetto all'architettura**: nessuno stile, approccio di modellazione o ordine dei test predefinito; li definisce il tech lead al setup e vivono nel Project Profile.
-- **Interview-first, nessuna assunzione**: un'intervista strutturata (funzionale → architetturale → tecnica) tramite domande nell'IDE; i fatti dedotti vengono solo proposti per conferma.
-- **Design del tech lead**: il tech lead decide classi, metodi, firme, collocazione, classi e metodi di test prima del plan.
-- **Plan da tech lead**: tabella obbligatoria file → classe → metodo con firma → collocazione → abstract, test plan e task in wave parallele.
-- **Task reviewabili**: ogni task rispetta un review budget (LOC, file, 1 concern) misurato dal verifier, e viene verificato da un `sdd-verifier` indipendente; il tech lead approva una sola volta, alla chiusura.
-- **Review leggibili**: plan, design e review di chiusura rientrano ciascuno in un budget di pagine e sono sempre divisi in **Funzionale · Architetturale · Tecnico**, con tabella file / classe / metodo (firma + abstract).
-- **Agent paralleli**: explorer in fase di intake, developer su file set disgiunti, verifier indipendente.
-- **Tracciabilità totale**: ogni iterazione dev ⇄ verifier è registrata come commento sui task di Backlog.md.
-- **Git safe**: feature branch per change, commit minimi, **mai merge su `main`**.
-- **Docs viventi**: change spec, ADR, plan e changelog per change, consolidati in spec, ADR e changelog generali più la roadmap.
+| Ottieni | Come |
+|---------|------|
+| **Nessuna assunzione** | intervista strutturata (Funzionale → Tecnico → Architetturale); i fatti dedotti vengono solo proposti per conferma |
+| **Il design è tuo** | classi, metodi, firme, collocazione, classi e metodi di test li approvi tu prima di qualsiasi codice |
+| **File, non muri di chat** | ogni punto di approvazione è un `.md` aperto nel tuo editor, con il **⏱ tempo di lettura** alla riga 2 |
+| **QA indipendente** | l'agent che scrive il codice non lo verifica mai (`sdd-developer` ≠ `sdd-verifier`) |
+| **Lavoro revisionabile** | task entro ~400 LOC / ~10 file / 1 concern; plan ≤ ~2 pagine; review di chiusura ≤ ~2 pagine |
+| **Tracciabilità completa** | spec, ADR, plan, changelog per change + ogni iterazione dev ⇄ verifier su Backlog.md |
+| **Agnostico allo stack** | nessuno stile predefinito: architettura e strategia di test vivono nel Project Profile che definisci **tu** |
 
-## 🔁 Pipeline
-Chi fa cosa: 👤 = decide il tech lead (tu) · 🤖 = esegue Claude. Ogni riquadro riporta la **skill** (comando manuale `/…`) e l'**agent**.
+---
+
+## 🔁 La pipeline
+👤 = decidi tu · 🤖 = lavora Claude. Il plan mode (sola lettura) copre le interviste; i file compaiono sul feature branch **alla chiusura dell'intervista**.
 
 ```mermaid
 flowchart TD
-  subgraph PM["① Bozza su branch: decidi tu"]
+  P1["① Setup del kit<br/>Esegui @SETUP_PROMPT.it.md"]:::tl --> P2
+  subgraph PLANMODE["PLAN MODE · sola lettura"]
     direction TB
-    R["👤 Richiesta<br/>(plan mode)"] --> E["🤖 Intake<br/>agent: sdd-explorer ×3 ∥<br/>ExitPlanMode"]
-    E --> O["🤖 Apertura change<br/>skill: /sdd-change-init §A<br/>branch + bozza plan.md"]
-    O --> I["👤 Intervista F/A/T<br/>skill: /sdd-interview · /sdd-bootstrap"]
-    I --> DR["👤 Design review<br/>skill: /sdd-design-review<br/>agent: sdd-architect"]
-    DR --> P["👤 Plan + sintesi F/A/T<br/>skill: /sdd-plan-proposal<br/>plan.md aperto nell'editor"]
-    P -->|"rifiutato: tue modifiche"| P
+    P2["② Bootstrap (solo prima change)<br/>/sdd-bootstrap<br/>intervista F → T → A"]:::tl
+    P3["③ Intervista della change<br/>/sdd-interview<br/>intervista F → T → A + bozza di design"]:::tl
   end
-  subgraph EX["② Esecuzione: lavora Claude"]
+  P2 -->|"ExitPlanMode · branch aperto · file scritti"| A2
+  P3 -->|"ExitPlanMode · branch aperto · file scritti"| A3
+  A2["📄 plan.md + change-spec.md<br/>aperti nell'editor"]:::file -->|"approvi / modifichi"| P4
+  A3["📄 plan.md + change-spec.md<br/>aperti nell'editor"]:::file -->|"approvi / modifichi"| P4
+  subgraph BRANCH["FEATURE BRANCH feature/CHG-NNN-slug"]
     direction TB
-    C["🤖 Change init §B<br/>skill: /sdd-change-init<br/>agent: sdd-doc-keeper"] --> D["🤖 Sviluppo ×N ∥<br/>skill: /sdd-execute<br/>agent: sdd-developer"]
-    D --> V["🤖 Verifica (indipendente)<br/>agent: sdd-verifier"]
-    V -->|"FAIL (max 3)"| D
-    V -->|"PASS: task Done"| G["🤖 Verifica globale<br/>agent: sdd-verifier GLOBAL"]
+    P4["④ Plan<br/>/sdd-plan-proposal<br/>task · bozze ADR · domande opzionali"]:::tl
+    A4["📄 plan.md + bozze ADR<br/>aperti nell'editor"]:::file
+    P5["⑤ Esecuzione ×N ∥<br/>/sdd-execute<br/>sdd-developer"]:::ai
+    P6["⑥ Verifica (indipendente)<br/>sdd-verifier · max 3 iterazioni"]:::ai
+    P7["⑦ Review di chiusura<br/>/sdd-closure"]:::tl
+    A7["📄 closure-report.md<br/>aperto nell'editor"]:::file
+    P8["⑧ Consolidate<br/>/sdd-consolidate"]:::ai
+    P4 --> A4 -->|"approvi"| P5
+    P5 --> P6
+    P6 -->|"FAIL → fix"| P5
+    P6 -->|"PASS globale"| P7 --> A7
+    A7 -->|"modifiche richieste: rework"| P5
+    A7 -->|"approvi"| P8
   end
-  subgraph CLS["③ Chiusura: approvi tu"]
-    direction TB
-    CL["👤 Review di chiusura F/A/T<br/>skill: /sdd-closure"]
-    K["🤖 Consolidate<br/>skill: /sdd-consolidate<br/>agent: sdd-doc-keeper"]
-    M[("👤 Merge manuale<br/>su main")]
-    CL -->|approva| K --> M
-  end
-  P -->|approvato| C
-  G --> CL
-  CL -->|"modifiche richieste: rework R(n)"| D
+  P8 --> M[("👤 fai il merge su main")]:::tl
+  classDef tl fill:#EEF2FF,stroke:#6366F1,color:#111
+  classDef ai fill:#ECFDF5,stroke:#10B981,color:#111
+  classDef file fill:#FFF7ED,stroke:#F97316,color:#111
 ```
 
-| Fase | Comando manuale | Skill | Agent | Tu… |
-|------|-----------------|-------|-------|-----|
-| 0 Intake | descrivi la richiesta in plan mode | — | `sdd-explorer` ×3 ∥ | — (termina con `ExitPlanMode`) |
-| 1 Intervista | `/sdd-change-init` §A, poi `/sdd-interview` (`/sdd-bootstrap` se il Profile è `UNSET`) | `sdd-change-init`, `sdd-interview`, `sdd-bootstrap` | main thread | rispondi, confermi il recap F/A/T nel `plan.md` aperto |
-| 1b Design review | `/sdd-design-review` | `sdd-design-review` | `sdd-architect` | accetti o modifichi classi, metodi, test |
-| 2 Plan | `/sdd-plan-proposal` | `sdd-plan-proposal` | `sdd-architect` (opz.) | approvi, o descrivi le modifiche (plan mostrato di nuovo) |
-| 3 Change init | `/sdd-change-init` §B | `sdd-change-init` | `sdd-doc-keeper` | — |
-| 4 Execute ⇄ Verify | `/sdd-execute` | `sdd-execute`, `backlog-md` | `sdd-developer` ×N ∥ ⇄ `sdd-verifier` | — |
-| 5 Closure | `/sdd-closure` | `sdd-closure` | — | leggi il `closure-report.md` aperto; approvi, chiedi modifiche o sospendi |
-| 5b Rework | `/sdd-execute` (rework) | `sdd-execute` | come fase 4 | rivedi la nuova review di chiusura |
-| 6 Consolidate | `/sdd-consolidate` | `sdd-consolidate` | `sdd-doc-keeper` | merge a mano |
+| # | Fase | Chi | Prompt che la avvia | Comando manuale | Cosa leggi e approvi |
+|---|------|-----|---------------------|-----------------|----------------------|
+| 1 | Setup / upgrade del kit | 🤖 | `Esegui @SETUP_PROMPT.it.md` | uguale | — |
+| 2 | Bootstrap *(solo prima change)* | 👤 | *"Imposta il progetto: …"* in plan mode | `/sdd-bootstrap` | `plan.md` (recap F/A/T, Profile, design dello scaffolding) |
+| 3 | Intervista della change | 👤 | *"Aggiungi la feature X"* in plan mode | `/sdd-interview` | `plan.md` (recap F/A/T, decisioni, design) + `change-spec.md` |
+| 4 | Plan | 👤 | *"Procedi con il plan"* | `/sdd-plan-proposal` | `plan.md` completo + bozze ADR |
+| 5 | Esecuzione | 🤖 | *"Esegui il plan"* | `/sdd-execute` | — |
+| 6 | Verifica | 🤖 | (dentro l'esecuzione) | dentro `/sdd-execute` | `changelog.md` (informativo) |
+| 7 | Review di chiusura | 👤 | *"Presenta la review di chiusura"* | `/sdd-closure` | `closure-report.md` |
+| 7b | Rework *(se chiedi modifiche)* | 🤖 | descrivi le modifiche | `/sdd-execute` (rework) → `/sdd-closure` | `closure-report.md` aggiornato |
+| 8 | Consolidate | 🤖 | *"Consolida"* dopo l'approvazione | `/sdd-consolidate` | — |
+| — | Merge | 👤 | — | `git merge --no-ff feature/CHG-NNN-<slug>` | — |
 
-**Mappa skill ↔ agent** (una skill è una procedura, un agent è un esecutore con strumenti limitati):
+---
 
+## ⚡ Avvio rapido
+Prerequisiti: **Node ≥ 18**, **git**, **Backlog.md CLI** (`npm i -g backlog.md`), Claude Code in VS Code (o altro IDE/terminale).
+
+```bash
+mkdir booking-api && cd booking-api
+cp /percorso/a/specdriven-template/SETUP_PROMPT.it.md .        # kit inglese: SETUP_PROMPT.md
+```
+In Claude Code, dentro la cartella:
+```text
+Esegui @SETUP_PROMPT.it.md
+```
+Poi attiva il **plan mode** e descrivi il prodotto:
+```text
+Realizza una REST API per prenotare sale riunioni: crea, elenca e cancella prenotazioni.
+```
+Claude avvia l'intervista di bootstrap. Da qui segui [il ciclo completo](#-un-ciclo-completo-dal-progetto-vergine-alla-change-chiusa).
+
+---
+
+## 🧭 Un ciclo completo: dal progetto vergine alla change chiusa
+Due strade portano allo stesso risultato: **a prompt** (linguaggio naturale, Claude sceglie la skill) o **con comandi manuali** (digiti ogni `/skill`). Questa sezione segue la strada a prompt; la [successiva](#-lo-stesso-ciclo-con-i-comandi-manuali) elenca i comandi.
+
+> **Tempo di lettura** — ogni file che Claude apre nell'editor inizia con `⏱ Reading time: ~N min` (parole ÷ 200). Plan ≤ ~2 pagine, review di chiusura ≤ ~2 pagine, round di design ≤ ~1 pagina.
+
+### Passo 1 · Setup del kit (una volta per progetto)
+```text
+Tu:     Esegui @SETUP_PROMPT.it.md
+Claude: modalità install · preflight git/node/backlog · scrive CLAUDE.md, .claude/** · commit "chore: bootstrap sdd kit" su main
+```
+
+### Passo 2 · Bootstrap — la change di setup del progetto (CHG-001)
+Plan mode attivo (sola lettura), Profile ancora `UNSET`.
+```text
+Tu:     Realizza una REST API per prenotare sale riunioni: crea, elenca e cancella prenotazioni.
+Claude: (sdd-bootstrap) greenfield rilevato. Intervista un blocco alla volta, opzioni con trade-off:
+        F · Funzionale     attori, casi d'uso, regole di business, out of scope
+        T · Tecnico        linguaggio, framework, strategia di test, lint, CI, error model
+        A · Architetturale stile, topologia, layout, regole di dipendenza, persistenza
+```
+A intervista chiusa Claude:
+1. prepara la bozza di design dello scaffolding (`sdd-architect`);
+2. esce dal plan mode e apre il branch **`feature/CHG-001-project-setup`**;
+3. scrive `docs/changes/CHG-001-project-setup/plan.md` e `change-spec.md` e **li apre nel tuo editor**;
+4. chiede: **Approva** · **Modifica**. Descrivi le modifiche a parole: vengono applicate alla lettera e il file viene riaperto finché non approvi.
+
+### Passo 3 · Intervista della change (ogni change successiva)
+Plan mode attivo, Profile `SET`.
+```text
+Tu:     Aggiungi la ricerca di disponibilità delle sale.
+Claude: (sdd-interview) intake con sdd-explorer, poi intervista F → T → A, ogni risposta confermata, nulla assunto.
+        A fine intervista: bozza di design → branch feature/CHG-002-availability-search → plan.md + change-spec.md aperti.
+Tu:     Approva   (oppure: "rinomina Slot in TimeSlot" → file aggiornato e riaperto)
+```
+Cosa leggi in `plan.md` in questo momento:
+
+| § | Contenuto |
+|---|-----------|
+| 0 | Sintesi per il TL: **Funzionale · Architetturale · Tecnico** (≤ 5 righe ciascuno) |
+| 2 | Decision Log (ogni riga con fonte `TL` o `TL-confermato`) |
+| 5 | Change set: **file → classe → metodo con firma completa → collocazione → abstract** |
+| 6 | Test plan: file, classe e metodo di test, AC |
+
+### Passo 4 · Plan
+```text
+Tu:     Procedi con il plan.
+Claude: (sdd-plan-proposal) può farti alcune domande sulla definizione dei task (flag, rollout, opzioni ADR), poi completa plan.md:
+        bozze ADR · task in wave parallele (≤ ~400 LOC, ≤ ~10 file, 1 concern ciascuno) · rischi · out of scope
+        → plan.md e bozze ADR aperti nell'editor
+Tu:     Approva.
+Claude: plan → Approved · milestone "CHG-002 …" e task Backlog.md creati · ROADMAP aggiornata
+```
+
+### Passi 5–6 · Esecuzione e verifica
+```text
+Tu:     Esegui il plan.
+Claude: (sdd-execute) wave 1: un sdd-developer per task, file disgiunti, in parallelo
+        ogni task → sdd-verifier (agent separato): PASS → Done · FAIL → fix e nuova verifica (max 3, poi ti chiede)
+        tutti i task Done → verifica GLOBALE (build, lint, test completi, matrice AC → test, diff vs change set)
+        commit  feat(CHG-002): availability search     · changelog.md aperto a titolo informativo
+```
+
+### Passo 7 · Review di chiusura
+```text
+Tu:     Presenta la review di chiusura.
+Claude: (sdd-closure) scrive closure-report.md e lo apre. In chat: verdetto di 5 righe.
+```
+Il report: sintesi Funzionale · Architetturale · Tecnica, tabella AC → test, quality gate e il **change set eseguito** (`file · classe · metodo — firma · abstract · conforme ✓/Δ`), più una checklist di *verifica finale del TL* (build, lint, test, `git diff main...HEAD --stat`).
+
+Le tue scelte: **Approva** · **Richiedi modifiche** (→ rework sullo stesso branch, commit `fix(CHG-002): rework R1 …`, report riaperto come R1) · **Sospendi**.
+
+### Passo 8 · Consolidate e merge
+```text
+Tu:     Consolida.
+Claude: (sdd-consolidate) spec, ADR, changelog → docs/ · ROADMAP · README · commit docs(CHG-002): consolidate
+Tu:     git switch main && git merge --no-ff feature/CHG-002-availability-search     # Claude non fa mai merge
+```
+
+---
+
+## 🎮 Lo stesso ciclo con i comandi manuali
+Le skill si digitano come `/nome`; gli agent si chiedono in linguaggio naturale. Passa al passo successivo solo quando il precedente ha prodotto il suo output.
+
+| Passo | Digiti | Modalità | Cosa succede | Output da controllare |
+|-------|--------|----------|--------------|-----------------------|
+| 1 | `Esegui @SETUP_PROMPT.it.md` | — | install o upgrade del kit | commit su `main` |
+| 2 | attiva plan mode → `/sdd-bootstrap` | plan mode | intake + intervista di setup F → T → A; a fine intervista: `ExitPlanMode`, branch `feature/CHG-001-project-setup`, bozze | `plan.md` (Profile, recap, design scaffolding), `change-spec.md` |
+| 3 | attiva plan mode → `/sdd-interview` | plan mode | intake + intervista della change F → T → A + bozza di design; a fine intervista: `ExitPlanMode`, branch `feature/CHG-NNN-<slug>`, bozze | `plan.md`, `change-spec.md` |
+| 4 | `/sdd-plan-proposal` | branch | domande (opz.), task, bozze ADR; all'approvazione parte `/sdd-change-init` §B | `plan.md`, `adr/ADR-*.md` |
+| 4b | `/sdd-change-init` | branch | solo se vuoi lanciarlo a mano: plan `Approved`, milestone, task, ROADMAP | `backlog board` |
+| 5 | `/sdd-execute` | branch | wave di `sdd-developer`; ogni task passa a `sdd-verifier` | codice, test |
+| 6 | *(dentro `/sdd-execute`)* · a mano: *"usa sdd-verifier sul task TASK-3"* | branch | PASS/FAIL per task, poi verifica GLOBALE, commit `feat(CHG-NNN)` | `changelog.md` |
+| 7 | `/sdd-closure` | branch | file di review di chiusura + domanda di approvazione | `closure-report.md` |
+| 7b | descrivi le modifiche → `/sdd-execute` → `/sdd-closure` | branch | round di rework R<n>, commit `fix(CHG-NNN): rework R<n>` | `closure-report.md` aggiornato |
+| 8 | `/sdd-consolidate` | branch | docs consolidati, commit `docs(CHG-NNN): consolidate` | `docs/`, `ROADMAP.md` |
+| 9 | `git switch main && git merge --no-ff feature/CHG-NNN-<slug>` | main | il merge lo fai **tu** | — |
+
+Non digiti mai `ExitPlanMode`, la creazione del branch o le approvazioni: le fanno le skill, e tu rispondi alla domanda che segue il file aperto.
+
+**Comandi di supporto (in qualsiasi momento)**
+
+| Comando | Cosa fa |
+|---------|---------|
+| `backlog task list --plain -m "CHG-NNN <titolo>"` | stato dei task della change |
+| `backlog board` · `backlog browser` | avanzamento visuale |
+| `/backlog-md` | convenzioni di tracciamento dei task |
+| `/sdd-kit-evolve` | modifica la pipeline stessa |
+| `/sdd-setup-prompt` · `--check` | rigenera / verifica `SETUP_PROMPT.md` |
+
+> **Resume**: su un branch `feature/CHG-*` Claude legge `plan.md` (`Draft` → torna a intervista/approvazione, `Approved` → esecuzione) e l'elenco dei task, e riprende da dove eri rimasto.
+
+---
+
+## 🚀 Installare il kit su un nuovo progetto
+```bash
+mkdir booking-api && cd booking-api
+cp /percorso/a/specdriven-template/SETUP_PROMPT.it.md .        # kit inglese: SETUP_PROMPT.md
+```
+```text
+Esegui @SETUP_PROMPT.it.md
+```
+
+| Passo | Azione |
+|-------|--------|
+| Modalità | `.claude/kit/VERSION` assente → **install** |
+| Preflight | verifica `git`, `node >= 18`, `backlog`; chiede prima di installare la CLI Backlog.md |
+| Scrittura | crea `CLAUDE.md`, `.claude/agents`, `.claude/skills`, `.claude/kit` verbatim (un `CLAUDE.md` esistente non del kit finisce negli Override §9) |
+| Setup | `node .claude/kit/setup.mjs`: `git init`, `backlog init`, scheletro docs, `.gitignore` |
+| Verifica | `node .claude/kit/build-setup-prompt.mjs --check` → exit 0 |
+| Commit | `chore: bootstrap sdd kit` su `main` (l'unico commit ammesso su `main`) |
+| Report | tabella dei file aggiunti, versione, prossimo passo: *plan mode + `/sdd-bootstrap`* |
+
+Progetto esistente (brownfield)? Stessi passi: l'intervista di bootstrap parte da ciò che `sdd-explorer` rileva, ogni fatto proposto come `(Detected)` e mai applicato senza la tua risposta.
+
+---
+
+## 🔄 Aggiornare il kit in un progetto
+Da usare quando esiste un nuovo `SETUP_PROMPT.it.md` (es. v2.0.0 → v2.1.0). **Profile (§2)** e **Override (§9)** vengono preservati.
+
+```bash
+git status                                                       # il working tree deve essere pulito
+cp /percorso/a/specdriven-template/SETUP_PROMPT.it.md .          # sovrascrivi il vecchio file nella root
+```
+```text
+Esegui @SETUP_PROMPT.it.md
+```
+
+| Passo | Azione |
+|-------|--------|
+| Modalità | versione installata < versione del bundle → **upgrade** (uguale o superiore: si ferma e riporta) |
+| Branch | `kit/upgrade-v2.1.0` da `main`, mai su `main` |
+| Scrittura | sovrascrive ogni file del kit; **preserva** i blocchi `SDD:PROFILE` e `SDD:OVERRIDES` di `CLAUDE.md` |
+| Migrazione | applica al tuo Profile le sezioni `### Migration` di `KIT_CHANGELOG.md`; un valore non mappabile viene chiesto, mai indovinato |
+| File rimossi | elenca i file del kit non più nel bundle e chiede prima di eliminarli; non tocca mai skill e agent non del kit |
+| Verifica · Commit | `--check` exit 0 → `chore(kit): upgrade to v2.1.0` sul branch |
+| Report | tabella dei file A/M/D, versione da → a, estratto del changelog |
+
+Poi il merge lo fai **tu**: `git switch main && git merge kit/upgrade-v2.1.0`. Upgrade a change in corso? Fallo sul branch della change: le nuove regole valgono dalla fase successiva.
+
+---
+
+## 🔧 Manutenzione del kit in questo repository
+Questo repo (`specdriven-template`) è la **fonte di verità** del kit. I progetti lo ricevono tramite `SETUP_PROMPT`.
+
+**Cambiare il modo di lavorare** (in qualsiasi momento):
+```text
+Tu:     d'ora in poi il loop dev ⇄ verifier ammette 5 iterazioni
+Claude: (sdd-kit-evolve) Scope?  Evoluzione del kit · Override di progetto · Una tantum
+```
+
+| Scope | Scritto in | Nel bundle | Bump di versione |
+|-------|-----------|------------|------------------|
+| **Evoluzione del kit** (regola generale) | `CLAUDE.md` §0–§8, §10 e `.claude/**` | sì | sì |
+| **Override di progetto** | solo `CLAUDE.md` §9 | no | no |
+| **Una tantum** | niente | no | no |
+
+Per un'evoluzione del kit Claude mostra una tabella di delta (`file · sezione · op · abstract`), tu approvi, poi la applica. Bump: **MAJOR** state machine o formato degli artefatti incompatibili · **MINOR** nuova skill, agent, fase o sezione · **PATCH** testo.
+
+**Checklist di rilascio, a mano o via `/sdd-kit-evolve`:**
+```bash
+git switch main && git switch -c kit/<slug>                 # oppure resta sul branch della change attiva
+# 1. modifica CLAUDE.md §0–§8,§10 / .claude/skills / .claude/agents / .claude/kit/templates
+echo "2.2.0" > .claude/kit/VERSION                          # 2. bump
+# 3. aggiungi "## v2.2.0 — YYYY-MM-DD" in cima a .claude/kit/KIT_CHANGELOG.md (Added / Changed / Removed / Migration)
+node .claude/kit/build-setup-prompt.mjs                     # 4. rigenera SETUP_PROMPT.md (valida i riferimenti a skill/agent)
+node .claude/kit/build-setup-prompt.mjs --check             # 5. deve restituire exit 0
+# 6. aggiorna a mano SETUP_PROMPT.it.md e README.it.md (il kit italiano è mantenuto a parte)
+git add -A && git commit -m "chore(kit): v2.2.0 <sintesi>"  # 7. un solo commit, poi il merge lo fai tu
+```
+Distribuzione: copia il nuovo `SETUP_PROMPT.it.md` in ogni progetto ed esegui l'[upgrade](#-aggiornare-il-kit-in-un-progetto).
+
+| Comando | Cosa fa |
+|---------|---------|
+| `/sdd-kit-evolve` | modifica la pipeline (delta → approvazione → applicazione → bump → bundle) |
+| `/sdd-setup-prompt` | rigenera `SETUP_PROMPT.md` |
+| `/sdd-setup-prompt --check` | verifica che il bundle sia allineato |
+
+> `SETUP_PROMPT.md` è generato e deterministico (azzera §2 e §9). `SETUP_PROMPT.it.md` e `README.it.md` sono mantenuti a mano.
+
+---
+
+## 🧪 Esempio svolto
+*Illustrativo: progetto, nomi e risposte sono inventati.* Obiettivo: una piccola REST API per prenotare sale riunioni.
+
+**Intervista di bootstrap** (un blocco per round, `AskUserQuestion`, nulla assunto)
+
+| Blocco | Domanda (estratto) | Tua risposta |
+|--------|--------------------|--------------|
+| F | Attori? Regole chiave? | dipendente, admin · nessuna prenotazione sovrapposta per sala |
+| T | Linguaggio, framework, test? | TypeScript 5 · Fastify · Vitest, test-after, `*.test.ts` accanto al codice |
+| A | Stile e layout? Dipendenze? | monolite modulare a livelli · `api / domain / infra` · `api → domain`, `infra → domain`, `domain → ∅` |
+
+**Cosa si apre nel tuo editor** (`plan.md`, estratto)
+```markdown
+# CHG-001 · Project setup — Plan
+⏱ Reading time: ~4 min
+
+## 0. Sintesi per il TL
+| Asse          | Cosa cambia e perché |
+|---------------|----------------------|
+| Funzionale    | crea / elenca / cancella prenotazioni · nessuna sovrapposizione · out of scope: auth |
+| Architetturale | monolite modulare a livelli · il domain non ha dipendenze |
+| Tecnico       | TypeScript 5 / Fastify / Vitest · error model: tipo Result |
+
+## 5. Change set (design approvato dal TL)
+| # | File | Op | Classe | Collocazione | Metodo — firma | Abstract |
+|---|------|----|--------|--------------|----------------|----------|
+| 1 | src/domain/booking-service.ts | A | BookingService | domain / service | create(input: NewBooking): Result<Booking, BookingError> | rifiuta le sovrapposizioni, persiste via port |
+| 2 | src/infra/booking-repository.ts | A | BookingRepository | infra / adapter | findOverlapping(room: RoomId, slot: Slot): Promise<Booking[]> | query per sala e fascia oraria |
+```
+Rispondi *"rinomina `Slot` in `TimeSlot`"* → il file viene aggiornato e riaperto → *Approva*.
+
+**Esecuzione e chiusura**: wave di `sdd-developer` su file disgiunti, `sdd-verifier` indipendente su ogni task, verifica globale, commit `feat(CHG-001): project setup`. La review di chiusura si apre come `closure-report.md`:
+```text
+⏱ Reading time: ~5 min
+Verdetto: verifica globale PASS · Decisione richiesta: verifica finale
+Funzionale     · prenotazioni creabili, elencabili, cancellabili; sovrapposizioni rifiutate (AC-1..AC-4 ✓)
+Architetturale · regole di dipendenza ✓ · ADR-0001..0003 proposti
+Tecnico        · build ✓ lint ✓ test 24/24 · coverage 87%
+```
+Scegli **Approva** → consolidate → fai il merge. La richiesta successiva ("aggiungi la ricerca di disponibilità delle sale") avvia `CHG-002` con lo stesso flusso, senza bootstrap: il Profile ora è `SET`.
+
+---
+
+## 🧱 Il Project Profile
+Il kit non prescrive architettura, approccio di modellazione né ordine dei test. Le tue risposte al bootstrap diventano il **Project Profile** (`CLAUDE.md` §2): linguaggio, framework, `architecture` (stile, topologia, ruoli degli elementi, layout dei package, regole di dipendenza), `test_strategy` (ordine, tipi, layout, naming, coverage), `commands` (build, test, lint), error model, CI. Developer, verifier e architect lo rispettano; il verifier controlla le `dependency_rules` a ogni verifica globale.
+
+---
+
+## 📏 Regole del gioco
+| Area | Regola |
+|------|--------|
+| **Git** | un branch per change `feature/CHG-NNN-<slug>`; **mai merge su `main`, mai push** salvo tua richiesta; i subagent non committano; le bozze restano non committate fino al primo commit `feat`; una change annullata viene scartata |
+| **Commit** | `feat(CHG-NNN)` al primo PASS globale · `fix(CHG-NNN): rework R<n>` · `docs(CHG-NNN): consolidate` · `chore(kit)` |
+| **Quality gate** | dev ⇄ verifier max 3 iterazioni · un task è Done solo con PASS del verifier · il design approvato è vincolante (una deviazione è `BLOCKED` e torna da te) |
+| **Review budget** | per task ≤ ~400 LOC · ≤ ~10 file · 1 concern |
+| **Budget dei documenti** | plan ≤ ~2 pagine · round di design ≤ ~1 pagina · chiusura ≤ ~2 pagine · altri report ≤ ~1 schermata |
+| **Tempo di lettura** | `⏱ Reading time: ~N min` alla riga 2 di ogni `.md` aperto nell'editor (`ceil(parole / 200)`), ricalcolato a ogni revisione |
+| **Formato** | ogni proposta è organizzata **Funzionale · Architetturale · Tecnico**, seguita da una tabella `file / classe / metodo · firma completa · abstract` |
+| **ID** | `CHG-NNN` · `FR-<CHG>-<n>` · `NFR-<CHG>-<n>` · `AC-<n>` · `ADR-NNNN` (`Proposed → Accepted → Superseded`) |
+
+---
+
+## 📁 Struttura del kit
+```text
+CLAUDE.md                      # regole, state machine, Project Profile, override
+SETUP_PROMPT.md                # bundle autosufficiente per installare/aggiornare il kit (EN)
+SETUP_PROMPT.it.md             # stesso bundle, kit italiano
+README.md · README.it.md       # questo file, in inglese e in italiano
+.claude/
+  agents/   sdd-explorer · sdd-architect · sdd-developer · sdd-verifier · sdd-doc-keeper
+  skills/   sdd-bootstrap · sdd-interview · sdd-design-review (interna) · sdd-plan-proposal · sdd-change-init
+            sdd-execute · sdd-closure · sdd-consolidate · backlog-md · sdd-kit-evolve · sdd-setup-prompt
+  kit/      VERSION · KIT_CHANGELOG.md · setup.mjs · build-setup-prompt.mjs
+            templates/{change,project,report}
+docs/changes/CHG-NNN-<slug>/   # plan.md · change-spec.md · adr/ · changelog.md · closure-report.md
+```
+
+**Skill ↔ agent** (una skill è una procedura, un agent è un lavoratore con strumenti limitati):
 ```mermaid
 flowchart LR
   subgraph Skill
-    s1[sdd-interview · sdd-bootstrap]
-    s2[sdd-design-review]
+    s1[sdd-bootstrap · sdd-interview]
+    s2[sdd-design-review · interna]
     s3[sdd-plan-proposal]
     s4[sdd-change-init]
     s5[sdd-execute]
@@ -94,10 +399,11 @@ flowchart LR
     a1[sdd-explorer<br/>sola lettura]
     a2[sdd-architect<br/>sola lettura]
     a3[sdd-developer<br/>scrive codice]
-    a4[sdd-verifier<br/>non modifica codice]
+    a4[sdd-verifier<br/>non modifica il codice]
     a5[sdd-doc-keeper<br/>scrive docs]
   end
   s1 -.-> a1
+  s1 --> a2
   s2 --> a2
   s3 --> a2
   s4 --> a5
@@ -105,199 +411,41 @@ flowchart LR
   s5 --> a4
   s7 --> a5
 ```
-Skill trasversali: `backlog-md` (convenzioni sui task), `sdd-kit-evolve` (modifica la pipeline), `sdd-setup-prompt` (rigenera il bundle).
 
-## 🚀 Installare il kit su un nuovo progetto
-Prerequisiti: Node >= 18, git, `npm i -g backlog.md`.
+---
 
-**1. Copia il file di setup** nella root del progetto (può essere una cartella vuota):
-```bash
-mkdir booking-api && cd booking-api
-cp /percorso/del/kit/SETUP_PROMPT.it.md .        # kit in inglese: SETUP_PROMPT.md
-```
-**2. Apri Claude Code in quella cartella ed esegui:**
-```text
-Esegui @SETUP_PROMPT.it.md
-```
-**3. Cosa succede** (nessun plan, nessuna intervista: il setup di prodotto viene dopo):
+## ❓ FAQ
+<details><summary><b>Il file non si è aperto nell'editor.</b></summary>
 
-| Passo | Azione |
-|-------|--------|
-| Modalità | `.claude/kit/VERSION` assente → **install** |
-| Preflight | verifica `git`, `node >= 18`, `backlog`; chiede conferma prima di installare la CLI Backlog.md |
-| Scrittura | crea `CLAUDE.md`, `.claude/agents`, `.claude/skills`, `.claude/kit` verbatim (un `CLAUDE.md` non-kit esistente viene spostato in §9 Override) |
-| Setup | `node .claude/kit/setup.mjs`: `git init`, `backlog init`, scheletro docs, `.gitignore` |
-| Verifica | `node .claude/kit/build-setup-prompt.mjs --check` → exit 0 |
-| Commit | `chore: bootstrap sdd kit` su `main` (unico commit ammesso su `main`) |
-| Report | tabella dei file aggiunti, versione, prossimo passo |
+Claude usa `code -r <file>`. Se la CLI `code` non è nel PATH, stampa il percorso: aprilo a mano e rispondi alla domanda come al solito.
+</details>
 
-**4. Inizia a lavorare**: attiva il **plan mode** e descrivi la prima richiesta. Il Profile è `UNSET`, quindi il plan parte dal bootstrap (`CHG-001`). Vedi l'[esempio completo](#-esempio-dal-setup-alla-prima-change).
+<details><summary><b>Perché il branch compare solo dopo l'intervista?</b></summary>
 
-## 🔄 Aggiornare il kit da un file aggiornato
-Si usa quando esce un nuovo `SETUP_PROMPT.it.md` (es. v1.5.1 → v1.6.0). Il tuo Profile (§2) e gli Override (§9) vengono preservati.
+L'intervista gira in plan mode (sola lettura, sicuro per esplorare). Quando si chiude, Claude esce dal plan mode, apre il feature branch e scrive i file, così approvi documenti veri invece di testo in chat.
+</details>
 
-```bash
-git status                                  # il working tree deve essere pulito
-cp /percorso/del/nuovo/SETUP_PROMPT.it.md . # sovrascrivi il vecchio file nella root
-```
-```text
-Esegui @SETUP_PROMPT.it.md
-```
+<details><summary><b>Ho rifiutato il plan. E ora?</b></summary>
 
-| Passo | Azione |
-|-------|--------|
-| Modalità | versione installata < versione del bundle → **upgrade** (uguale o superiore: si ferma e riporta lo stato) |
-| Branch | `kit/upgrade-v1.6.0` creato da `main`, mai su `main` |
-| Scrittura | sovrascrive ogni file del kit; **preserva** i blocchi `SDD:PROFILE` e `SDD:OVERRIDES` di `CLAUDE.md` |
-| Migrazione | applica al tuo Profile le sezioni `### Migration` di `KIT_CHANGELOG.md`; un valore non mappabile si chiede, non si indovina |
-| File rimossi | elenca i file del kit non più nel bundle e chiede conferma prima di cancellarli; non tocca skill e agent non-kit |
-| Verifica · Commit | `--check` exit 0 → `chore(kit): upgrade to v1.6.0` sul branch |
-| Report | tabella file A/M/D, versione da → a, estratto del changelog |
+Descrivi le modifiche. Vengono applicate alla lettera, il tempo di lettura viene ricalcolato e l'intero file viene riaperto. Nessun limite di iterazioni. Le modifiche al design ripassano dai round D<k>.
+</details>
 
-Poi il merge lo fai **tu**: `git switch main && git merge kit/upgrade-v1.6.0`. La pipeline non fa mai merge.
+<details><summary><b>Annullo una change a metà.</b></summary>
 
-## 🧬 Evolvere il kit
-Puoi cambiare il modo di lavorare in qualsiasi momento, anche a change in corso. Esempio: *"d'ora in poi il loop dev ⇄ verifier ammette 5 iterazioni"*.
+Le bozze non sono committate: scarta il branch e `docs/changes/CHG-NNN-*`. Dopo il primo commit `feat`, elimina il branch tu con `git branch -D`.
+</details>
 
-```text
-Tu:      d'ora in poi il loop dev ⇄ verifier ammette 5 iterazioni
-Claude:  (skill sdd-kit-evolve) Scope?  · Evoluzione del kit (generale)  · Override di progetto  · Una tantum
-Tu:      Override di progetto
-```
+<details><summary><b>Posso cambiare una regola solo per il mio progetto?</b></summary>
 
-| Scope | Dove si scrive | Nel bundle | Bump di versione |
-|-------|----------------|-----------|------------------|
-| **Evoluzione del kit** (regola generale) | `CLAUDE.md` §0–§8, §10 e `.claude/**` | sì | sì |
-| **Override di progetto** | solo `CLAUDE.md` §9 | no | no |
-| **Una tantum** | niente (solo sessione o change corrente) | no | no |
+Sì: di' *"d'ora in poi …"* — viene registrata in `CLAUDE.md` §9 e sopravvive agli upgrade. Vedi [Manutenzione del kit](#-manutenzione-del-kit-in-questo-repository) per gli scope.
+</details>
 
-Per un'evoluzione del kit Claude mostra un delta, tu approvi, poi lo applica:
+<details><summary><b>L'upgrade dice "uguale o superiore, fermato".</b></summary>
 
-| # | File del kit | Sezione | Op | Abstract del delta |
-|---|--------------|---------|----|--------------------|
-| 1 | `.claude/skills/sdd-execute/SKILL.md` | §2 Wave loop | M | iterazioni massime 3 → 5 |
-| 2 | `CLAUDE.md` | §7 | M | stesso limite nei quality gates |
+Il progetto ha già quella versione del kit o una più recente. Confronta `.claude/kit/VERSION` con l'intestazione di `SETUP_PROMPT.it.md`.
+</details>
 
-Bump: **MINOR** (nuova skill, agent, fase o sezione) · **PATCH** (wording) · **MAJOR** (state machine o formato degli artefatti incompatibili).
-
-Applicazione: branch `kit/<slug>` da `main` (o il branch della change attiva) → modifica dei file → bump di `VERSION` → voce in `KIT_CHANGELOG.md` → `/sdd-setup-prompt` rigenera il bundle → un solo commit `chore(kit): <sintesi>`. Per diffonderlo ad altri progetti copia lì il nuovo `SETUP_PROMPT.it.md` ed esegui l'[aggiornamento](#-aggiornare-il-kit-da-un-file-aggiornato).
-
-| Comando | Cosa fa |
-|---------|---------|
-| `/sdd-kit-evolve` | modifica la pipeline |
-| `/sdd-setup-prompt` | rigenera il bundle |
-| `/sdd-setup-prompt --check` | verifica che il bundle sia allineato |
-
-## 🎮 Esecuzione manuale passo-passo
-La pipeline è di norma automatica. Per guidarla a mano esegui i passi **in quest'ordine**. Le skill si invocano con `/<nome>`; gli agent chiedendoli in linguaggio naturale (es. "usa sdd-explorer su ..."). Passa al passo successivo solo quando il precedente ha prodotto il suo output.
-
-### Prima del plan (plan mode fino al passo 2; poi sul feature branch)
-| Passo | Comando | Cosa fa | Output |
-|-------|---------|---------|--------|
-| 1 | descrivi la richiesta in plan mode | avvia la Fase 0 (intake) | — |
-| 2 | agent `sdd-explorer` (fino a 3 in parallelo, uno per area) | ricognizione read-only: file, simboli, dipendenze, test, ADR rilevanti | context map |
-| 2b | `ExitPlanMode`, poi `/sdd-change-init` §A | sblocca la scrittura; crea il branch `feature/CHG-NNN-<slug>` e le bozze `plan.md` / `change-spec.md` (non committate) | branch, bozze |
-| 3 | `/sdd-bootstrap` (solo se il Profile è `UNSET`) | intervista di setup dettagliata funzionale, architetturale e tecnica; prepara `CHG-001-project-setup` | Project Profile |
-| 4 | `/sdd-interview` | intervista funzionale, architetturale e tecnica via `AskUserQuestion`, nessuna assunzione; chiude con il recap F/A/T scritto nella bozza `plan.md`, aperta nell'editor | decision log |
-| 4b | `/sdd-design-review` (agent `sdd-architect`) | decidi tu classi, metodi, firme, collocazione, classi e metodi di test | design approvato |
-| 5 | `/sdd-plan-proposal` (opz. agent `sdd-architect`) | compone il plan: sintesi F/A/T, change set, test plan, task in wave | `plan.md` aperto nell'editor |
-
-**Approva il plan** via `AskUserQuestion` dopo aver letto `plan.md` nell'editor (ogni `.md` da approvare mostra il `⏱ Reading time`). Se lo rifiuti, descrivi le modifiche: l'intero plan viene riaperto finché non è approvato.
-
-### Dopo l'approvazione
-| Passo | Comando | Cosa fa | Output |
-|-------|---------|---------|--------|
-| 6 | `/sdd-change-init` §B | plan in stato `Approved`; con `sdd-doc-keeper` file ADR, milestone e task backlog | ADR, task |
-| 7 | `/sdd-execute` | per wave: `sdd-developer` implementa ogni task, `sdd-verifier` lo verifica (max 3 iterazioni); al PASS il task è Done; poi verifica globale e commit `feat(CHG-NNN)` | codice, test, trace sul backlog |
-| 8 | `/sdd-closure` | scrive `closure-report.md` (review di chiusura F/A/T), lo apre per la tua verifica finale e attende la tua decisione | review |
-| 8b | *(se chiedi modifiche)* `/sdd-execute` in modalità rework | fix sullo stesso branch, commit `fix(CHG-NNN): rework R<n>`; poi di nuovo al passo 8 | commit di rework |
-| 9 | `/sdd-consolidate` | solo dopo l'approvazione: sposta spec, ADR e changelog nei docs generali, aggiorna ROADMAP e README, chiude il backlog, commit `docs(CHG-NNN)` | docs generali |
-| 10 | merge manuale su `main` | lo fai tu: la pipeline non fa mai merge né push | — |
-
-Al passo 7 puoi anche procedere task per task: chiedi a `sdd-developer` di implementare un task, poi a `sdd-verifier` di verificarlo, e ripeti fino al PASS.
-
-### Comandi di supporto (in qualsiasi momento)
-| Comando | Cosa fa |
-|---------|---------|
-| `backlog task list --plain -m "CHG-NNN <titolo>"` | stato dei task della change |
-| `backlog board` · `backlog browser` | avanzamento visuale |
-| `/backlog-md` | convenzioni di tracciamento dei task |
-| `/sdd-kit-evolve` | modifica la pipeline stessa |
-| `/sdd-setup-prompt [--check]` | rigenera o verifica `SETUP_PROMPT.it.md` |
-
-> **Resume**: su un branch `feature/CHG-*`, rileggi `docs/changes/<CHG>/plan.md` e la lista dei task, poi riparti dal passo in cui eri rimasto.
-
-## 🧪 Esempio: dal setup alla prima change
-*Percorso illustrativo: progetto, nomi e risposte sono inventati.* Obiettivo: una piccola REST API per prenotare sale riunioni.
-
-**0 · Installazione** (vedi sopra): `Esegui @SETUP_PROMPT.it.md` → kit su `main`, commit `chore: bootstrap sdd kit`.
-
-**1 · Prima richiesta** (plan mode attivo, Profile `UNSET`):
-```text
-Tu:      Realizza una REST API per prenotare sale riunioni: crea, elenca e cancella prenotazioni.
-Claude:  Fase 0: sdd-explorer trova un repo vuoto → greenfield. Avvio l'intervista di bootstrap.
-```
-
-**2 · Intervista** (`sdd-bootstrap` + `sdd-interview`): Claude chiede con `AskUserQuestion`, F → A → T, opzioni con trade-off, nessuna assunzione.
-
-| Blocco | Domanda (estratto) | La tua risposta |
-|--------|--------------------|-----------------|
-| F | Attori? Regole principali? | dipendente, admin · nessuna sovrapposizione per sala |
-| A | Stile e layout? | monolite modulare a livelli · `api / domain / infra` |
-| A | Dependency rules? | `api → domain`, `infra → domain`, `domain → ∅` |
-| T | Linguaggio, framework, test? | TypeScript 5 · Fastify · Vitest, test-after, `*.test.ts` accanto al codice |
-
-Chiude con il **recap F/A/T** e il Profile; tu confermi:
-```text
-Funzionale     · crea/elenca/cancella prenotazioni · niente sovrapposizioni · out of scope: auth
-Architetturale · monolite modulare a livelli · il domain non ha dipendenze
-Tecnico        · TypeScript 5 / Fastify / Vitest · error model: tipo Result
-```
-
-**3 · Design review** (`sdd-design-review`): accetti o modifichi le classi e i test proposti.
-
-| # | Classe | Op | Collocazione | Metodo — firma | Abstract |
-|---|--------|----|--------------|----------------|----------|
-| 1 | `BookingService` | A | `domain` / service | `create(input: NewBooking): Result<Booking, BookingError>` | rifiuta le sovrapposizioni, persiste tramite port |
-| 2 | `BookingRepository` | A | `infra` / adapter | `findOverlapping(room: RoomId, slot: Slot): Promise<Booking[]>` | query per sala e fascia oraria |
-
-**4 · Plan**: `plan.md` si apre nell'editor (con il tempo di lettura) e si apre con la sintesi F/A/T del §0, il change set sopra, il test plan e le wave di task (budget di 400 LOC / 10 file per task). Rispondi *"approvo"*, oppure *"rinomina `Slot` in `TimeSlot`"* e il plan viene mostrato di nuovo.
-
-**5 · Change init** (dopo l'approvazione): il branch `feature/CHG-001-project-setup` e `docs/changes/CHG-001-*` esistono già dalla Fase 1; ora il plan passa ad `Approved` e vengono creati ADR, milestone e task sul backlog (`backlog board`).
-
-**6 · Execute ⇄ Verify**: wave di `sdd-developer` su file disgiunti, ogni task controllato da un `sdd-verifier` indipendente (FAIL → fix → nuova verifica, max 3 iterazioni); poi la verifica globale (build, lint, suite completa, conformità del change set). Commit `feat(CHG-001): project setup and bookings`.
-
-**7 · Closure**: una review F/A/T, entro ~100 righe.
-```text
-Verdetto: verifica globale PASS · Decisione richiesta: verifica finale
-Funzionale     · prenotazioni create, elencate, cancellate; sovrapposizioni rifiutate (AC-1..AC-4 ✓)
-Architetturale · dependency rules ✓ · ADR-0001..0003 accettati
-Tecnico        · build ✓ lint ✓ test 24/24 · coverage 87%
-| File | Classe | Metodo — firma | Abstract |
-| src/domain/booking-service.ts | BookingService | create(input: NewBooking): Result<…> | controllo sovrapposizioni + persistenza |
-```
-Scegli **Approva**, **Richiedi modifiche** (→ rework R1 sullo stesso branch) o **Sospendi**.
-
-**8 · Consolidate** (dopo l'approvazione): spec, ADR e changelog passano in `docs/`, ROADMAP e README vengono aggiornati, commit `docs(CHG-001): consolidate`.
-
-**9 · Merge** (tu): `git switch main && git merge feature/CHG-001-project-setup`.
-
-**10 · Change successiva**: una nuova richiesta in plan mode ("aggiungi la ricerca di disponibilità delle sale") avvia `CHG-002` con lo stesso flusso, senza bootstrap: il Profile ora è `SET`.
-
-## 📁 Kit structure
-```text
-CLAUDE.md                      # regole, state machine, Project Profile, override
-SETUP_PROMPT.md                # bundle self-contained per nuovi progetti (EN)
-SETUP_PROMPT.it.md             # stesso bundle, kit in italiano
-README.it.md                  # versione italiana di questo README
-.claude/
-  agents/   sdd-explorer · sdd-architect · sdd-developer · sdd-verifier · sdd-doc-keeper
-  skills/   sdd-interview · sdd-bootstrap · sdd-design-review · sdd-plan-proposal · sdd-change-init
-            sdd-execute · sdd-closure · sdd-consolidate · backlog-md
-            sdd-kit-evolve · sdd-setup-prompt
-  kit/      VERSION · KIT_CHANGELOG.md · setup.mjs · build-setup-prompt.mjs
-            templates/{change,project,report}
-```
+---
 
 ## 🤝 Contributing
-Branch `feature/CHG-NNN-<slug>` · [Conventional Commits](https://www.conventionalcommits.org/) · merge su `main` solo dopo l'approvazione del tech lead.
+Le modifiche al kit passano da `/sdd-kit-evolve` su un branch `kit/<slug>` · [Conventional Commits](https://www.conventionalcommits.org/) · merge su `main` solo dopo l'approvazione del tech lead · mantieni allineati `SETUP_PROMPT.it.md` e `README.it.md`.

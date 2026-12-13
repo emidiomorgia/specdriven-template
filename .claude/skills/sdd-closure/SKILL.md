@@ -1,6 +1,6 @@
 ---
 name: sdd-closure
-description: SDD Phase 5. Presents the change's closure report to the tech lead (after the global verification PASS) for the tech lead's final verification, and collects approval or change requests. Never merge into main.
+description: SDD Phase 7. Presents the change's closure report to the tech lead (after the global verification PASS) for the tech lead's final verification, and collects approval or change requests. Never merge into main.
 ---
 
 # SDD · Closure
@@ -9,7 +9,7 @@ description: SDD Phase 5. Presents the change's closure report to the tech lead 
 2. Respect the review document budget (CLAUDE.md §8: ≤ ~2 pages): the report covers the whole change in one pass: the tech lead's only approval.
 3. Update line 2 `⏱ Reading time: ~N min` (CLAUDE.md §8), open the file in the editor (`code -r <file>`; fallback: path) and give only a 5-line verdict in chat. The report ends with the **TL final verification** checklist: the commands the tech lead can run (`commands.build`, `commands.test`, `commands.lint`, `git diff main...HEAD --stat`) and the points to check.
 4. Close with `AskUserQuestion` (the report file stays uncommitted until the next commit: rework `fix` or `docs` consolidate):
-   - `Approve change (Recommended)` → Phase 6 (`sdd-consolidate`).
+   - `Approve change (Recommended)` → Phase 8 (`sdd-consolidate`).
    - `Request changes` → the tech lead describes the changes (via "Other" or in the next message), then `sdd-execute` §5 Rework with `R += 1`.
    - `Suspend` → ROADMAP `⏸ On hold`, no other action.
 5. Set the `Verification & closure` task to `In Review` until the tech lead approves.

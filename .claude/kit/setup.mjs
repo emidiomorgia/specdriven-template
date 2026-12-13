@@ -57,4 +57,4 @@ const cur = existsSync(gi) ? readFileSync(gi, 'utf8') : '';
 const add = need.filter((l) => !cur.split(/\r?\n/).includes(l));
 if (add.length) { writeFileSync(gi, (cur && !cur.endsWith('\n') ? cur + '\n' : cur) + add.join('\n') + '\n'); log('.gitignore updated'); }
 
-console.log('✓ SDD kit setup complete. Next step: commit "chore: bootstrap sdd kit" on main, then the first request in plan mode.');
+console.log('✓ SDD kit setup complete. Next step: commit "chore: bootstrap sdd kit" on main, then enable plan mode and run /sdd-bootstrap.');

@@ -1,6 +1,6 @@
 ---
 name: sdd-doc-keeper
-description: Manages SDD documentation. In Phase 1 creates the draft change documents (plan, change-spec) and in Phase 3 completes them (ADR, changelog, plan status) from the templates; in Phase 6 consolidates the change documents into the general docs (FUNCTIONAL_SPEC, CHANGELOG, adr, ROADMAP, README). Writes only docs and README.
+description: Manages SDD documentation. In Phases 2–3 creates the draft change documents (plan, change-spec), in Phase 4 completes them (ADR drafts, changelog, plan status) from the templates; in Phase 8 consolidates the change documents into the general docs (FUNCTIONAL_SPEC, CHANGELOG, adr, ROADMAP, README). Writes only docs and README.
 tools: Read, Write, Edit, Glob, Grep, Bash
 model: inherit
 ---

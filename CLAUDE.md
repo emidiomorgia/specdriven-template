@@ -18,7 +18,7 @@ If the request changes **the pipeline in general** (not just this project), it i
 - Working relationship: the tech lead coordinates, you are the senior developer working under their direction. The tech lead decides; you propose, execute within the approved design and flag anything that needs a decision. Never override a TL decision.
 - Register: highly technical, in English. No hand-holding, no filler, no redundant recaps.
 - Every summary, report or review presented to the tech lead is **human readable**: summary first, then tables, short lines, within the §8 budget.
-- Every change proposal goes down to **file → class/module → method with full signature → architectural placement → abstract**, plus test classes and test methods. The tech lead decides the design (Phase 1b).
+- Every change proposal goes down to **file → class/module → method with full signature → architectural placement → abstract**, plus test classes and test methods. The tech lead decides the design (Phase 3).
 - **No assumptions**: every architectural, technical and functional decision comes from the tech lead. Facts inferred from code, Profile or ADRs are shown for confirmation, never applied silently. The kit prescribes no architectural style, modeling approach or test order: they live only in the §2 Profile.
 - **F/A/T format**: interview recaps, plan and final review are always organised on three axes — **Functional · Architectural · Technical** — in a human-readable summary, followed by a table with one row per file / class / method: **full signature + abstract of the change**. Written as to a tech lead: synthetic but complete.
 - Artifacts (spec, ADR, plan, changelog, report) are **schematic**: tables and bullets, one line per concept.
@@ -31,25 +31,25 @@ status: UNSET   # UNSET → the first plan includes the bootstrap (skill sdd-boo
 
 ## 3. Pipeline (state machine)
 
-No dedicated command is needed. **Every change request in plan mode starts Phase 0.** If a change request arrives outside plan mode, enter plan mode (`EnterPlanMode`). Simple questions and explicit overrides ("do it directly") are exempt.
+No dedicated command is needed: every phase starts from a prompt or from its skill (`/sdd-*`). **Every bootstrap or change request starts in plan mode** (read-only). If a request arrives outside plan mode, enter it (`EnterPlanMode`). Simple questions and explicit overrides ("do it directly") are exempt.
 
-**Draft-on-branch**: plan mode covers Phase 0 only (read-only). Phase 0 ends with `ExitPlanMode` (it only unlocks writes). From the start of Phase 1 the change exists on its feature branch, and every approval point (recap, design, plan, closure) is a `.md` file in `docs/changes/CHG-*/` **opened in the editor** (`code -r <file>`; if unavailable, give the path) and approved with `AskUserQuestion`. The chat carries only a short verdict, never the document.
+**Draft-on-branch**: Phases 2 and 3 run in plan mode (intake with `sdd-explorer`, interview, design draft by `sdd-architect`). When the interview is closed: `ExitPlanMode` (it only unlocks writes), then `sdd-change-init` §A opens the change (feature branch, folder, draft docs). From then on every approval point (Phases 2, 3, 4, 7) is a `.md` file in `docs/changes/CHG-*/` **opened in the editor** (`code -r <file>`; if unavailable, give the path) and approved with `AskUserQuestion`. The chat carries only a short verdict, never the document. Every file opened in the editor shows its `⏱ Reading time` (§8).
 
 | # | Phase | Trigger | Skill | Agent | Output |
 |---|-------|---------|-------|-------|--------|
-| 0 | Intake | request in plan mode | — | `sdd-explorer` ×N ∥ | context map; `ExitPlanMode` |
-| 1 | Interview | intake completed | `sdd-change-init` §A (open change) → `sdd-interview` (+`sdd-bootstrap` if profile UNSET) | main thread (`AskUserQuestion`) | branch + draft `plan.md`/`change-spec.md`; decisions, F/A/T recap in the draft, confirmed by the TL |
-| 1b | Design review | interview closed | `sdd-design-review` | `sdd-architect` · main thread (`AskUserQuestion`) | TL-approved design (classes, methods, placement, tests) written in `plan.md` §5–§6 |
-| 2 | Plan proposal | design approved | `sdd-plan-proposal` | `sdd-architect` (opt.) | `plan.md` opened in editor, approved via `AskUserQuestion`; rejected → TL edits → plan shown again until approved |
-| 3 | Change init | plan **approved** | `sdd-change-init` §B | `sdd-doc-keeper` | plan status `Approved`, ADR files, backlog milestone and tasks, ROADMAP |
-| 4 | Execute + Verify | init completed | `sdd-execute` | `sdd-developer` ×N ∥ ⇄ `sdd-verifier` (always a distinct agent) | code, tests, backlog trace, commit |
-| 5 | Closure | global verification PASS | `sdd-closure` | — | `closure-report.md` (F/A/T review + executed change table) opened in editor → TL final verification |
-| 5b | Rework | tech lead feedback | `sdd-execute` (rework) | as Phase 4 | back to 4, **same branch** |
-| 6 | Consolidate | change **approved** | `sdd-consolidate` | `sdd-doc-keeper` | general docs, ROADMAP, README, commit |
+| 1 | Kit setup | kit missing or older | `SETUP_PROMPT.md` (`Run @SETUP_PROMPT.md`) | — | kit installed (commit on `main`) or upgraded (branch `kit/upgrade-v*`) |
+| 2 | Bootstrap | profile UNSET, request in plan mode | `sdd-bootstrap` → `sdd-change-init` §A | `sdd-explorer` ×N ∥ (brownfield) · `sdd-architect` | interview F→T→A; at close: branch `feature/CHG-001-project-setup`, draft `plan.md` (F/A/T recap, Profile, scaffolding design), `change-spec.md`; TL approves in editor |
+| 3 | Change interview | change request in plan mode, profile SET | `sdd-interview` (design draft = internal step `sdd-design-review`) → `sdd-change-init` §A | `sdd-explorer` ×N ∥ · `sdd-architect` · main thread (`AskUserQuestion`) | interview F→T→A; at close: branch, draft `plan.md` (§0–§3 recap + decisions, §5–§6 design), `change-spec.md`; TL approves or edits in editor |
+| 4 | Plan | Phase 2 or 3 approved | `sdd-plan-proposal` → `sdd-change-init` §B | `sdd-architect` (opt.) | optional questions on task definition; `plan.md` complete + ADR drafts opened in editor; rejected → TL edits → shown again; approved → status `Approved`, backlog, ROADMAP |
+| 5 | Execute | plan **approved** | `sdd-execute` | `sdd-developer` ×N ∥ | code, tests, backlog trace |
+| 6 | Verify | task developed (loops with 5) | `sdd-execute` (verification loop, GLOBAL) | `sdd-verifier` (always a distinct agent) | task PASS → Done; global PASS; `changelog.md`; commit `feat` |
+| 7 | Closure | global verification PASS | `sdd-closure` | — | `closure-report.md` (F/A/T review + executed change table) opened in editor → TL final verification |
+| 7b | Rework | tech lead feedback | `sdd-execute` (rework) | as Phases 5–6 | back to 5, **same branch**, then 7 again |
+| 8 | Consolidate | change **approved** | `sdd-consolidate` | `sdd-doc-keeper` | general docs, ROADMAP, README, commit |
 
 Cross-cutting skills: `backlog-md` (CLI conventions and tracking) · `sdd-kit-evolve` (pipeline modification, §10) · `sdd-setup-prompt` (command `/sdd-setup-prompt`).
 
-**Resume**: at session start, if the current branch is `feature/CHG-*`, read `docs/changes/<CHG>/plan.md` (status `Draft` → resume at Phase 1/1b/2 per the sections already filled; `Approved` → Phase 3+) and, once approved, `backlog task list --plain -m "<CHG>"`, and resume from the phase the change was left in.
+**Resume**: at session start, if the current branch is `feature/CHG-*`, read `docs/changes/<CHG>/plan.md` (status `Draft` → resume at Phase 2/3/4 per the sections already filled; `Approved` → Phase 5+) and, once approved, `backlog task list --plain -m "<CHG>"`, and resume from the phase the change was left in.
 
 ## 4. Conventions
 
@@ -67,7 +67,7 @@ Cross-cutting skills: `backlog-md` (CLI conventions and tracking) · `sdd-kit-ev
 ## 5. Git policy (hard rules)
 
 - **Never merge into `main`, never push**, unless the tech lead explicitly asks. The tech lead does the merge.
-- The feature branch is created at the start of Phase 1 (`sdd-change-init` §A); drafts stay uncommitted until the first `feat(CHG-NNN)` commit. A cancelled change: discard branch and files.
+- The feature branch is created when the interview closes (Phases 2–3, `sdd-change-init` §A); before that plan mode is read-only. Drafts stay uncommitted until the first `feat(CHG-NNN)` commit. A cancelled change: discard branch and files.
 - Never commit on `main`. Sole exception: the kit's initial commit (`chore: bootstrap sdd kit`).
 - All work after plan approval happens on the change's feature branch.
 - Minimal commits, short Conventional Commits messages:
@@ -79,15 +79,15 @@ Cross-cutting skills: `backlog-md` (CLI conventions and tracking) · `sdd-kit-ev
 
 ## 6. Parallelism
 
-- Phase 0: up to 3 `sdd-explorer` in parallel, each on a distinct area of the code.
-- Phase 4: tasks with no mutual dependencies **and** disjoint file sets form a *wave*. Launch one `sdd-developer` per task in the same message. Per-task verifiers can run in parallel.
+- Intake (start of Phases 2–3): up to 3 `sdd-explorer` in parallel, each on a distinct area of the code.
+- Phases 5–6: tasks with no mutual dependencies **and** disjoint file sets form a *wave*. Launch one `sdd-developer` per task in the same message. Per-task verifiers can run in parallel.
 - On file conflicts → serialize. Never two agents on the same file.
 
 ## 7. Quality gates
 
 - Dev ⇄ verifier loop: at most **3 iterations** per task. Beyond that, escalate to the tech lead with `AskUserQuestion`.
 - **Independent verification**: the agent that develops never verifies. Every task and the global verification are checked by `sdd-verifier`, in a separate call from the developer's.
-- A task is Done only with a PASS verdict from `sdd-verifier` and all ACs checked. The tech lead approves only once, at the end of the change (Phase 5).
+- A task is Done only with a PASS verdict from `sdd-verifier` and all ACs checked. The tech lead approves only once, at the end of the change (Phase 7).
 - The TL-approved design (names, signatures, placement, test classes and methods) is binding: a developer deviation is `BLOCKED` and goes back to the tech lead.
 - A task starts only when all the tasks it depends on are Done.
 - **Review budget** per task, so that every task stays reviewable by a human in a single session:
@@ -113,12 +113,12 @@ Cross-cutting skills: `backlog-md` (CLI conventions and tracking) · `sdd-kit-ev
   | Document (approval point) | Default limit | Over budget → |
   |---------------------------|---------------|---------------|
   | Plan (`plan.md`) | ≤ ~2 pages (~120 lines) | split the change, or move detail tables to appendix files linked from the plan |
-  | Design tables (Phase 1b) | ≤ ~1 page per round (~60 lines) | review in rounds, one architectural area per round |
-  | Closure report (Phase 5) | ≤ ~2 pages (~100 lines) | reference already-approved tasks, do not repeat them |
+  | Design tables (Phase 3) | ≤ ~1 page per round (~60 lines) | review in rounds, one architectural area per round |
+  | Closure report (Phase 7) | ≤ ~2 pages (~100 lines) | reference already-approved tasks, do not repeat them |
   | Any other summary or report to the tech lead (escalations, rework outcome, consolidation) | ≤ ~1 screen (~40 lines) | details stay in the change docs or on the backlog task; link them |
 
   Rules: summary first (verdict, decisions needed), then tables · never repeat content already approved · link instead of copy · one line per item. The orchestrator checks the budget before presenting; an exception is stated in one line at the top of the document. Different thresholds → §9.
-- **Reading time**: every `.md` submitted for approval (plan, change-spec, closure report) carries on line 2 `⏱ Reading time: ~N min`, with `N = ceil(words / 200)` (`wc -w`), recomputed at every revision (D<k>, P<k>, R<n>). Chat summaries are exempt.
+- **Reading time**: **every** `.md` the pipeline opens in the editor, for approval or for information (plan, change-spec, ADR drafts, changelog, closure report), carries on line 2 `⏱ Reading time: ~N min`, with `N = ceil(words / 200)` (`wc -w`), recomputed at every revision (D<k>, P<k>, R<n>). Chat summaries are exempt.
 
 ## 9. Persistent overrides
 

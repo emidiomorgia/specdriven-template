@@ -1,4 +1,5 @@
 # ADR-NNNN · <Decision title>
+⏱ Reading time: ~N min  <!-- ceil(words/200), recompute at every revision -->
 
 | Status | Date | Change | Supersedes |
 |--------|------|--------|------------|

@@ -1,5 +1,18 @@
 # SDD Kit — Changelog
 
+## v2.1.0 — 2026-12-13
+### Added
+- Phase model renumbered **1–8**: 1 Kit setup · 2 Bootstrap · 3 Change interview · 4 Plan · 5 Execute · 6 Verify · 7 Closure (7b Rework) · 8 Consolidate. Manual command per phase documented in the README.
+- Reading time on **every** `.md` opened in the editor, also informational ones: ADR drafts and `changelog.md` (templates updated).
+- Plan phase may open with an optional interview on task definition; ADR drafts are written and opened with the plan.
+### Changed
+- The branch is no longer created at the start of Phase 1: interview (bootstrap or change) runs in plan mode (read-only); at close `ExitPlanMode` → `sdd-change-init` §A opens branch, folder and drafts → files opened in the editor for approval (rounds D<k>).
+- Interview order **Functional → Technical → Architectural** (was F → A → T); the recap keeps the axes Functional · Architectural · Technical.
+- Design review is now an internal step of `sdd-interview` / `sdd-bootstrap` (no manual command): design tables are approved together with the recap in `plan.md`.
+- Bootstrap = CHG-001 project setup only; the first feature is CHG-002. Intake (`sdd-explorer`) is no longer a phase of its own: it opens Phases 2–3.
+- `sdd-change-init` §B: ADR files already exist as drafts; §B marks the plan `Approved`, creates backlog and ROADMAP.
+- README (EN/IT) rewritten: pipeline graph, full cycle by prompt and by manual commands, install, upgrade and kit maintenance guides.
+
 ## v2.0.0 — 2026-12-13
 ### Added
 - Draft-on-branch: the feature branch and the draft `plan.md` / `change-spec.md` exist from the start of Phase 1 (`sdd-change-init` §A). Every approval point (F/A/T recap, design rounds, plan, closure report) is a `.md` file **opened in the editor** and approved with `AskUserQuestion`; chat carries only a short verdict.

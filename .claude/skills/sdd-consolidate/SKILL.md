@@ -1,6 +1,6 @@
 ---
 name: sdd-consolidate
-description: SDD Phase 6, after the tech lead approves the change. Moves the change's change-spec, ADRs and changelog into the general docs, updates ROADMAP and README, closes the backlog and commits on the feature branch.
+description: SDD Phase 8, after the tech lead approves the change. Moves the change's change-spec, ADRs and changelog into the general docs, updates ROADMAP and README, closes the backlog and commits on the feature branch.
 ---
 
 # SDD · Consolidate

@@ -7,7 +7,7 @@ description: Ongoing modification of the SDD pipeline itself (phases, rules, ski
 
 ## Trigger
 The tech lead asks to change **the way of working**: a phase, a gate, an artifact's format, an agent, a skill, a git or backlog convention. Valid at any time, even mid-change.
-A request about the product follows the normal pipeline instead (Phase 0).
+A request about the product follows the normal pipeline instead (Phases 2–3).
 
 ## 1. Scope classification
 If the scope is not explicit, ask for it with `AskUserQuestion`:

@@ -1,14 +1,18 @@
 ---
 name: sdd-plan-proposal
-description: SDD Phase 2. Completes the draft `plan.md` on the feature branch and submits it to the tech lead, opened in the editor, embedding the TL-approved design (files, classes, methods, signatures, placement, test classes and methods), with the parallelizable task breakdown, within the review document budget.
+description: SDD Phase 4. Completes the draft `plan.md` on the feature branch and submits it to the tech lead, opened in the editor, embedding the TL-approved design (files, classes, methods, signatures, placement, test classes and methods), with the parallelizable task breakdown, within the review document budget.
 ---
 
 # SDD · Plan proposal
 
 ## Input
-Context map (Phase 0), Decision Log (Phase 1), **TL-approved design** (Phase 1b, `sdd-design-review`), §2 Profile and current ADRs. For non-trivial changes delegate the draft of ADRs, task breakdown and risks to `sdd-architect`, passing it all the input. You validate and refine.
+Context map (intake), Decision Log and **TL-approved design** (Phases 2–3, `sdd-interview` / `sdd-bootstrap`), §2 Profile and current ADRs. For non-trivial changes delegate the draft of ADRs, task breakdown and risks to `sdd-architect`, passing it all the input. You validate and refine.
+
+## Optional interview
+If the task definition needs decisions the Decision Log does not cover (wave order, feature flags, rollout, ADR alternatives, task split), ask them with `AskUserQuestion` first; otherwise go straight to the files.
 
 ## Rules
+- Write the proposed ADRs as drafts `docs/changes/CHG-NNN-<slug>/adr/ADR-NNNN-<slug>.md` (`templates/change/adr.md`, status `Proposed`, numbering per `sdd-change-init` §B1), each with `⏱ Reading time`, and open them with the plan.
 - The plan is addressed to the tech lead: technical, dense, no introductory prose.
 - The plan opens with **§0 TL summary**: three blocks **Functional · Architectural · Technical**, human readable, ≤ ~5 lines each (what changes and why, from the Decision Log). §5 follows with one row per file / class / method: full signature and abstract of the change.
 - §5 change set and §6 test plan are the TL-approved design **verbatim**: no renaming, no new signatures, no moved placement. Anything missing from the design (e.g. a file needed by the breakdown) reopens `sdd-design-review` for that element.
@@ -22,7 +26,7 @@ Context map (Phase 0), Decision Log (Phase 1), **TL-approved design** (Phase 1b,
 
 ## Review loop (round P<k>)
 1. Update the reading time, open `plan.md` in the editor, give a short verdict in chat and ask `AskUserQuestion` (`Approve plan` · `Edit (describe in Other)`).
-2. Approved → Phase 3 (`sdd-change-init` §B).
+2. Approved → `sdd-change-init` §B (plan `Approved`, backlog, ROADMAP), then Phase 5.
 3. Not approved → the tech lead describes the edits; apply them **literally** (tracing any design change through `sdd-design-review`), then re-open the **whole updated plan** and ask again. No iteration cap. Execution never starts before approval.
 
 ## Checklist before asking for approval
@@ -37,4 +41,4 @@ Context map (Phase 0), Decision Log (Phase 1), **TL-approved design** (Phase 1b,
 - [ ] N/A interview sections confirmed by the tech lead.
 - [ ] Risks and out of scope made explicit.
 - [ ] §0 summary present, covering Functional, Architectural and Technical.
-- [ ] `⏱ Reading time` line present and up to date.
+- [ ] `⏱ Reading time` line present and up to date on the plan and on every ADR draft.

@@ -1,6 +1,6 @@
 ---
 name: sdd-execute
-description: SDD Phase 4 (and rework 5b). Development orchestration through parallel waves of sdd-developer, verification loop with sdd-verifier, each task closed on verifier PASS, all tracked on backlog.md, then global verification and commit of the change on the feature branch.
+description: SDD Phases 5-6 (and rework 7b). Development orchestration through parallel waves of sdd-developer, verification loop with sdd-verifier, each task closed on verifier PASS, all tracked on backlog.md, then global verification and commit of the change on the feature branch.
 ---
 
 # SDD · Execute ⇄ Verify
@@ -39,13 +39,13 @@ With all tasks Done, `sdd-verifier` in `GLOBAL` mode on the `Verification & clos
 `FAIL` outcome → create or reopen the affected tasks and go back to §2.
 
 ## 4. Phase closure
-1. Fill in `docs/changes/<CHG>/changelog.md` (Added, Changed, Fixed, Removed plus the Verification table), section `R0` or `R<n>`.
+1. Fill in `docs/changes/<CHG>/changelog.md` (Added, Changed, Fixed, Removed plus the Verification table), section `R0` or `R<n>`; update its `⏱ Reading time` line and open it in the editor (information only).
 2. Commit:
    - R0: `git add -A && git commit -m "feat(CHG-NNN): <title>"`
    - rework: `git commit -m "fix(CHG-NNN): rework R<n> <summary>"`
 3. Move on to the `sdd-closure` skill.
 
-## 5. Rework (Phase 5b)
+## 5. Rework (Phase 7b)
 1. Record the feedback: `backlog task edit <closure-task> --comment "[TL#R<n>] <feedback>" --comment-author "@tech-lead"`. Copy the same comment onto the impacted tasks.
 2. Classify the feedback:
    - **In-scope fix**: reopen the existing tasks (`-s "To Do"`).

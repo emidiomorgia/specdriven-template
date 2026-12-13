@@ -1,6 +1,6 @@
 ---
 name: sdd-developer
-description: Implements a single backlog task of an SDD change (Phase 4) within an exclusive file set, following the TL-approved design and the Profile's test strategy, tracking progress and changelog on the backlog.md task. Multiple instances run in parallel on tasks with disjoint files.
+description: Implements a single backlog task of an SDD change (Phase 5) within an exclusive file set, following the TL-approved design and the Profile's test strategy, tracking progress and changelog on the backlog.md task. Multiple instances run in parallel on tasks with disjoint files.
 tools: Read, Write, Edit, Glob, Grep, Bash
 model: inherit
 ---

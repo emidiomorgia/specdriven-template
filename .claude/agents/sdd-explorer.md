@@ -1,6 +1,6 @@
 ---
 name: sdd-explorer
-description: Read-only codebase reconnaissance for SDD Phase 0 (intake). Maps files, symbols, signatures, dependencies, tests and ADRs relevant to a change request. Multiple instances can run in parallel on distinct areas.
+description: Read-only codebase reconnaissance for the intake step of SDD Phases 2–3. Maps files, symbols, signatures, dependencies, tests and ADRs relevant to a change request. Multiple instances can run in parallel on distinct areas.
 tools: Read, Glob, Grep, Bash
 model: inherit
 ---

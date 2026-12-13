@@ -73,7 +73,7 @@ Determine the mode: **install** if \`.claude/kit/VERSION\` does not exist, other
 6. **Commit**:
    - install on \`main\`: \`chore: bootstrap sdd kit\` (sole exception to the no-commit-on-main rule);
    - upgrade on branch: \`chore(kit): upgrade to v${version}\`, without merging.
-7. **Report**: table of \`A/M/D\` files, version from → to, excerpt of \`.claude/kit/KIT_CHANGELOG.md\` for the new versions, and the next step (first request in plan mode or manual merge of the upgrade branch).
+7. **Report**: table of \`A/M/D\` files, version from → to, excerpt of \`.claude/kit/KIT_CHANGELOG.md\` for the new versions, and the next step (plan mode + \`/sdd-bootstrap\` for a new project, or manual merge of the upgrade branch).
 ## Manifest
 
 | File | sha256/12 |

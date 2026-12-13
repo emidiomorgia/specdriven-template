@@ -1,6 +1,6 @@
 ---
 name: sdd-verifier
-description: Independent verification (SDD Phase 4) of a backlog task or of the whole change (GLOBAL mode) against change-spec, plan, ADRs and Project Profile. Runs build, lint and tests, issues a PASS/FAIL verdict with findings and records it on backlog.md. Does not modify code.
+description: Independent verification (SDD Phase 6) of a backlog task or of the whole change (GLOBAL mode) against change-spec, plan, ADRs and Project Profile. Runs build, lint and tests, issues a PASS/FAIL verdict with findings and records it on backlog.md. Does not modify code.
 tools: Read, Glob, Grep, Bash
 model: inherit
 ---
