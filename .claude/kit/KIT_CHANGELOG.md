@@ -1,5 +1,10 @@
 # SDD Kit — Changelog
 
+## v3.0.1 — 2026-12-14
+### Added
+- Repository release workflow `.github/workflows/release-setup.yml` (kit repo only, not part of the bundle): pushing a `v*` tag on `main` publishes a GitHub Release whose assets are `SETUP_PROMPT.md` (EN) and `SETUP_PROMPT.it.md` (IT) only. It fails if the tag is not on `main` or if `SETUP_PROMPT.md` is stale.
+- README (EN+IT): kit structure lists the workflow; release checklist gains the tag step.
+
 ## v3.0.0 — 2026-12-14
 ### Changed
 - **"Change" → "user story"** everywhere (the unit of work is the parent task of a sprint, split into tasks). Not published before: no migration path from `CHG-*`.

@@ -1,15 +1,15 @@
-# SDD Kit v3.0.0 — Setup Prompt
+# SDD Kit v3.0.1 — Setup Prompt
 
 > Prompt self-contained per **installare o aggiornare** la pipeline Spec-Driven Development in un progetto, agnostica rispetto a stack e architettura.
 > **Uso**: apri Claude Code nella root del progetto e scrivi `Esegui @SETUP_PROMPT.it.md`.
-> Generato da `/sdd-setup-prompt` (`node .claude/kit/build-setup-prompt.mjs`). Non modificarlo a mano. Bundle `cf0c8d4e7688` · 34 file.
+> Generato da `/sdd-setup-prompt` (`node .claude/kit/build-setup-prompt.mjs`). Non modificarlo a mano. Bundle `02e60d1940b9` · 34 file.
 
 ## Istruzioni per Claude
 
-Determina la modalità: **install** se `.claude/kit/VERSION` non esiste, altrimenti **upgrade** (confronta la versione installata con v3.0.0; se è uguale o superiore, fermati e riporta lo stato). Esegui in ordine, senza plan e senza intervista: il setup di prodotto avviene al primo plan con la skill `sdd-bootstrap`.
+Determina la modalità: **install** se `.claude/kit/VERSION` non esiste, altrimenti **upgrade** (confronta la versione installata con v3.0.1; se è uguale o superiore, fermati e riporta lo stato). Esegui in ordine, senza plan e senza intervista: il setup di prodotto avviene al primo plan con la skill `sdd-bootstrap`.
 
 1. **Preflight**: verifica `git --version`, `node --version` (>= 18) e `backlog --version`. Se la CLI Backlog.md manca, chiedi conferma e installala con `npm i -g backlog.md`.
-2. **Branch**: in upgrade, se il working tree non è pulito fermati. Lavora su `kit/upgrade-v3.0.0` creato da `main`, mai direttamente su `main`.
+2. **Branch**: in upgrade, se il working tree non è pulito fermati. Lavora su `kit/upgrade-v3.0.1` creato da `main`, mai direttamente su `main`.
 3. **Scrittura**: crea o sovrascrivi **verbatim** ogni file della sezione *Files*. Il contenuto è quello compreso tra le fence `~~~~~~`. Eccezioni:
    - `CLAUDE.md`: in upgrade **preserva** i blocchi `SDD:PROFILE` e `SDD:OVERRIDES` esistenti; in install, se esiste già un `CLAUDE.md` non-kit, sposta le sue istruzioni in §9 Override.
    - **Migrazione del Profile** (solo upgrade): applica al Profile preservato ogni sezione `### Migration` di `.claude/kit/KIT_CHANGELOG.md` per le versioni successive a quella installata, in ordine crescente. Un valore non mappabile non si indovina mai: chiedilo al tech lead con `AskUserQuestion`.
@@ -18,7 +18,7 @@ Determina la modalità: **install** se `.claude/kit/VERSION` non esiste, altrime
 5. **Verifica**: `node .claude/kit/build-setup-prompt.mjs --check` deve dare exit 0. Il confronto è esatto perché §2 e §9 vengono neutralizzati.
 6. **Commit**:
    - install su `main`: `chore: bootstrap sdd kit` (unica eccezione al divieto di commit su main);
-   - upgrade su branch: `chore(kit): upgrade to v3.0.0`, senza merge.
+   - upgrade su branch: `chore(kit): upgrade to v3.0.1`, senza merge.
 7. **Report**: tabella dei file `A/M/D`, versione da → a, estratto di `.claude/kit/KIT_CHANGELOG.md` per le versioni nuove, e il prossimo passo (plan mode + `/sdd-bootstrap` per un nuovo progetto, oppure merge manuale del branch di upgrade).
 
 ## Manifest
@@ -31,7 +31,7 @@ Determina la modalità: **install** se `.claude/kit/VERSION` non esiste, altrime
 | `.claude/agents/sdd-explorer.md` | `fa33e2808eab` |
 | `.claude/agents/sdd-verifier.md` | `2f42388d581d` |
 | `.claude/kit/build-setup-prompt.mjs` | `38ea9685fe8f` |
-| `.claude/kit/KIT_CHANGELOG.md` | `62b78550e9ee` |
+| `.claude/kit/KIT_CHANGELOG.md` | `9fa149e7ebbd` |
 | `.claude/kit/scripts/sdd-sprints.mjs` | `5f80d552297d` |
 | `.claude/kit/setup.mjs` | `410d0033a0b7` |
 | `.claude/kit/templates/project/adr-index.md` | `f286990eeacd` |
@@ -44,7 +44,7 @@ Determina la modalità: **install** se `.claude/kit/VERSION` non esiste, altrime
 | `.claude/kit/templates/userstory/changelog.md` | `10e32941521f` |
 | `.claude/kit/templates/userstory/plan.md` | `74c048ba09ac` |
 | `.claude/kit/templates/userstory/userstory-spec.md` | `abef1d325032` |
-| `.claude/kit/VERSION` | `c9163ff21f1f` |
+| `.claude/kit/VERSION` | `892bef45a1a5` |
 | `.claude/skills/backlog-md/SKILL.md` | `9e9222deb09a` |
 | `.claude/skills/sdd-bootstrap/SKILL.md` | `71215ae494ea` |
 | `.claude/skills/sdd-closure/SKILL.md` | `3fdc6944ff99` |
@@ -323,6 +323,11 @@ if (check) {
 
 ~~~~~~text
 # SDD Kit — Changelog
+
+## v3.0.1 — 2026-12-14
+### Added
+- Workflow di release del repository `.github/workflows/release-setup.yml` (solo repo del kit, non incluso nel bundle): il push di un tag `v*` su `main` pubblica una GitHub Release con i soli asset `SETUP_PROMPT.md` (EN) e `SETUP_PROMPT.it.md` (IT). Fallisce se il tag non è su `main` o se `SETUP_PROMPT.md` è obsoleto.
+- README (EN+IT): la struttura del kit elenca il workflow; la checklist di release aggiunge il passo del tag.
 
 ## v3.0.0 — 2026-12-14
 ### Changed
@@ -1043,7 +1048,7 @@ Ogni task è verificato da `sdd-verifier` (mai dal developer); i dipendenti part
 ### `.claude/kit/VERSION`
 
 ~~~~~~text
-3.0.0
+3.0.1
 ~~~~~~
 
 ### `.claude/skills/backlog-md/SKILL.md`
