@@ -2,9 +2,9 @@
 # CHG-NNN · <Title> — Plan
 ⏱ Reading time: ~N min  <!-- ceil(words/200), recompute at every revision -->
 
-| Branch | Status | Round | Approval date | Milestone |
-|--------|--------|-------|---------------|-----------|
-| `feature/CHG-NNN-<slug>` | Draft → Approved | R0 | YYYY-MM-DD (at approval) | `CHG-NNN <Title>` (at approval) |
+| Branch | Status | Round | Approval date | Sprint | Idea | Parent task |
+|--------|--------|-------|---------------|--------|------|-------------|
+| `feature/CHG-NNN-<slug>` | Draft → Approved | R0 | YYYY-MM-DD (at approval) | `Sprint N` (decided at §A, applied at approval) | `TASK-I` or — | `TASK-P` (at approval) |
 
 ## 0. TL summary
 | Axis | What changes and why (≤ 5 lines each, human readable) |

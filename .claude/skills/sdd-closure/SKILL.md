@@ -12,5 +12,5 @@ description: SDD Phase 7. Presents the change's closure report to the tech lead 
    - `Approve change (Recommended)` → Phase 8 (`sdd-consolidate`).
    - `Request changes` → the tech lead describes the changes (via "Other" or in the next message), then `sdd-execute` §5 Rework with `R += 1`.
    - `Suspend` → ROADMAP `⏸ On hold`, no other action.
-5. Set the `Verification & closure` task to `In Review` until the tech lead approves.
+5. Set the `Verification & closure` subtask to `In Review` until the tech lead approves (the parent task stays `In Progress`).
 6. **Do not merge or push.** After consolidation only suggest the merge command.

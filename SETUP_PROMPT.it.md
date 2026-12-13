@@ -1,15 +1,15 @@
-# SDD Kit v2.1.0 — Setup Prompt
+# SDD Kit v2.2.0 — Setup Prompt
 
 > Prompt self-contained per **installare o aggiornare** la pipeline Spec-Driven Development in un progetto, agnostica rispetto a stack e architettura.
 > **Uso**: apri Claude Code nella root del progetto e scrivi `Esegui @SETUP_PROMPT.it.md`.
-> Generato da `/sdd-setup-prompt` (`node .claude/kit/build-setup-prompt.mjs`). Non modificarlo a mano. Bundle `8ad88c7eb09a` · 31 file.
+> Generato da `/sdd-setup-prompt` (`node .claude/kit/build-setup-prompt.mjs`). Non modificarlo a mano. Bundle `0d3edb119715` · 34 file.
 
 ## Istruzioni per Claude
 
-Determina la modalità: **install** se `.claude/kit/VERSION` non esiste, altrimenti **upgrade** (confronta la versione installata con v2.1.0; se è uguale o superiore, fermati e riporta lo stato). Esegui in ordine, senza plan e senza intervista: il setup di prodotto avviene al primo plan con la skill `sdd-bootstrap`.
+Determina la modalità: **install** se `.claude/kit/VERSION` non esiste, altrimenti **upgrade** (confronta la versione installata con v2.2.0; se è uguale o superiore, fermati e riporta lo stato). Esegui in ordine, senza plan e senza intervista: il setup di prodotto avviene al primo plan con la skill `sdd-bootstrap`.
 
 1. **Preflight**: verifica `git --version`, `node --version` (>= 18) e `backlog --version`. Se la CLI Backlog.md manca, chiedi conferma e installala con `npm i -g backlog.md`.
-2. **Branch**: in upgrade, se il working tree non è pulito fermati. Lavora su `kit/upgrade-v2.1.0` creato da `main`, mai direttamente su `main`.
+2. **Branch**: in upgrade, se il working tree non è pulito fermati. Lavora su `kit/upgrade-v2.2.0` creato da `main`, mai direttamente su `main`.
 3. **Scrittura**: crea o sovrascrivi **verbatim** ogni file della sezione *Files*. Il contenuto è quello compreso tra le fence `~~~~~~`. Eccezioni:
    - `CLAUDE.md`: in upgrade **preserva** i blocchi `SDD:PROFILE` e `SDD:OVERRIDES` esistenti; in install, se esiste già un `CLAUDE.md` non-kit, sposta le sue istruzioni in §9 Override.
    - **Migrazione del Profile** (solo upgrade): applica al Profile preservato ogni sezione `### Migration` di `.claude/kit/KIT_CHANGELOG.md` per le versioni successive a quella installata, in ordine crescente. Un valore non mappabile non si indovina mai: chiedilo al tech lead con `AskUserQuestion`.
@@ -18,44 +18,47 @@ Determina la modalità: **install** se `.claude/kit/VERSION` non esiste, altrime
 5. **Verifica**: `node .claude/kit/build-setup-prompt.mjs --check` deve dare exit 0. Il confronto è esatto perché §2 e §9 vengono neutralizzati.
 6. **Commit**:
    - install su `main`: `chore: bootstrap sdd kit` (unica eccezione al divieto di commit su main);
-   - upgrade su branch: `chore(kit): upgrade to v2.1.0`, senza merge.
+   - upgrade su branch: `chore(kit): upgrade to v2.2.0`, senza merge.
 7. **Report**: tabella dei file `A/M/D`, versione da → a, estratto di `.claude/kit/KIT_CHANGELOG.md` per le versioni nuove, e il prossimo passo (plan mode + `/sdd-bootstrap` per un nuovo progetto, oppure merge manuale del branch di upgrade).
 
 ## Manifest
 
 | File | sha256/12 |
 |------|-----------|
-| `.claude/agents/sdd-architect.md` | `c09a43a84d90` |
-| `.claude/agents/sdd-developer.md` | `30c55502ffef` |
-| `.claude/agents/sdd-doc-keeper.md` | `e9a9bd11a612` |
-| `.claude/agents/sdd-explorer.md` | `3692db974498` |
-| `.claude/agents/sdd-verifier.md` | `52d7e50591c5` |
-| `.claude/kit/build-setup-prompt.mjs` | `a5c902251526` |
-| `.claude/kit/KIT_CHANGELOG.md` | `d125da6c1859` |
-| `.claude/kit/setup.mjs` | `79e65d455543` |
-| `.claude/kit/templates/change/adr.md` | `8a2086d33f36` |
-| `.claude/kit/templates/change/change-spec.md` | `8560bbd453f6` |
-| `.claude/kit/templates/change/changelog.md` | `ebf7bdc42527` |
-| `.claude/kit/templates/change/plan.md` | `c6c6e296a907` |
+| `.claude/agents/sdd-architect.md` | `14ac96cbb164` |
+| `.claude/agents/sdd-developer.md` | `2d19a0e8c97c` |
+| `.claude/agents/sdd-doc-keeper.md` | `5826a2bdc570` |
+| `.claude/agents/sdd-explorer.md` | `1848e7c77ee3` |
+| `.claude/agents/sdd-verifier.md` | `a549ce9a8f03` |
+| `.claude/kit/build-setup-prompt.mjs` | `38ea9685fe8f` |
+| `.claude/kit/KIT_CHANGELOG.md` | `9a6fe1b6de4e` |
+| `.claude/kit/scripts/sdd-sprints.mjs` | `973afa899884` |
+| `.claude/kit/setup.mjs` | `91df8d652b42` |
+| `.claude/kit/templates/change/adr.md` | `6ed6e3eb09f4` |
+| `.claude/kit/templates/change/change-spec.md` | `2e8c877a243d` |
+| `.claude/kit/templates/change/changelog.md` | `fb8b4bdd46ba` |
+| `.claude/kit/templates/change/plan.md` | `867ee51922c4` |
 | `.claude/kit/templates/project/adr-index.md` | `7b5a795d9f20` |
 | `.claude/kit/templates/project/CHANGELOG.md` | `539f5a515cc6` |
 | `.claude/kit/templates/project/FUNCTIONAL_SPEC.md` | `95925f5ed645` |
 | `.claude/kit/templates/project/README.md` | `010993c59405` |
-| `.claude/kit/templates/project/ROADMAP.md` | `ca21ca2aba63` |
-| `.claude/kit/templates/report/closure-report.md` | `c40d8128995b` |
-| `.claude/kit/VERSION` | `562368b20a64` |
-| `.claude/skills/backlog-md/SKILL.md` | `38a743d648b0` |
-| `.claude/skills/sdd-bootstrap/SKILL.md` | `bd217a745d9b` |
-| `.claude/skills/sdd-change-init/SKILL.md` | `637cd3719bbd` |
-| `.claude/skills/sdd-closure/SKILL.md` | `3a9ed6f03783` |
-| `.claude/skills/sdd-consolidate/SKILL.md` | `94ba28740970` |
-| `.claude/skills/sdd-design-review/SKILL.md` | `9b4501aeb6e4` |
-| `.claude/skills/sdd-execute/SKILL.md` | `33cd9d30031d` |
-| `.claude/skills/sdd-interview/SKILL.md` | `0cbebb1187f7` |
-| `.claude/skills/sdd-kit-evolve/SKILL.md` | `7feca4ccd020` |
-| `.claude/skills/sdd-plan-proposal/SKILL.md` | `d9d3fba7c44a` |
+| `.claude/kit/templates/project/ROADMAP.md` | `75821d0c9f8c` |
+| `.claude/kit/templates/report/closure-report.md` | `a619fa7db65b` |
+| `.claude/kit/VERSION` | `edc8e395a518` |
+| `.claude/skills/backlog-md/SKILL.md` | `80303314c6c7` |
+| `.claude/skills/sdd-bootstrap/SKILL.md` | `3320e3908a02` |
+| `.claude/skills/sdd-change-init/SKILL.md` | `d8b69955c2af` |
+| `.claude/skills/sdd-closure/SKILL.md` | `5291931de857` |
+| `.claude/skills/sdd-consolidate/SKILL.md` | `94e8d9a6cd1e` |
+| `.claude/skills/sdd-design-review/SKILL.md` | `47f563e34095` |
+| `.claude/skills/sdd-execute/SKILL.md` | `a33cd920f10f` |
+| `.claude/skills/sdd-idea/SKILL.md` | `0d446c6d76e8` |
+| `.claude/skills/sdd-interview/SKILL.md` | `25ca404d2060` |
+| `.claude/skills/sdd-kit-evolve/SKILL.md` | `9f13e69209c6` |
+| `.claude/skills/sdd-plan-proposal/SKILL.md` | `8214449cf5a2` |
 | `.claude/skills/sdd-setup-prompt/SKILL.md` | `146ffbcc3092` |
-| `CLAUDE.md` | `3b57b23c0be1` |
+| `.claude/skills/sdd-sprint/SKILL.md` | `2ceef195087c` |
+| `CLAUDE.md` | `3168e20bbf7c` |
 
 ## Files
 
@@ -321,6 +324,21 @@ if (check) {
 ~~~~~~text
 # SDD Kit — Changelog
 
+## v2.2.0 — 2026-12-13
+### Added
+- **Modello a sprint su Backlog.md**: milestone `Sprint N` = sprint · task padre `CHG-NNN · <titolo>` = change (user story) · subtask = task del plan. I subtask portano la propria `-m "Sprint N"` (Backlog.md non la eredita).
+- **Backlog di idee**: task in stato `Backlog` (label `idea`, nessuna milestone). Nuova skill `sdd-idea` (`/sdd-idea`: aggiungi, list, prio, move, drop). La Fase 3 parte da una nuova richiesta o da un'idea, che viene convertita sul posto nel task padre della change (`sdd-change-init` §B2).
+- Nuova skill `sdd-sprint` (`/sdd-sprint`: status, open, close, report). Domanda di collocazione a ogni nuova change: sprint attivo, oppure chiudilo e apri il successivo; la chiusura riporta allo sprint nuovo ogni task padre e subtask non Done e archivia la vecchia milestone. Lo Sprint 1 si apre con CHG-001.
+- **Docs di sprint generati** da `.claude/kit/scripts/sdd-sprints.mjs` (`sync [--event]`): `SPRINTS.md` (root: backlog di idee + indice sprint), `docs/sprints/S<N>.md` (albero storie/task + burndown mermaid, anche per lo sprint in corso, congelato alla chiusura), `docs/sprints/S<N>.csv` (snapshot append-only a ogni cambio di stato; unità del burndown = subtask non Done).
+- Metadata del template plan: `Sprint`, `Idea`, `Task padre`.
+### Changed
+- Stati del backlog: `Backlog → To Do → In Progress → In Review → Done` (`setup.mjs` scrive `statuses:` in `backlog/config.yml`, unico editing diretto di `backlog/` ammesso, la CLI lo rifiuta).
+- `sdd-change-init` §A1b registra la decisione su idea e sprint; §B2 le applica e crea padre + subtask (niente più milestone per change). `sdd-execute`, `sdd-closure`, `sdd-consolidate`: stato del task padre (`In Progress` in Fase 5, `Done` al consolidate), `[TL#R<n>]` sul padre, snapshot del burndown a ogni subtask Done.
+- Il resume filtra per label `chg-NNN`. Colonna ROADMAP `Milestone` → `Sprint`.
+- CLAUDE.md §5: cattura di idee e operazioni di sprint restano non committate fino al prossimo commit `feat` e non contano come working tree sporco a `sdd-change-init` §A. §8: i docs di sprint generati sono esenti dalla riga reading time.
+### Migration
+- Progetti con una milestone per change: le milestone esistenti non vengono convertite in automatico; apri lo `Sprint 1` con `/sdd-sprint open` e crea le nuove change sotto di esso. Le vecchie milestone `CHG-*` possono restare o essere archiviate a mano.
+
 ## v2.1.0 — 2026-12-13
 ### Added
 - Modello di fasi rinumerato **1–8**: 1 Setup del kit · 2 Bootstrap · 3 Intervista della change · 4 Plan · 5 Esecuzione · 6 Verifica · 7 Closure (7b Rework) · 8 Consolidate. Comando manuale per ogni fase documentato nel README.
@@ -424,6 +442,144 @@ if (check) {
 - Template di change, di progetto e di report; integrazione Backlog.md (1 milestone per change).
 ~~~~~~
 
+### `.claude/kit/scripts/sdd-sprints.mjs`
+
+~~~~~~text
+#!/usr/bin/env node
+// SDD Kit · report sprint. Rigenera SPRINTS.md e docs/sprints/S<N>.{md,csv} da Backlog.md.
+// Sola lettura su backlog/ (usa `backlog task list --json` e i file delle milestone). Non modificare mai gli output a mano.
+// Uso: node .claude/kit/scripts/sdd-sprints.mjs sync [--event "<etichetta>"] [--today YYYY-MM-DD]   (dalla root del progetto)
+//   sprint  = milestone di titolo "Sprint <N>" (attivo) · milestone archiviata = sprint chiuso
+//   unità   = subtask (task con padre) la cui milestone è lo sprint; rimanenti = stato != Done
+//   csv     = snapshot append-only (date,event,remaining,total): una riga si aggiunge quando rimanenti/totale cambiano o con --event;
+//             gli sprint chiusi (milestone archiviata) sono congelati
+import { spawnSync } from 'node:child_process';
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+const root = process.cwd();
+const argv = process.argv.slice(2);
+const arg = (k) => { const i = argv.indexOf(k); return i >= 0 ? argv[i + 1] : undefined; };
+if (argv[0] !== 'sync') { console.error('uso: sdd-sprints.mjs sync [--event "<label>"] [--today YYYY-MM-DD]'); process.exit(2); }
+const event = arg('--event');
+const today = arg('--today') ?? new Date().toLocaleDateString('sv-SE');
+
+// ── Input da Backlog.md ───────────────────────────────────────────────
+const run = spawnSync('backlog', ['task', 'list', '--json'], { cwd: root, encoding: 'utf8', shell: process.platform === 'win32' });
+if (run.status !== 0) { console.error(`✗ backlog task list --json fallito: ${run.stderr || run.error}`); process.exit(1); }
+const tasks = JSON.parse(run.stdout).tasks.filter((t) => !t.archived);
+const byId = new Map(tasks.map((t) => [t.id, t]));
+
+const front = (txt, key) => (txt.match(new RegExp(`^${key}:\\s*"?([^"\\n]*)"?\\s*$`, 'm')) ?? [])[1];
+const readMilestones = (dir, closed) => !existsSync(dir) ? [] : readdirSync(dir).filter((f) => f.endsWith('.md')).map((f) => {
+  const txt = readFileSync(join(dir, f), 'utf8');
+  return { id: front(txt, 'id'), title: front(txt, 'title'), due: front(txt, 'due_date') || null, closed };
+});
+const sprints = [
+  ...readMilestones(join(root, 'backlog/milestones'), false),
+  ...readMilestones(join(root, 'backlog/archive/milestones'), true),
+].map((m) => ({ ...m, n: Number((m.title.match(/^Sprint (\d+)$/) ?? [])[1]) })).filter((m) => m.n).sort((a, b) => a.n - b.n);
+
+const idKey = (t) => t.id.split(/[-.]/).slice(1).map(Number);
+const natural = (a, b) => {
+  const x = idKey(a), y = idKey(b);
+  for (let i = 0; i < Math.max(x.length, y.length); i++) { const d = (x[i] ?? -1) - (y[i] ?? -1); if (d) return d; }
+  return 0;
+};
+const done = (t) => t.status === 'Done';
+
+// ── snapshot csv ──────────────────────────────────────────────────
+const dir = join(root, 'docs/sprints');
+mkdirSync(dir, { recursive: true });
+const readCsv = (p) => !existsSync(p) ? [] : readFileSync(p, 'utf8').trim().split('\n').slice(1).filter(Boolean).map((l) => {
+  const [date, ev, remaining, total] = l.split(',');
+  return { date, event: ev, remaining: Number(remaining), total: Number(total) };
+});
+const writeCsv = (p, rows) => writeFileSync(p, 'date,event,remaining,total\n' + rows.map((r) => `${r.date},${r.event},${r.remaining},${r.total}`).join('\n') + '\n');
+
+const addDays = (d, k) => { const x = new Date(`${d}T00:00:00Z`); x.setUTCDate(x.getUTCDate() + k); return x.toISOString().slice(0, 10); };
+const diffDays = (a, b) => Math.round((new Date(`${b}T00:00:00Z`) - new Date(`${a}T00:00:00Z`)) / 864e5);
+
+const view = sprints.map((s) => {
+  const subs = tasks.filter((t) => t.parentTaskId && t.milestone === s.id).sort(natural);
+  const csvPath = join(dir, `S${s.n}.csv`);
+  const rows = readCsv(csvPath);
+  const live = { remaining: subs.filter((t) => !done(t)).length, total: subs.length };
+  if (!s.closed) {
+    const last = rows.at(-1);
+    if (event !== undefined || !last || last.remaining !== live.remaining || last.total !== live.total) {
+      rows.push({ date: today, event: (event ?? (last ? 'sync' : 'open')).replace(/[,\n]/g, ' '), ...live });
+      writeCsv(csvPath, rows);
+    }
+  }
+  const parentIds = new Set([...subs.map((t) => t.parentTaskId), ...tasks.filter((t) => !t.parentTaskId && t.milestone === s.id).map((t) => t.id)]);
+  const parents = [...parentIds].map((id) => byId.get(id)).filter(Boolean).sort(natural);
+  return { ...s, subs, rows, live, parents };
+});
+
+// ── burndown (mermaid xychart-beta + tabella di fallback) ───────────────
+const burndown = (s) => {
+  if (!s.rows.length) return '_Nessuno snapshot._\n';
+  const start = s.rows[0].date;
+  const lastDate = s.rows.at(-1).date;
+  const end = s.closed ? lastDate : [s.due, today, lastDate].filter(Boolean).sort().at(-1);
+  const days = Math.max(diffDays(start, end), 1);
+  const labels = Array.from({ length: days + 1 }, (_, i) => addDays(start, i));
+  const upto = s.closed ? lastDate : today;
+  const actual = labels.filter((d) => d <= upto).map((d) => s.rows.filter((r) => r.date <= d).at(-1).remaining);
+  const total0 = s.rows[0].total;
+  const ideal = s.due && s.due > start ? labels.map((d) => Math.max(0, +(total0 * (1 - Math.min(diffDays(start, d) / diffDays(start, s.due), 1))).toFixed(2))) : null;
+  const ymax = Math.max(1, total0, ...s.rows.map((r) => r.total));
+  const table = '| Data | Evento | Rimanenti | Totale |\n|------|--------|-----------|--------|\n' + s.rows.map((r) => `| ${r.date} | ${r.event} | ${r.remaining} | ${r.total} |`).join('\n') + '\n';
+  const chart = ['```mermaid', 'xychart-beta', `  title "Sprint ${s.n} burndown · subtask rimanenti"`,
+    `  x-axis [${labels.map((d) => `"${d.slice(5)}"`).join(', ')}]`, `  y-axis "subtask" 0 --> ${ymax}`,
+    ...(ideal ? [`  line [${ideal.join(', ')}]`] : []), `  line [${actual.join(', ')}]`, '```'].join('\n');
+  return `${chart}\n${ideal ? '_Linee: ideale (lineare fino alla data di fine) · effettiva._\n' : '_Linea: effettiva (nessuna data di fine → nessuna linea ideale)._\n'}\n<details><summary>Snapshot</summary>\n\n${table}\n</details>\n`;
+};
+
+// ── file per sprint ────────────────────────────────────────────────
+const icon = (t) => (done(t) ? '✅' : t.status === 'In Progress' ? '🔧' : t.status === 'In Review' ? '🔍' : '⬜');
+for (const s of view) {
+  const tree = s.parents.length ? s.parents.map((p) => {
+    const kids = s.subs.filter((t) => t.parentTaskId === p.id);
+    return [`- ${icon(p)} **${p.id}** ${p.title} · \`${p.status}\``, ...kids.map((k) => `  - ${icon(k)} ${k.id} ${k.title} · \`${k.status}\``)].join('\n');
+  }).join('\n') : '_Nessuna storia._';
+  const last = s.rows.at(-1);
+  const carried = s.closed && last ? `\nRiportati allo sprint successivo: **${last.remaining}** subtask.\n` : '';
+  writeFileSync(join(dir, `S${s.n}.md`), `# Sprint ${s.n}
+> Generato da \`.claude/kit/scripts/sdd-sprints.mjs\` da Backlog.md. Non modificare a mano.
+
+| Stato | Inizio | Fine | Storie | Task (subtask) |
+|-------|--------|------|--------|----------------|
+| ${s.closed ? 'Chiuso' : 'Attivo'} | ${s.rows[0]?.date ?? '—'} | ${s.due ?? '—'}${s.closed && last ? ` (chiuso ${last.date})` : ''} | ${s.parents.filter(done).length}/${s.parents.length} | ${s.closed && last ? `${last.total - last.remaining}/${last.total}` : `${s.live.total - s.live.remaining}/${s.live.total}`} |
+${carried}
+## Burndown
+${burndown(s)}
+## Storie e task
+${tree}
+`);
+}
+
+// ── indice root ─────────────────────────────────────────────────────
+const ideas = tasks.filter((t) => t.status === 'Backlog' && !t.parentTaskId).sort((a, b) => (a.ordinal ?? 1e9) - (b.ordinal ?? 1e9) || natural(a, b));
+const idx = view.slice().reverse().map((s) => {
+  const last = s.rows.at(-1);
+  const tk = s.closed && last ? `${last.total - last.remaining}/${last.total}` : `${s.live.total - s.live.remaining}/${s.live.total}`;
+  return `| [Sprint ${s.n}](docs/sprints/S${s.n}.md) | ${s.closed ? 'Chiuso' : 'Attivo'} | ${s.rows[0]?.date ?? '—'} | ${s.due ?? '—'} | ${s.parents.filter(done).length}/${s.parents.length} | ${tk} |`;
+});
+writeFileSync(join(root, 'SPRINTS.md'), `# Sprints & Backlog
+> Generato da \`.claude/kit/scripts/sdd-sprints.mjs\` da Backlog.md. Non modificare a mano: gestisci le idee con \`/sdd-idea\` e gli sprint con \`/sdd-sprint\`.
+
+## Backlog (idee, non ancora change)
+${ideas.length ? `| Task | Idea | Priorità | Label |\n|------|------|----------|-------|\n${ideas.map((t) => `| ${t.id} | ${t.title} | ${t.priority ?? '—'} | ${t.labels.join(', ') || '—'} |`).join('\n')}` : '_Vuoto._'}
+
+## Sprints
+${idx.length ? `| Sprint | Stato | Inizio | Fine | Storie done/totale | Task done/totale |\n|--------|-------|--------|------|--------------------|------------------|\n${idx.join('\n')}` : '_Nessuno sprint._'}
+`);
+
+console.log(`✓ docs di sprint sincronizzati · ${view.length} sprint · ${ideas.length} idee in Backlog`);
+~~~~~~
+
 ### `.claude/kit/setup.mjs`
 
 ~~~~~~text
@@ -454,12 +610,12 @@ if (!existsSync(cfg)) {
   log('backlog init');
 }
 let y = readFileSync(cfg, 'utf8');
-y = y.replace(/^statuses:.*$/m, 'statuses: ["To Do", "In Progress", "In Review", "Done"]')
+y = y.replace(/^statuses:.*$/m, 'statuses: ["Backlog", "To Do", "In Progress", "In Review", "Done"]')
      .replace(/^labels:.*$/m, 'labels: ["rework"]')
      .replace(/^remote_operations:.*$/m, `remote_operations: ${hasRemote}`)
      .replace(/^auto_commit:.*$/m, 'auto_commit: false');
 writeFileSync(cfg, y);
-log('backlog/config.yml patched (statuses + In Review, auto_commit false)');
+log('backlog/config.yml patched (statuses + Backlog, In Review; auto_commit false)');
 
 // 3. docs skeleton (non sovrascrive)
 const files = {
@@ -584,9 +740,9 @@ console.log('✓ SDD kit setup completato. Prossimo passo: commit "chore: bootst
 # CHG-NNN · <Titolo> — Plan
 ⏱ Reading time: ~N min  <!-- ceil(parole/200), ricalcola a ogni revisione -->
 
-| Branch | Stato | Round | Data approvazione | Milestone |
-|--------|-------|-------|-------------------|-----------|
-| `feature/CHG-NNN-<slug>` | Draft → Approved | R0 | YYYY-MM-DD (all'approvazione) | `CHG-NNN <Titolo>` (all'approvazione) |
+| Branch | Stato | Round | Data approvazione | Sprint | Idea | Task padre |
+|--------|-------|-------|-------------------|--------|------|------------|
+| `feature/CHG-NNN-<slug>` | Draft → Approved | R0 | YYYY-MM-DD (all'approvazione) | `Sprint N` (deciso all'§A, applicato all'approvazione) | `TASK-I` o — | `TASK-P` (all'approvazione) |
 
 ## 0. Sintesi per il TL
 | Asse | Cosa cambia e perché (≤ 5 righe ciascuno, leggibile) |
@@ -778,10 +934,10 @@ Branch `feature/CHG-NNN-<slug>` · [Conventional Commits](https://www.convention
 
 **Avanzamento:** 0/0 change approvate · Change attiva: —
 
-| CHG | Titolo | Stato | Branch | Milestone | Docs |
-|-----|--------|-------|--------|-----------|------|
+| CHG | Titolo | Stato | Branch | Sprint | Docs |
+|-----|--------|-------|--------|--------|------|
 
-<!-- Riga: | CHG-001 | Project setup | 🔵 In progress | `feature/CHG-001-project-setup` | m-0 | [docs](changes/CHG-001-project-setup/) | -->
+<!-- Riga: | CHG-001 | Project setup | 🔵 In progress | `feature/CHG-001-project-setup` | Sprint 1 | [docs](changes/CHG-001-project-setup/) | -->
 
 **Legenda stati:** 🟡 Planned · 🔵 In progress · 🟣 Awaiting approval · ✅ Approved · merge pending · 🟢 Merged · ⏸ On hold · ❌ Dropped
 ~~~~~~
@@ -828,7 +984,7 @@ Branch `feature/CHG-NNN-<slug>` · [Conventional Commits](https://www.convention
 - [ ] Docs in `docs/changes/CHG-NNN-<slug>/` coerenti con il codice
 
 ### Tracciabilità
-Spec · Plan · ADR · Changelog in `docs/changes/CHG-NNN-<slug>/` · Backlog: milestone `CHG-NNN <Titolo>` (`backlog board`) · Size e budget dei task: vedi backlog / `changelog.md`
+Spec · Plan · ADR · Changelog in `docs/changes/CHG-NNN-<slug>/` · Backlog: task padre `CHG-NNN · <Titolo>` nello `Sprint N` (`backlog board`) · burndown: `docs/sprints/S<N>.md` · Size e budget dei task: vedi backlog / `changelog.md`
 
 > ⚠️ Nessun merge eseguito. In attesa di approvazione del tech lead. Se richiedi modifiche, il round successivo ripresenta questa review (R<n+1>).
 ~~~~~~
@@ -836,7 +992,7 @@ Spec · Plan · ADR · Changelog in `docs/changes/CHG-NNN-<slug>/` · Backlog: m
 ### `.claude/kit/VERSION`
 
 ~~~~~~text
-2.1.0
+2.2.0
 ~~~~~~
 
 ### `.claude/skills/backlog-md/SKILL.md`
@@ -844,24 +1000,27 @@ Spec · Plan · ADR · Changelog in `docs/changes/CHG-NNN-<slug>/` · Backlog: m
 ~~~~~~text
 ---
 name: backlog-md
-description: Convenzioni per gestire milestone e task con la CLI Backlog.md (backlog/) nella pipeline SDD, incluso il tracciamento dei dialoghi developer-verifier-tech lead nei commenti, i verdetti nelle note e il changelog nel final summary.
+description: Convenzioni per gestire sprint (milestone), idee, change (task padre) e task (subtask) con la CLI Backlog.md (backlog/) nella pipeline SDD, incluso il tracciamento dei dialoghi developer-verifier-tech lead nei commenti, i verdetti nelle note e il changelog nel final summary.
 ---
 
 # Backlog.md · Convenzioni SDD
 
-Usa **sempre la CLI** (`backlog ...`), mai l'editing diretto dei file in `backlog/`: la CLI mantiene frontmatter e marker (`SECTION:*`, `AC:*`, `COMMENTS:*`) compatibili con `backlog board`, `backlog browser` e i plugin per IDE.
+Usa **sempre la CLI** (`backlog ...`), mai l'editing diretto dei file in `backlog/`: la CLI mantiene frontmatter e marker (`SECTION:*`, `AC:*`, `COMMENTS:*`) compatibili con `backlog board`, `backlog browser` e i plugin per IDE. Unica eccezione: la riga `statuses:` di `backlog/config.yml` (la CLI rifiuta `config set statuses`), scritta da `.claude/kit/setup.mjs`.
 
 ## Mapping
 
 | SDD | Backlog.md |
 |-----|------------|
-| Change | milestone `CHG-NNN <titolo>` (`backlog/milestones/m-N - *.md`) |
-| Riga del plan §7 | task `CHG-NNN · <titolo>` con `-m`, `-l chg-NNN,<area>` (area architetturale del Profile), `--dep` |
+| Sprint | milestone `Sprint N` (`backlog/milestones/m-N - *.md`), `--due-date` opzionale; chiuso = `backlog milestone archive`. Ciclo di vita: skill `sdd-sprint` |
+| Idea | task, stato `Backlog`, label `idea`, nessuna milestone, nessun padre. Skill `sdd-idea` |
+| Change (user story) | **task padre** `CHG-NNN · <titolo>`, `-m "Sprint N"`, `-l chg-NNN`, `--type feature`, `--ref docs/changes/CHG-NNN-<slug>/plan.md`; un'idea convertita sul posto mantiene il suo ID |
+| Riga del plan §7 (task) | **subtask** `CHG-NNN · <titolo>` con `-p <padre> -m "Sprint N" -l chg-NNN,<area>` (area architetturale del Profile) `--dep`. La milestone **non** è ereditata dal padre: passa sempre `-m` |
 | AC | `--ac` (spunta con `--check-ac N` solo il verifier) |
 | Dialogo tra agenti | `--comment` con `--comment-author` |
 | Esiti delle verifiche | `--append-notes` (Implementation Notes) |
 | Changelog del task | `--final-summary` / `--append-final-summary` |
-| Stati | `To Do → In Progress (dev) → In Review (verifier) → Done`; Done impostato dall'orchestratore al PASS del verifier (il task `Verifica & chiusura` solo dopo l'approvazione finale del tech lead); FAIL del verifier o rework → `In Progress` |
+| Stati | `Backlog → To Do → In Progress (dev) → In Review (verifier) → Done`; Done del subtask impostato dall'orchestratore al PASS del verifier (il subtask `Verifica & chiusura` solo dopo l'approvazione finale del tech lead); FAIL del verifier o rework → `In Progress`. Task padre: `In Progress` all'avvio della Fase 5, `Done` insieme al subtask di chiusura (la CLI non lo aggiorna da sola) |
+| Docs di sprint | generati da `node .claude/kit/scripts/sdd-sprints.mjs sync [--event "<etichetta>"]`: `SPRINTS.md`, `docs/sprints/S<N>.{md,csv}` (unità del burndown = subtask non Done). Eseguilo dopo: idea aggiunta/modificata/scartata, change aperta (§B2), subtask Done, padre Done, apertura/chiusura sprint |
 
 ## Formato dei messaggi (commenti)
 
@@ -872,20 +1031,28 @@ Usa **sempre la CLI** (`backlog ...`), mai l'editing diretto dei file in `backlo
 | `@tech-lead` | `[TL#R<n>]` | feedback verbatim a livello di change (round di rework n) |
 | `@sdd-orchestrator` | `[ORC]` | escalation, riapertura, cambio scope |
 
+I commenti a livello di change (`[TL#R<n>]`, `[ORC]`, il verdetto finale) vanno sul **task padre** (e, per il rework, sui subtask impattati).
+
 Note (append-only): `V#i · <data> · PASS|FAIL · build ✓ lint ✓ test 42/42 · AC 1,2 ✓ 3 ✗`.
 Final Summary: `R<n>: + <aggiunto>; ~ <modificato>; - <rimosso>` (una riga per round).
 
 ## Comandi
 
 ```bash
-backlog milestone add "CHG-001 Project setup" --description "..."
-backlog task create "CHG-001 · Scaffold" -m "CHG-001 Project setup" -l chg-001,infra --type chore --priority high -d "..." --ac "..." --dep TASK-1
-backlog task edit TASK-3 -s "In Progress" --comment "[DEV#1] start" --comment-author "@sdd-developer"
-backlog task edit TASK-3 -s "In Review" --append-final-summary "R0: + UserService.register" --comment "[DEV#1] done: ..." --comment-author "@sdd-developer"
-backlog task edit TASK-3 --check-ac 1 --check-ac 2 --append-notes "V#1 · PASS · ..." --comment "[VER#1] PASS" --comment-author "@sdd-verifier"
-backlog task edit TASK-3 -s Done --comment "[ORC] Done (verifier PASS)" --comment-author "@sdd-orchestrator"
-backlog task list --plain -m "CHG-001 Project setup"
-backlog task TASK-3 --plain
+backlog milestone add "Sprint 1" --due-date 2026-12-27 --description "Sprint 1"
+backlog task create "idea: ricerca sale" -s Backlog -l idea --priority High -d "..."                      # idea
+backlog task edit TASK-7 -t "CHG-002 · Ricerca disponibilità" -s "To Do" -m "Sprint 1" --add-label chg-002 --remove-label idea --type feature --add-ref docs/changes/CHG-002-availability-search/plan.md   # idea → change
+backlog task create "CHG-002 · Ricerca disponibilità" -m "Sprint 1" -l chg-002 --type feature -d "..."    # change senza idea
+backlog task create "CHG-002 · Scaffold" -p TASK-7 -m "Sprint 1" -l chg-002,infra --type chore --priority high -d "..." --ac "..." --dep TASK-8   # subtask
+backlog task edit TASK-7.1 -s "In Progress" --comment "[DEV#1] start" --comment-author "@sdd-developer"
+backlog task edit TASK-7.1 -s "In Review" --append-final-summary "R0: + UserService.register" --comment "[DEV#1] done: ..." --comment-author "@sdd-developer"
+backlog task edit TASK-7.1 --check-ac 1 --check-ac 2 --append-notes "V#1 · PASS · ..." --comment "[VER#1] PASS" --comment-author "@sdd-verifier"
+backlog task edit TASK-7.1 -s Done --comment "[ORC] Done (verifier PASS)" --comment-author "@sdd-orchestrator"
+backlog task edit TASK-7.2 -m "Sprint 2"                                                                    # carry-over
+backlog task list --plain -l chg-002        # padre + subtask della change
+backlog task list --plain -p TASK-7         # subtask di una change
+backlog task list --plain -s Backlog        # backlog di idee
+backlog task TASK-7.1 --plain
 ```
 
 ## Multilinea
@@ -895,7 +1062,7 @@ backlog task TASK-3 --plain
 - Le righe `---` isolate sono riservate nei commenti: non usarle.
 
 ## Visualizzazione (tech lead)
-`backlog board` (TUI), `backlog browser` (web UI su :6420), `backlog task list --plain -m "<milestone>"`.
+`backlog board` (TUI, colonna `Backlog` inclusa), `backlog browser` (web UI su :6420), `backlog task list --plain -m "Sprint N"`; sprint e burndown: `SPRINTS.md`, `docs/sprints/S<N>.md`.
 ~~~~~~
 
 ### `.claude/skills/sdd-bootstrap/SKILL.md`
@@ -930,7 +1097,7 @@ Il tech lead è il solution architect: l'intervista è **dettagliata** e **non a
 
 Chiusura, in quest'ordine:
 1. Delega a `sdd-architect` la **bozza di design dello scaffolding** (tabelle Design + Test design, come in `sdd-design-review`) dalle risposte.
-2. `ExitPlanMode`, poi `sdd-change-init` §A (branch, cartella, bozze).
+2. `ExitPlanMode`, poi `sdd-change-init` §A (branch, cartella, bozze). Non esiste ancora uno sprint: l'A1b registra `Apri lo Sprint 1` (data di fine chiesta da `sdd-sprint` §1; applicato al §B2, insieme al task padre e ai subtask di CHG-001).
 3. Scrivi nella bozza `plan.md` di CHG-001: §0 **recap F/A/T** (Funzionale · Architetturale · Tecnico, una riga per decisione), la sezione `Project Profile` (sotto), la Decision Log e il design dello scaffolding in §5–§6; inizializza `change-spec.md` con il blocco F. Aggiorna `⏱ Reading time`, apri `plan.md` nell'editor, breve verdetto in chat.
 4. `AskUserQuestion` (`Approva` · `Modifica (descrivi in Other)`): modifiche applicate alla lettera al file, che viene riaperto; loop (round D<k>) fino all'approvazione. Poi Fase 4 (`sdd-plan-proposal`) definisce task e bozze ADR.
 
@@ -986,7 +1153,7 @@ ci: <provider|none>
 1. Scrivi il blocco Profile in `CLAUDE.md` tra `SDD:PROFILE:BEGIN/END`.
 2. Applica lo scaffolding, poi verifica che `commands.build`, `commands.test` e `commands.lint` siano verdi.
 3. Rigenera `README.md` da `.claude/kit/templates/project/README.md`.
-4. In `backlog/config.yml` imposta `project_name` ed estendi `labels` con le aree architetturali di `package_layout`.
+4. In `backlog/config.yml` imposta `project_name` ed estendi `labels` con le aree architetturali di `package_layout` (gli `statuses` includono già `Backlog` e `In Review`, impostati da `.claude/kit/setup.mjs`).
 ~~~~~~
 
 ### `.claude/skills/sdd-change-init/SKILL.md`
@@ -994,7 +1161,7 @@ ci: <provider|none>
 ~~~~~~text
 ---
 name: sdd-change-init
-description: Due parti. §A (fine intervista, Fasi 2-3 SDD, subito dopo ExitPlanMode) apre la change - CHG-ID, feature branch, cartella docs/changes, bozze di plan e change-spec. §B (fine Fase 4, subito dopo l'approvazione del plan) porta il plan a Approved, crea la milestone e i task backlog.md e aggiorna la ROADMAP.
+description: Due parti. §A (fine intervista, Fasi 2-3 SDD, subito dopo ExitPlanMode) apre la change - CHG-ID, feature branch, cartella docs/changes, bozze di plan e change-spec. §B (fine Fase 4, subito dopo l'approvazione del plan) porta il plan a Approved, applica la scelta dello sprint, crea il task padre e i subtask su backlog.md e aggiorna la ROADMAP.
 ---
 
 # SDD · Change init
@@ -1007,8 +1174,12 @@ ls docs/changes | grep -oE '^CHG-[0-9]{3}' ; git branch --list 'feature/CHG-*'
 ```
 `NNN = max + 1` (001 se vuoto). Slug kebab-case di al massimo 5 parole, dalla richiesta.
 
+### A1b. Idea e sprint (registrati ora, applicati nel §B2)
+1. **Idea**: se l'intervista è partita da un'idea (`sdd-interview`), annota il suo ID task. Altrimenti non c'è.
+2. **Sprint**: skill `sdd-sprint` §3: `AskUserQuestion` `Colloca nello Sprint N (attivo) (Raccomandato)` · `Chiudi lo Sprint N e apri lo Sprint N+1`; nessuno sprint attivo (progetto nuovo) → `Apri lo Sprint 1`. Il backlog non viene ancora toccato: una change annullata deve lasciarlo intatto.
+
 ### A2. Branch
-- Il working tree deve essere pulito; se non lo è, fermati e chiedi al tech lead.
+- Il working tree deve essere pulito, **tranne** cattura di idee e docs di sprint non committati (`backlog/`, `SPRINTS.md`, `docs/sprints/`, CLAUDE.md §5); se c'è altro di sporco, fermati e chiedi al tech lead.
 - Se il repo non ha commit: commit del kit `chore: bootstrap sdd kit` su `main`.
 - `git switch main && git switch -c feature/CHG-NNN-<slug>`. Se il tech lead ha indicato un'altra base, usa quella.
 
@@ -1017,7 +1188,7 @@ ls docs/changes | grep -oE '^CHG-[0-9]{3}' ; git branch --list 'feature/CHG-*'
 
 | File | Template | Stato |
 |------|----------|-------|
-| `plan.md` | `templates/change/plan.md` | metadata `Status: Draft`; §0–§3 (recap, Decision Log) e §5–§6 (design) scritti all'hand-off, modificati a ogni round D<k>; §4/§7–§9 aggiunti alla plan proposal (Fase 4) |
+| `plan.md` | `templates/change/plan.md` | metadata `Status: Draft`, `Sprint` (decisione dell'A1b) e `Idea` (ID task o `—`); §0–§3 (recap, Decision Log) e §5–§6 (design) scritti all'hand-off, modificati a ogni round D<k>; §4/§7–§9 aggiunti alla plan proposal (Fase 4) |
 | `change-spec.md` | `templates/change/change-spec.md` | FR/NFR/AC scritti all'hand-off, rifiniti con il plan |
 
 Dopo ogni aggiornamento: ricalcola la riga `⏱ Reading time` (CLAUDE.md §8) e apri il file nell'editor (`code -r <file>`; se non disponibile, indica il percorso).
@@ -1030,16 +1201,20 @@ Nessun commit: le bozze restano non committate fino al primo `feat(CHG-NNN)` (CL
 - ADR: le bozze `adr/ADR-NNNN-<slug>.md` esistono già (scritte da `sdd-plan-proposal`, stato `Proposed`); la numerazione `NNNN = max(docs/adr/ADR-*, docs/changes/*/adr/ADR-*) + 1` si applica quando vengono redatte. Qui si verifica solo che non ci siano collisioni.
 - `changelog.md` da `templates/change/changelog.md`, sezioni vuote, compilate in Fase 6 (con `⏱ Reading time`).
 
-### B2. Backlog (skill `backlog-md`)
-1. `backlog milestone add "CHG-NNN <titolo>" --description "<obiettivo 1 riga> · docs/changes/CHG-NNN-<slug>/"`
-2. Un task per ogni riga del plan §7, nell'ordine topologico:
+### B2. Backlog (skill `backlog-md`, `sdd-sprint`, `sdd-idea`)
+1. **Sprint**: applica la decisione dell'A1b con `sdd-sprint` (apri Sprint 1 / apri `Sprint N+1` e carry-over / niente se resta lo sprint attivo).
+2. **Task padre = la change** (user story):
+   - da un'idea: convertila sul posto, mantenendo il suo ID: `backlog task edit <TASK-I> -t "CHG-NNN · <titolo>" -s "To Do" -m "Sprint N" --add-label chg-NNN --remove-label idea --type feature -d "<obiettivo 1 riga> · docs/changes/CHG-NNN-<slug>/" --add-ref docs/changes/CHG-NNN-<slug>/plan.md`;
+   - senza idea: `backlog task create "CHG-NNN · <titolo>" -m "Sprint N" -l chg-NNN --type feature -d "<obiettivo 1 riga> · docs/changes/CHG-NNN-<slug>/" --ref docs/changes/CHG-NNN-<slug>/plan.md`.
+3. **Un subtask** per ogni riga del plan §7, nell'ordine topologico (`-m` è obbligatorio: la milestone non è ereditata):
    ```bash
-   backlog task create "CHG-NNN · <task>" -m "CHG-NNN <titolo>" -l chg-NNN,<area> --type <feature|fix|refactor|chore|docs|test> \
+   backlog task create "CHG-NNN · <task>" -p <ID-padre> -m "Sprint N" -l chg-NNN,<area> --type <feature|fix|refactor|chore|docs|test> \
      --priority <high|medium|low> -d "<scope + file set> · concern: <…> · size stim.: <LOC>/<file>" --ac "<AC-n ...>" --dep <TASK-x> \
      --ref docs/changes/CHG-NNN-<slug>/plan.md
    ```
-3. Task finale `CHG-NNN · Verifica & chiusura` con `--dep` su tutti gli altri task. Raccoglie la verifica globale, il feedback del tech lead e i round di rework.
-4. Annota nel plan (tabella §7) gli ID `TASK-x` reali.
+4. Subtask finale `CHG-NNN · Verifica & chiusura` con `--dep` su tutti gli altri subtask. Raccoglie la verifica globale, il feedback del tech lead e i round di rework.
+5. Annota nel plan (tabella §7) gli ID reali (`TASK-x`, subtask `TASK-x.y`) e quello del padre nei metadata.
+6. `node .claude/kit/scripts/sdd-sprints.mjs sync --event "CHG-NNN aperta (+<k> task)"`.
 
 ### B3. ROADMAP
 In `docs/ROADMAP.md` aggiungi o aggiorna la riga della change con stato `🔵 In progress`.
@@ -1065,7 +1240,7 @@ description: Fase 7 SDD. Presenta al tech lead la review di chiusura della chang
    - `Approva change (Raccomandato)` → Fase 8 (`sdd-consolidate`).
    - `Richiedi modifiche` → il tech lead descrive le modifiche (via "Other" o nel messaggio successivo), poi `sdd-execute` §5 Rework con `R += 1`.
    - `Sospendi` → ROADMAP `⏸ On hold`, nessuna altra azione.
-5. Imposta il task `Verifica & chiusura` su `In Review` finché il tech lead non approva.
+5. Imposta il subtask `Verifica & chiusura` su `In Review` finché il tech lead non approva (il task padre resta `In Progress`).
 6. **Non eseguire merge né push.** Dopo la consolidazione suggerisci soltanto il comando di merge.
 ~~~~~~
 
@@ -1088,13 +1263,13 @@ Delegabile a `sdd-doc-keeper` con input `CHG-NNN-<slug>`.
 | `docs/CHANGELOG.md` | Nuova entry in testa: `## [CHG-NNN] <titolo> — YYYY-MM-DD`, con Added/Changed/Fixed/Removed condensati da `changelog.md` (tutti i round). |
 | `docs/ROADMAP.md` | Riga della change → `✅ Approved · merge pending`; aggiorna il contatore di avanzamento. |
 | `README.md` | Aggiorna features, stack, quickstart e architettura se la change li tocca. Stile del template `templates/project/README.md`. |
-| Backlog | Task `Verifica & chiusura` → `Done`, Final Summary `Approvata dal TL il YYYY-MM-DD, round R<n>`. |
+| Backlog | Subtask `Verifica & chiusura` → `Done`, Final Summary `Approvata dal TL il YYYY-MM-DD, round R<n>`; **task padre** (la change) → `Done` con la stessa nota; poi `node .claude/kit/scripts/sdd-sprints.mjs sync --event "CHG-NNN done"` (burndown, `SPRINTS.md`). |
 
 Poi:
 1. `git add -A && git commit -m "docs(CHG-NNN): consolidate"`
 2. Comunica al tech lead che il branch è pronto, suggerendo (senza eseguirli):
    `git switch main && git merge --no-ff feature/CHG-NNN-<slug>`
-3. Dopo il merge (al prossimo resume su `main`, se il branch risulta mergiato): ROADMAP → `🟢 Merged` e `backlog milestone archive "CHG-NNN <titolo>"`. Questo aggiornamento confluisce nel commit della change successiva.
+3. Dopo il merge (al prossimo resume su `main`, se il branch risulta mergiato): ROADMAP → `🟢 Merged`. Questo aggiornamento confluisce nel commit della change successiva. Le milestone sono sprint: si chiudono con `/sdd-sprint close`, mai per change.
 ~~~~~~
 
 ### `.claude/skills/sdd-design-review/SKILL.md`
@@ -1146,10 +1321,10 @@ description: Fasi 5-6 SDD (e rework 7b). Orchestrazione dello sviluppo per wave 
 # SDD · Execute ⇄ Verify
 
 ## 0. Precondizioni
-Branch `feature/CHG-NNN-*` attivo, cartella della change presente, task backlog creati. In rework: `R = n` (round), feedback già registrato (§5).
+Branch `feature/CHG-NNN-*` attivo, cartella della change presente, task padre e subtask creati. In R0 imposta il **task padre** su `In Progress` (`backlog task edit <padre> -s "In Progress" --comment "[ORC] Avvio Fase 5" --comment-author "@sdd-orchestrator"`). In rework: `R = n` (round), feedback già registrato (§5).
 
 ## 1. Pianificazione delle wave
-Dal plan §7 costruisci il DAG dei task. Una dipendenza è soddisfatta solo quando il task a cui punta è **Done** (PASS del verifier). Una wave è un insieme di task con dipendenze soddisfatte **e** file set disgiunti. Il task `Verifica & chiusura` resta sempre fuori dalle wave.
+Dal plan §7 costruisci il DAG dei task (nodi = i subtask della change; il padre non è un nodo). Una dipendenza è soddisfatta solo quando il task a cui punta è **Done** (PASS del verifier). Una wave è un insieme di task con dipendenze soddisfatte **e** file set disgiunti. Il task `Verifica & chiusura` resta sempre fuori dalle wave.
 Lo scheduling è continuo: appena un task è Done, lancia ogni task che diventa pronto (file set disgiunti da quelli in corso).
 
 ## 2. Wave loop
@@ -1162,10 +1337,10 @@ AC: <AC-n...>
 FINDINGS DA RISOLVERE: <solo per i > 1, dal [VER#i-1]>
 ```
 Al ritorno di ogni developer lancia `sdd-verifier` sullo stesso task (i verifier di task diversi vanno in parallelo). Il verifier è sempre una **chiamata di agent separata** da quella del developer: il developer non verifica mai il proprio lavoro e il verifier non modifica mai il codice.
-- `PASS` → l'orchestratore imposta il task `Done` (`backlog task edit <ID> -s Done`) e schedula i task diventati pronti (§1). Nessuna review del tech lead in questa fase.
+- `PASS` → l'orchestratore imposta il subtask `Done` (`backlog task edit <ID> -s Done`), esegue `node .claude/kit/scripts/sdd-sprints.mjs sync --event "<ID> done"` (snapshot del burndown) e schedula i task diventati pronti (§1). Nessuna review del tech lead in questa fase.
 - `BLOCKED: design` dal developer → mostra l'elemento e la proposta al tech lead con `AskUserQuestion` (`Mantieni il design approvato (Raccomandato)` · `Accetta la proposta` · `Other`); una modifica accettata aggiorna il plan §5–§6 con una sezione `## Rev` e riavvia il developer.
 - `FAIL` → `i += 1` e riavvia il developer con i findings. Se `i > 3`, fermati: `AskUserQuestion` al tech lead con i findings residui e le opzioni (accetta il debito tecnico, cambia approccio, ridimensiona lo scope).
-- `OVERSIZE` dal developer, o finding di review budget dal verifier → `AskUserQuestion` al tech lead: `Split del task (Raccomandato)` (mini change set con i nuovi task `CHG-NNN · <task> · <parte>`, plan §7 aggiornato con una sezione `## Rev`) · `Eccezione motivata` (registrata nel plan §7) · `Ridimensiona lo scope`.
+- `OVERSIZE` dal developer, o finding di review budget dal verifier → `AskUserQuestion` al tech lead: `Split del task (Raccomandato)` (mini change set con i nuovi subtask `CHG-NNN · <task> · <parte>`, creati con `-p <padre> -m "Sprint N"`, plan §7 aggiornato con una sezione `## Rev`, `sync --event "scope +<k>"`) · `Eccezione motivata` (registrata nel plan §7) · `Ridimensiona lo scope`.
 
 L'orchestratore non modifica il codice: delega sempre ai developer.
 
@@ -1186,11 +1361,46 @@ Esito `FAIL` → crea o riapri i task interessati e torna al §2.
 3. Passa alla skill `sdd-closure`.
 
 ## 5. Rework (Fase 7b)
-1. Registra il feedback: `backlog task edit <closure-task> --comment "[TL#R<n>] <feedback>" --comment-author "@tech-lead"`. Riporta lo stesso commento sui task impattati.
+1. Registra il feedback sul **task padre** (e sul subtask `Verifica & chiusura`): `backlog task edit <padre> --comment "[TL#R<n>] <feedback>" --comment-author "@tech-lead"`. Riporta lo stesso commento sui subtask impattati e riporta il padre a `In Progress`.
 2. Classifica il feedback:
-   - **Fix in scope**: riapri i task esistenti (`-s "To Do"`).
-   - **Delta di scope**: mostra un mini change set (stessa tabella del plan) e chiedi conferma con `AskUserQuestion`, poi crea i nuovi task `CHG-NNN · R<n> · <task>` con label `rework`, ciascuno entro il review budget di CLAUDE.md §7.
+   - **Fix in scope**: riapri i subtask esistenti (`-s "To Do"`; `sync --event "rework R<n>"`).
+   - **Delta di scope**: mostra un mini change set (stessa tabella del plan) e chiedi conferma con `AskUserQuestion`, poi crea i nuovi subtask `CHG-NNN · R<n> · <task>` (`-p <padre> -m "Sprint N"`, label `rework`), ciascuno entro il review budget di CLAUDE.md §7; `sync --event "scope +<k> (rework R<n>)"`. Se nel frattempo lo sprint è stato chiuso, la change è stata riportata avanti: usa il suo sprint attuale.
 3. Aggiorna `change-spec.md`, `plan.md` e gli ADR con una sezione `## Rev R<n>` (solo i delta), quindi riparti dal §1. A fine round `sdd-closure` riscrive `closure-report.md` (R<n>) nello stesso formato F/A/T, aggiorna il tempo di lettura e lo riapre.
+~~~~~~
+
+### `.claude/skills/sdd-idea/SKILL.md`
+
+~~~~~~text
+---
+name: sdd-idea
+description: Cattura e mantiene le idee nello stato `Backlog` di Backlog.md (future change / user story non ancora analizzate). Aggiungi, modifica, prioritizza, scarta. Un'idea si sceglie all'inizio della Fase 3 e diventa il task padre della change. Comando /sdd-idea.
+argument-hint: "<testo idea> | list | prio TASK-N <High|Medium|Low> | move TASK-N <ordinal> | drop TASK-N"
+---
+
+# SDD · Backlog di idee
+
+Un'idea = task Backlog.md con stato `Backlog`, label `idea`, **nessuna milestone, nessun padre**. Non è ancora una change: niente branch, niente plan, niente sprint. Viene raffinata dall'intervista della Fase 3 e poi convertita (`sdd-change-init` §B2).
+
+## Comandi
+| Richiesta | Azione |
+|-----------|--------|
+| `/sdd-idea <testo>` (aggiungi) | `backlog task create "<titolo>" -s Backlog -l idea [--priority <High\|Medium\|Low>] -d "<contesto in una riga>"`. Titolo: sintagma breve o *"Come … voglio … per …"*. Non chiedere nulla se il testo non è ambiguo. |
+| `list` | `backlog task list --plain -s Backlog` (oppure la tabella Backlog di `SPRINTS.md`) |
+| modifica | `backlog task edit TASK-N -t "<titolo>" -d "<contesto>" --add-label <l>` |
+| `prio TASK-N <p>` | `backlog task edit TASK-N --priority <p>` |
+| `move TASK-N <ordinal>` | `backlog task edit TASK-N --ordinal <n>` (più basso = più in alto) |
+| `drop TASK-N` | `backlog task archive TASK-N` (reversibile con `backlog task restore`); rimozione definitiva solo su richiesta del tech lead (`backlog task delete`) |
+
+Parcheggiare una richiesta durante l'intake della Fase 3 ("non ora") equivale ad aggiungere: l'intervista non parte.
+
+## Dopo ogni modifica
+1. `node .claude/kit/scripts/sdd-sprints.mjs sync --event "idea <aggiunta|modificata|scartata>: TASK-N"` (rigenera `SPRINTS.md`).
+2. **Nessun commit.** I file restano non committati e confluiscono nel primo commit `feat` della change successiva (CLAUDE.md §5).
+
+## Regole
+- Il raffinamento (decisioni funzionali/tecniche/architetturali, AC, design) non avviene mai sull'idea: vive nell'intervista della Fase 3 e in `plan.md` / `change-spec.md`. Tieni la descrizione dell'idea a una riga di contesto.
+- Non creare mai identificativi `CHG-NNN` né milestone da questa skill.
+- La CLI è l'unico scrittore di `backlog/`; `SPRINTS.md` è generato e non si modifica mai a mano.
 ~~~~~~
 
 ### `.claude/skills/sdd-interview/SKILL.md`
@@ -1206,6 +1416,7 @@ description: Fase 3 SDD. Intervista strutturata del tech lead (funzionale, tecni
 ## Precondizioni
 - Plan mode attivo (sola lettura), Profile `SET`. Prima l'intake: fino a 3 `sdd-explorer` in parallelo su aree distinte (context map; su greenfield può essere vuota).
 - Branch e bozze **non** esistono ancora: si creano a fine intervista (§4–§5).
+- **Scelta dell'idea**: se `backlog task list --plain -s Backlog` non è vuoto, chiedi prima con `AskUserQuestion`: `Nuova richiesta` · un'opzione per idea (fino a 3 per ordinal, `Other` = un altro TASK-ID) · `Parcheggia la richiesta come idea` (skill `sdd-idea`, l'intervista non parte). Un'idea scelta alimenta l'intervista come richiesta e viene convertita nel task padre della change a `sdd-change-init` §B2 (il suo ID si registra all'§A1b).
 - Se `CLAUDE.md §2 status: UNSET`, esegui **prima** la sezione Setup della skill `sdd-bootstrap`.
 
 ## Protocollo
@@ -1334,7 +1545,7 @@ Se la definizione dei task richiede decisioni che la Decision Log non copre (ord
 - Il plan si apre con la **§0 Sintesi per il TL**: tre blocchi **Funzionale · Architetturale · Tecnico**, leggibili, ≤ ~5 righe ciascuno (cosa cambia e perché, dalla Decision Log). Segue il §5 con una riga per file / classe / metodo: firma completa e abstract della modifica.
 - Il change set §5 e il test plan §6 sono il design approvato dal TL **verbatim**: nessuna rinomina, nessuna firma nuova, nessuna collocazione spostata. Ciò che manca al design (es. un file richiesto dal breakdown) riapre `sdd-design-review` per quell'elemento.
 - Il test plan è sempre obbligatorio: file di test, classe di test e metodo di test per ogni AC.
-- I task del breakdown devono avere file set disgiunti all'interno della stessa wave.
+- I task del breakdown (diventano i **subtask** della change, la change stessa essendo il task padre nello sprint) devono avere file set disgiunti all'interno della stessa wave.
 - Ogni task rispetta il **review budget** di CLAUDE.md §7 (o §9) e dichiara concern e size stimata; le eccezioni vanno motivate sotto la tabella §7 del plan.
 - Il plan rispetta il **review document budget** di CLAUDE.md §8 (≤ ~2 pagine): oltre il budget → proponi di spezzare la change, o sposta le tabelle di dettaglio in file appendice linkati dal plan.
 - Il CHG-ID è quello assegnato da `sdd-change-init` §A.
@@ -1385,6 +1596,52 @@ Comando: `/sdd-setup-prompt` (rigenera) oppure `/sdd-setup-prompt --check` (veri
 Il bundle è deterministico, senza date né dati di progetto: §2 Profile e §9 Override vengono azzerati. Due run sugli stessi file producono lo stesso output.
 ~~~~~~
 
+### `.claude/skills/sdd-sprint/SKILL.md`
+
+~~~~~~text
+---
+name: sdd-sprint
+description: Ciclo di vita dello sprint sulle milestone Backlog.md (milestone `Sprint N` = sprint). Apertura, chiusura con carry-over automatico di storie e task non finiti, stato e rigenerazione di SPRINTS.md e dei docs di burndown per sprint. Comando /sdd-sprint; richiamata anche da sdd-change-init.
+argument-hint: "[status | open | close | report]"
+---
+
+# SDD · Sprint
+
+Modello: milestone `Sprint N` (`--due-date` opzionale) = sprint · task padre `CHG-NNN · …` = change/user story · subtask = task. Unità del burndown: **subtask non Done**. Lo sprint attivo è la milestone non archiviata di titolo `Sprint N` (al massimo una).
+
+## Comandi
+| Comando | Azione |
+|---------|--------|
+| `status` (default) | sprint attivo, data di fine, storie/task done/totale, link a `docs/sprints/S<N>.md` |
+| `report` | `node .claude/kit/scripts/sdd-sprints.mjs sync` (rigenera `SPRINTS.md`, `docs/sprints/S<N>.{md,csv}`) |
+| `open` | §1 |
+| `close` | §2 |
+
+## 1. Apertura
+1. `N = max(numeri di Sprint, attivi e archiviati) + 1` (`1` in un progetto nuovo).
+2. `AskUserQuestion`: data di fine `YYYY-MM-DD` (`Nessuna data di fine` ammesso: il burndown non avrà la linea ideale).
+3. `backlog milestone add "Sprint N" [--due-date <data>] --description "Sprint N"`.
+4. `node .claude/kit/scripts/sdd-sprints.mjs sync --event "open"`.
+
+## 2. Chiusura (+ apertura dello sprint successivo)
+Precondizioni: esiste uno sprint attivo. I task si leggono dalla working copy corrente: con una change in corso, esegui **sul branch di quella change** (Backlog.md non vede i task che esistono solo su altri branch). Mostra al tech lead l'elenco di ciò che verrà riportato avanti prima di applicare.
+L'ordine conta (righe del csv):
+1. `sync --event "close"`: riga finale dello sprint che si chiude (mentre è ancora l'unico sprint).
+2. Apri `Sprint N+1` come al §1 passi 1–3 (ancora senza sync).
+3. **Carry-over automatico**: ogni task dello Sprint N con stato diverso da `Done`, padri e subtask: `backlog task edit <ID> -m "Sprint N+1"`. I task `Done` restano nello Sprint N.
+4. `backlog milestone archive "Sprint N"`.
+5. `sync --event "carry-over in: <k> subtask"`: prima riga dello Sprint N+1 (`total` = subtask riportati).
+6. Nessun commit a sé (CLAUDE.md §5): i file confluiscono nel prossimo commit `feat`/`fix`.
+
+## 3. Collocazione di una nuova change (richiamata da `sdd-change-init` §A)
+`AskUserQuestion`: `Colloca nello Sprint N (attivo) (Raccomandato)` · `Chiudi lo Sprint N e apri lo Sprint N+1` (carry-over del lavoro non finito, poi la nuova change va nello N+1). Nessuno sprint attivo → aprine uno (§1). La scelta si registra nei metadata di `plan.md` e si **applica** a `sdd-change-init` §B2.
+
+## Regole
+- Uno sprint contiene i subtask tramite la **loro** milestone: ogni subtask si crea con `-m "Sprint N"` (Backlog.md non la eredita dal padre).
+- Lo storico del burndown esiste solo in `docs/sprints/S<N>.csv` (Backlog.md non salva la data di completamento); non modificare mai il csv a mano.
+- File generati: `SPRINTS.md` (indice root + backlog di idee), `docs/sprints/S<N>.md` (albero storie/task, burndown), `docs/sprints/S<N>.csv` (snapshot append-only). Gli sprint chiusi sono congelati.
+~~~~~~
+
 ### `CLAUDE.md`
 
 ~~~~~~text
@@ -1429,17 +1686,17 @@ Non serve alcun comando dedicato: ogni fase parte da un prompt o dalla sua skill
 |---|------|---------|-------|-------|--------|
 | 1 | Setup del kit | kit assente o più vecchio | `SETUP_PROMPT.md` (`Esegui @SETUP_PROMPT.it.md`) | — | kit installato (commit su `main`) o aggiornato (branch `kit/upgrade-v*`) |
 | 2 | Bootstrap | profile UNSET, richiesta in plan mode | `sdd-bootstrap` → `sdd-change-init` §A | `sdd-explorer` ×N ∥ (brownfield) · `sdd-architect` | intervista F→T→A; a chiusura: branch `feature/CHG-001-project-setup`, bozza `plan.md` (recap F/A/T, Profile, design dello scaffolding), `change-spec.md`; il TL approva nell'editor |
-| 3 | Intervista della change | richiesta di change in plan mode, profile SET | `sdd-interview` (bozza di design = step interno `sdd-design-review`) → `sdd-change-init` §A | `sdd-explorer` ×N ∥ · `sdd-architect` · main thread (`AskUserQuestion`) | intervista F→T→A; a chiusura: branch, bozza `plan.md` (§0–§3 recap + decisioni, §5–§6 design), `change-spec.md`; il TL approva o modifica nell'editor |
-| 4 | Plan | Fase 2 o 3 approvata | `sdd-plan-proposal` → `sdd-change-init` §B | `sdd-architect` (opz.) | domande opzionali sulla definizione dei task; `plan.md` completo + bozze ADR aperti nell'editor; rifiutato → modifiche del TL → mostrato di nuovo; approvato → stato `Approved`, backlog, ROADMAP |
+| 3 | Intervista della change | richiesta di change in plan mode, profile SET (parte da una nuova richiesta o da un'idea del `Backlog`) | `sdd-interview` (bozza di design = step interno `sdd-design-review`) → `sdd-change-init` §A | `sdd-explorer` ×N ∥ · `sdd-architect` · main thread (`AskUserQuestion`) | intervista F→T→A; a chiusura: branch, bozza `plan.md` (§0–§3 recap + decisioni, §5–§6 design), `change-spec.md`; il TL approva o modifica nell'editor |
+| 4 | Plan | Fase 2 o 3 approvata | `sdd-plan-proposal` → `sdd-change-init` §B | `sdd-architect` (opz.) | domande opzionali sulla definizione dei task; `plan.md` completo + bozze ADR aperti nell'editor; rifiutato → modifiche del TL → mostrato di nuovo; approvato → stato `Approved`, sprint applicato, task padre + subtask, ROADMAP |
 | 5 | Esecuzione | plan **approvato** | `sdd-execute` | `sdd-developer` ×N ∥ | codice, test, trace backlog |
 | 6 | Verifica | task sviluppato (in loop con 5) | `sdd-execute` (loop di verifica, GLOBAL) | `sdd-verifier` (sempre un agent distinto) | task PASS → Done; PASS globale; `changelog.md`; commit `feat` |
 | 7 | Closure | verifica globale PASS | `sdd-closure` | — | `closure-report.md` (review F/A/T + tabella change set eseguito) aperto nell'editor → verifica finale del TL |
 | 7b | Rework | feedback del tech lead | `sdd-execute` (rework) | come Fasi 5–6 | torna a 5, **stesso branch**, poi di nuovo 7 |
 | 8 | Consolidate | change **approvata** | `sdd-consolidate` | `sdd-doc-keeper` | docs generali, ROADMAP, README, commit |
 
-Skill trasversali: `backlog-md` (convenzioni CLI e tracciamento) · `sdd-kit-evolve` (modifica della pipeline, §10) · `sdd-setup-prompt` (comando `/sdd-setup-prompt`).
+Skill trasversali: `sdd-idea` (backlog di idee, `/sdd-idea`) · `sdd-sprint` (apertura/chiusura sprint, carry-over, burndown, `/sdd-sprint`) · `backlog-md` (convenzioni CLI e tracciamento) · `sdd-kit-evolve` (modifica della pipeline, §10) · `sdd-setup-prompt` (comando `/sdd-setup-prompt`).
 
-**Resume**: a inizio sessione, se il branch corrente è `feature/CHG-*`, leggi `docs/changes/<CHG>/plan.md` (stato `Draft` → riprendi alla Fase 2/3/4 in base alle sezioni già compilate; `Approved` → Fase 5+) e, dopo l'approvazione, `backlog task list --plain -m "<CHG>"`, e riprendi dalla fase in cui la change è rimasta.
+**Resume**: a inizio sessione, se il branch corrente è `feature/CHG-*`, leggi `docs/changes/<CHG>/plan.md` (stato `Draft` → riprendi alla Fase 2/3/4 in base alle sezioni già compilate; `Approved` → Fase 5+) e, dopo l'approvazione, `backlog task list --plain -l "<chg-NNN>"` (padre + subtask), e riprendi dalla fase in cui la change è rimasta.
 
 ## 4. Convenzioni
 
@@ -1450,15 +1707,17 @@ Skill trasversali: `backlog-md` (convenzioni CLI e tracciamento) · `sdd-kit-evo
 | Cartella change | `docs/changes/CHG-NNN-<slug>/` → `change-spec.md`, `plan.md`, `changelog.md`, `adr/ADR-NNNN-<slug>.md` |
 | ADR | numerazione globale `ADR-NNNN`, stato `Proposed → Accepted → Superseded by ADR-XXXX` |
 | Requisiti | `FR-<CHG>-<n>` funzionali, `NFR-<CHG>-<n>` non funzionali, `AC-<n>` in Given/When/Then |
-| Backlog | 1 change = 1 milestone `CHG-NNN <titolo>`; task etichettati `chg-NNN`; l'ultimo task è sempre `CHG-NNN · Verifica & chiusura` |
+| Backlog | milestone `Sprint N` = sprint (attivo = non archiviato; chiuso = archiviato) · task in stato `Backlog` + label `idea` = idea · **1 change = 1 task padre** `CHG-NNN · <titolo>` nello sprint (un'idea convertita sul posto) · i task del plan = suoi **subtask** (ciascuno con `-m "Sprint N"`, label `chg-NNN`); l'ultimo subtask è sempre `CHG-NNN · Verifica & chiusura`. Stati: `Backlog → To Do → In Progress → In Review → Done` |
+| Docs di sprint | `SPRINTS.md` (root: backlog di idee + indice sprint) · `docs/sprints/S<N>.md` (storie/task, burndown) · `docs/sprints/S<N>.csv` (snapshot). Generati da `.claude/kit/scripts/sdd-sprints.mjs`, mai modificati a mano; unità del burndown = subtask non Done |
 | Template | `.claude/kit/templates/{change,project,report}/` |
-| Docs generali | `docs/FUNCTIONAL_SPEC.md`, `docs/CHANGELOG.md`, `docs/adr/`, `docs/ROADMAP.md`, `README.md` |
+| Docs generali | `docs/FUNCTIONAL_SPEC.md`, `docs/CHANGELOG.md`, `docs/adr/`, `docs/ROADMAP.md`, `SPRINTS.md`, `README.md` |
 
 ## 5. Git policy (hard rules)
 
 - **Mai merge verso `main`, mai push**, salvo richiesta esplicita del tech lead. Il merge lo fa il tech lead.
 - Il feature branch si crea quando l'intervista si chiude (Fasi 2–3, `sdd-change-init` §A); prima il plan mode è in sola lettura. Le bozze restano non committate fino al primo commit `feat(CHG-NNN)`. Change annullata: scarta branch e file.
 - Mai commit su `main`. Unica eccezione: il commit iniziale del kit (`chore: bootstrap sdd kit`).
+- La cattura di idee (`sdd-idea`) e le operazioni di sprint (`sdd-sprint`) fatte fuori da una change restano **non committate** (`backlog/`, `SPRINTS.md`, `docs/sprints/`) e confluiscono nel primo commit `feat(CHG-NNN)` della change successiva, come le bozze; non rendono "sporco" il working tree per `sdd-change-init` §A.
 - Tutto il lavoro successivo all'approvazione del plan avviene sul feature branch della change.
 - Commit minimi, messaggi brevi in Conventional Commits:
   - `feat(CHG-NNN): <titolo>`: implementazione, test, docs della change e backlog, al primo PASS globale.
@@ -1508,7 +1767,7 @@ Skill trasversali: `backlog-md` (convenzioni CLI e tracciamento) · `sdd-kit-evo
   | Ogni altra sintesi o report al tech lead (escalation, esito rework, consolidamento) | ≤ ~1 schermata (~40 righe) | i dettagli restano nei docs della change o sul task backlog; linkali |
 
   Regole: prima la sintesi (verdetto, decisioni richieste), poi le tabelle · mai ripetere contenuti già approvati · link invece di copia · una riga per voce. L'orchestratore verifica il budget prima di presentare; un'eccezione si dichiara in una riga in cima al documento. Soglie diverse → §9.
-- **Tempo di lettura**: **ogni** `.md` che la pipeline apre nell'editor, per approvazione o informazione (plan, change-spec, bozze ADR, changelog, report di chiusura), riporta alla riga 2 `⏱ Reading time: ~N min`, con `N = ceil(parole / 200)` (`wc -w`), ricalcolato a ogni revisione (D<k>, P<k>, R<n>). Le sintesi in chat sono esenti.
+- **Tempo di lettura**: **ogni** `.md` che la pipeline apre nell'editor, per approvazione o informazione (plan, change-spec, bozze ADR, changelog, report di chiusura), riporta alla riga 2 `⏱ Reading time: ~N min`, con `N = ceil(parole / 200)` (`wc -w`), ricalcolato a ogni revisione (D<k>, P<k>, R<n>). Le sintesi in chat sono esenti. I file generati (`SPRINTS.md`, `docs/sprints/*`) sono esenti: non sono documenti di approvazione.
 
 ## 9. Override persistenti
 

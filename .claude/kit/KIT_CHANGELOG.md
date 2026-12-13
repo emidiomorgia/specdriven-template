@@ -1,5 +1,20 @@
 # SDD Kit — Changelog
 
+## v2.2.0 — 2026-12-13
+### Added
+- **Sprint model on Backlog.md**: milestone `Sprint N` = sprint · parent task `CHG-NNN · <title>` = change (user story) · subtasks = plan tasks. Subtasks carry their own `-m "Sprint N"` (Backlog.md does not inherit it).
+- **Idea backlog**: tasks in status `Backlog` (label `idea`, no milestone). New skill `sdd-idea` (`/sdd-idea`: add, list, prio, move, drop). Phase 3 starts from a new request or from an idea, which is converted in place into the change's parent task (`sdd-change-init` §B2).
+- New skill `sdd-sprint` (`/sdd-sprint`: status, open, close, report). Placement question at every new change: active sprint, or close it and open the next; closing carries every non-Done parent task and subtask to the new sprint and archives the old milestone. Sprint 1 is opened at CHG-001.
+- **Generated sprint docs** via `.claude/kit/scripts/sdd-sprints.mjs` (`sync [--event]`): `SPRINTS.md` (root: idea backlog + sprint index), `docs/sprints/S<N>.md` (stories/tasks tree + mermaid burndown, also for the running sprint, frozen when closed), `docs/sprints/S<N>.csv` (append-only snapshots on every state change; burndown unit = subtasks not Done).
+- Plan template metadata: `Sprint`, `Idea`, `Parent task`.
+### Changed
+- Backlog statuses: `Backlog → To Do → In Progress → In Review → Done` (`setup.mjs` writes `backlog/config.yml` `statuses:`, the only direct edit of `backlog/` allowed, the CLI refuses it).
+- `sdd-change-init` §A1b records idea and sprint decision; §B2 applies them and creates parent + subtasks (no milestone per change any more). `sdd-execute`, `sdd-closure`, `sdd-consolidate`: parent task status (`In Progress` at Phase 5, `Done` at consolidation), `[TL#R<n>]` on the parent, burndown snapshot on every subtask Done.
+- Resume filters by label `chg-NNN`. ROADMAP column `Milestone` → `Sprint`.
+- CLAUDE.md §5: idea capture and sprint operations stay uncommitted until the next `feat` commit and do not count as a dirty tree at `sdd-change-init` §A. §8: generated sprint docs exempt from the reading-time line.
+### Migration
+- Projects with one milestone per change: existing milestones are not converted automatically; open `Sprint 1` with `/sdd-sprint open` and create new changes under it. Old `CHG-*` milestones can stay or be archived by hand.
+
 ## v2.1.0 — 2026-12-13
 ### Added
 - Phase model renumbered **1–8**: 1 Kit setup · 2 Bootstrap · 3 Change interview · 4 Plan · 5 Execute · 6 Verify · 7 Closure (7b Rework) · 8 Consolidate. Manual command per phase documented in the README.

@@ -8,6 +8,7 @@ description: SDD Phase 3. Structured interview of the tech lead (functional, tec
 ## Preconditions
 - Plan mode on (read-only), Profile `SET`. Intake first: up to 3 `sdd-explorer` in parallel on distinct areas (context map; on greenfield it may be empty).
 - Branch and drafts do **not** exist yet: they are created at close (§4–§5).
+- **Idea pick**: if `backlog task list --plain -s Backlog` is not empty, first ask with `AskUserQuestion`: `New request` · one option per idea (up to 3 by ordinal, `Other` = a different TASK-ID) · `Park the request as an idea` (skill `sdd-idea`, interview does not start). A picked idea feeds the interview as the request and is converted into the change's parent task at `sdd-change-init` §B2 (its ID is recorded at §A1b).
 - If `CLAUDE.md §2 status: UNSET`, run the Setup section of the `sdd-bootstrap` skill **first**.
 
 ## Protocol

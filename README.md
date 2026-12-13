@@ -5,13 +5,13 @@
 ### Spec-Driven Development for Claude Code
 **You decide. Claude drafts, builds and verifies. Every approval is a real `.md` file opened in your editor.**
 
-[![Kit](https://img.shields.io/badge/SDD%20kit-v2.1.0-8A2BE2)](.claude/kit/KIT_CHANGELOG.md)
+[![Kit](https://img.shields.io/badge/SDD%20kit-v2.2.0-8A2BE2)](.claude/kit/KIT_CHANGELOG.md)
 [![Claude Code](https://img.shields.io/badge/Claude%20Code-agents%20%2B%20skills-D97757)](#-kit-structure)
 [![Backlog.md](https://img.shields.io/badge/tasks-Backlog.md-0A7EA4)](https://github.com/MrLesk/Backlog.md)
 [![Stack](https://img.shields.io/badge/stack-agnostic-555)](#-the-project-profile)
 [![Git](https://img.shields.io/badge/git-never%20merges%20for%20you-2EA043)](#-rules-of-the-game)
 
-[Pipeline](#-the-pipeline) · [Quick start](#-quick-start) · [Full cycle](#-a-full-cycle-from-virgin-project-to-closed-change) · [Manual commands](#-the-same-cycle-with-manual-commands) · [Install](#-install-the-kit-on-a-new-project) · [Upgrade](#-upgrade-the-kit-in-a-project) · [Maintain the kit](#-maintain-the-kit-in-this-repository) · [FAQ](#-faq)
+[Pipeline](#-the-pipeline) · [Sprints & ideas](#-sprints-ideas-and-burndown) · [Quick start](#-quick-start) · [Full cycle](#-a-full-cycle-from-virgin-project-to-closed-change) · [Manual commands](#-the-same-cycle-with-manual-commands) · [Install](#-install-the-kit-on-a-new-project) · [Upgrade](#-upgrade-the-kit-in-a-project) · [Maintain the kit](#-maintain-the-kit-in-this-repository) · [FAQ](#-faq)
 
 🌐 **English** · [Italiano](README.it.md)
 
@@ -30,6 +30,7 @@ A **kit** you drop into any repository. It turns Claude Code into a disciplined 
 | **Independent QA** | the agent that writes the code never verifies it (`sdd-developer` ≠ `sdd-verifier`) |
 | **Reviewable work** | tasks capped at ~400 LOC / ~10 files / 1 concern; plan ≤ ~2 pages; closure review ≤ ~2 pages |
 | **Full traceability** | spec, ADR, plan, changelog per change + every dev ⇄ verifier iteration on Backlog.md |
+| **Agile planning** | idea backlog → changes (user stories) → tasks (subtasks), grouped in sprints with an automatic burndown, all on Backlog.md |
 | **Stack-agnostic** | no built-in style: architecture and test strategy live in the Project Profile **you** define |
 
 ---
@@ -45,6 +46,10 @@ flowchart TD
     P2["② Bootstrap (first change only)<br/>/sdd-bootstrap<br/>interview F → T → A"]:::tl
     P3["③ Change interview<br/>/sdd-interview<br/>interview F → T → A + design draft"]:::tl
   end
+  IDEAS["💡 Idea backlog<br/>/sdd-idea · status Backlog"]:::tl
+  SPR[("🏁 Sprint N · /sdd-sprint<br/>change = parent task<br/>tasks = subtasks<br/>SPRINTS.md · burndown")]:::ai
+  IDEAS -.->|"pick an idea"| P3
+  P3 -.->|"park the request"| IDEAS
   P2 -->|"ExitPlanMode · branch opened · files written"| A2
   P3 -->|"ExitPlanMode · branch opened · files written"| A3
   A2["📄 plan.md + change-spec.md<br/>opened in editor"]:::file -->|"you approve / edit"| P4
@@ -59,6 +64,8 @@ flowchart TD
     A7["📄 closure-report.md<br/>opened in editor"]:::file
     P8["⑧ Consolidate<br/>/sdd-consolidate"]:::ai
     P4 --> A4 -->|"you approve"| P5
+    A4 -.->|"sprint: active, or close + open next"| SPR
+    P6 -.->|"subtask Done → burndown snapshot"| SPR
     P5 --> P6
     P6 -->|"FAIL → fix"| P5
     P6 -->|"global PASS"| P7 --> A7
@@ -75,14 +82,87 @@ flowchart TD
 |---|-------|-----|-----------------------|----------------|--------------------|
 | 1 | Kit setup / upgrade | 🤖 | `Run @SETUP_PROMPT.md` | same | — |
 | 2 | Bootstrap *(first change only)* | 👤 | *"Set up the project: …"* in plan mode | `/sdd-bootstrap` | `plan.md` (recap F/A/T, Profile, scaffolding design) |
-| 3 | Change interview | 👤 | *"Add feature X"* in plan mode | `/sdd-interview` | `plan.md` (recap F/A/T, decisions, design) + `change-spec.md` |
+| 3 | Change interview | 👤 | *"Add feature X"* (or pick an idea) in plan mode | `/sdd-interview` | `plan.md` (recap F/A/T, decisions, design) + `change-spec.md` |
 | 4 | Plan | 👤 | *"Proceed with the plan"* | `/sdd-plan-proposal` | `plan.md` complete + ADR drafts |
 | 5 | Execute | 🤖 | *"Execute the plan"* | `/sdd-execute` | — |
 | 6 | Verify | 🤖 | (inside Execute) | inside `/sdd-execute` | `changelog.md` (informational) |
 | 7 | Closure review | 👤 | *"Present the closure review"* | `/sdd-closure` | `closure-report.md` |
 | 7b | Rework *(if you ask for changes)* | 🤖 | describe the changes | `/sdd-execute` (rework) → `/sdd-closure` | updated `closure-report.md` |
 | 8 | Consolidate | 🤖 | *"Consolidate"* after approval | `/sdd-consolidate` | — |
+| — | Idea capture *(any time)* | 👤 | *"Add idea: …"* | `/sdd-idea` | `SPRINTS.md` (Backlog table) |
+| — | Sprint open / close *(any time)* | 👤 | *"Close the sprint"* | `/sdd-sprint close` | `SPRINTS.md`, `docs/sprints/S<N>.md` |
 | — | Merge | 👤 | — | `git merge --no-ff feature/CHG-NNN-<slug>` | — |
+
+---
+
+## 🏁 Sprints, ideas and burndown
+Everything lives on Backlog.md, with its native entities only: **milestone = sprint · parent task = change (user story) · subtask = task**. Ideas are tasks in the `Backlog` status.
+
+```mermaid
+flowchart LR
+  I["💡 Idea<br/>task · status Backlog<br/>no milestone"] -->|"interview + plan approved<br/>converted in place"| C
+  subgraph S["🏁 Milestone: Sprint N"]
+    C["📘 Parent task = change<br/>CHG-NNN · title"] --> T1["🔹 subtask = task<br/>CHG-NNN · Scaffold"]
+    C --> T2["🔹 subtask = task<br/>CHG-NNN · Feature"]
+    C --> T3["🔹 subtask<br/>CHG-NNN · Verification & closure"]
+  end
+  S -->|"/sdd-sprint close<br/>not Done → next sprint"| S2["🏁 Sprint N+1"]
+```
+
+**Task status** (Backlog.md columns):
+```mermaid
+stateDiagram-v2
+  [*] --> Backlog: /sdd-idea
+  Backlog --> ToDo: plan approved (idea → change)
+  ToDo --> InProgress: developer starts
+  InProgress --> InReview: developer done
+  InReview --> Done: verifier PASS
+  InReview --> InProgress: FAIL or rework
+  Done --> [*]
+  state "To Do" as ToDo
+  state "In Progress" as InProgress
+  state "In Review" as InReview
+```
+The parent task is `In Progress` from Phase 5 and `Done` at consolidation; subtasks follow the diagram.
+
+| You want to… | Do |
+|--------------|----|
+| park an idea | `/sdd-idea <text>` · or *"not now, park it"* at the start of a change interview |
+| keep the idea list tidy | `/sdd-idea list` · `prio TASK-N High` · `move TASK-N 500` · `drop TASK-N` (archived, reversible) |
+| start a change from an idea | start the change interview (`/sdd-interview`): Claude lists the ideas and you pick one |
+| place a change in a sprint | asked at every new change: **active sprint** · or **close it and open the next** |
+| see state and burndown | `SPRINTS.md` (root) · `docs/sprints/S<N>.md` · `backlog board` |
+| close a sprint by hand | `/sdd-sprint close` |
+
+**Rules**
+- **Sprint 1** is opened with the bootstrap (CHG-001); the end date is asked, optional.
+- **Closing a sprint** carries every parent task and subtask that is not `Done` to the new sprint automatically; `Done` ones stay in the closed sprint, which is archived and frozen.
+- **Burndown unit** = subtasks not `Done`, per sprint, also for the running one. Backlog.md stores no completion date, so a snapshot row is appended to `docs/sprints/S<N>.csv` at every state change (subtask Done, scope added, carry-over).
+- Idea capture and sprint operations stay **uncommitted** until the next change's first `feat` commit (no commit on `main`).
+- `SPRINTS.md` and `docs/sprints/*` are **generated** by `.claude/kit/scripts/sdd-sprints.mjs`: never edit them by hand.
+
+`SPRINTS.md` (excerpt, illustrative):
+```markdown
+## Backlog (ideas, not yet changes)
+| Task   | Idea                  | Priority | Labels |
+|--------|-----------------------|----------|--------|
+| TASK-9 | Export bookings (CSV) | High     | idea   |
+
+## Sprints
+| Sprint                         | State  | Start      | End        | Stories done/total | Tasks done/total |
+|--------------------------------|--------|------------|------------|--------------------|------------------|
+| [Sprint 2](docs/sprints/S2.md) | Active | 2026-12-21 | 2027-01-03 | 0/1                | 1/4              |
+| [Sprint 1](docs/sprints/S1.md) | Closed | 2026-12-07 | 2026-12-20 | 1/1                | 5/5              |
+```
+Burndown in `docs/sprints/S2.md` (GitHub and recent VS Code previews render it; a snapshot table is the fallback):
+```mermaid
+xychart-beta
+  title "Sprint 2 burndown · remaining subtasks"
+  x-axis ["12-21", "12-22", "12-23", "12-24", "12-25", "12-26", "12-27"]
+  y-axis "subtasks" 0 --> 4
+  line [4, 3.33, 2.67, 2, 1.33, 0.67, 0]
+  line [4, 4, 3]
+```
 
 ---
 
@@ -134,8 +214,9 @@ When the interview is closed, Claude:
 ### Step 3 · Change interview (every later change)
 Plan mode on, Profile `SET`.
 ```text
-You:    Add room availability search.
+You:    Add room availability search.        (or: pick an idea from the Backlog — Claude lists them first)
 Claude: (sdd-interview) intake with sdd-explorer, then interview F → T → A, each answer confirmed, nothing assumed.
+        Sprint: place in Sprint 1 (active) · or close it and open Sprint 2 (unfinished work is carried over).
         At close: design draft → branch feature/CHG-002-availability-search → plan.md + change-spec.md opened.
 You:    Approve   (or: "rename Slot to TimeSlot" → file updated and re-opened)
 ```
@@ -155,14 +236,14 @@ Claude: (sdd-plan-proposal) may ask a few questions on task definition (flags, r
         ADR drafts · tasks in parallel waves (≤ ~400 LOC, ≤ ~10 files, 1 concern each) · risks · out of scope
         → plan.md and ADR drafts opened in the editor
 You:    Approve.
-Claude: plan → Approved · milestone "CHG-002 …" and Backlog.md tasks created · ROADMAP updated
+Claude: plan → Approved · parent task "CHG-002 · …" in Sprint 1 (the idea, if any, converted in place) + one subtask per plan task · ROADMAP updated
 ```
 
 ### Steps 5–6 · Execute and verify
 ```text
 You:    Execute the plan.
 Claude: (sdd-execute) wave 1: one sdd-developer per task, disjoint files, in parallel
-        each task → sdd-verifier (separate agent): PASS → Done · FAIL → fix and re-verify (max 3, then it asks you)
+        each task → sdd-verifier (separate agent): PASS → Done (+ burndown snapshot) · FAIL → fix and re-verify (max 3, then it asks you)
         all tasks Done → GLOBAL verification (build, lint, full tests, AC → test matrix, diff vs change set)
         commit  feat(CHG-002): availability search     · changelog.md opened for information
 ```
@@ -179,7 +260,7 @@ Your choices: **Approve** · **Request changes** (→ rework on the same branch,
 ### Step 8 · Consolidate and merge
 ```text
 You:    Consolidate.
-Claude: (sdd-consolidate) spec, ADRs, changelog → docs/ · ROADMAP · README · commit docs(CHG-002): consolidate
+Claude: (sdd-consolidate) spec, ADRs, changelog → docs/ · ROADMAP · README · parent task Done · burndown · commit docs(CHG-002): consolidate
 You:    git switch main && git merge --no-ff feature/CHG-002-availability-search     # Claude never merges
 ```
 
@@ -192,9 +273,9 @@ Skills are typed as `/name`; agents are requested in natural language. Move on o
 |------|----------|------|--------------|------------------|
 | 1 | `Run @SETUP_PROMPT.md` | — | install or upgrade the kit | commit on `main` |
 | 2 | enable plan mode → `/sdd-bootstrap` | plan mode | intake + setup interview F → T → A; at close: `ExitPlanMode`, branch `feature/CHG-001-project-setup`, drafts | `plan.md` (Profile, recap, scaffolding design), `change-spec.md` |
-| 3 | enable plan mode → `/sdd-interview` | plan mode | intake + change interview F → T → A + design draft; at close: `ExitPlanMode`, branch `feature/CHG-NNN-<slug>`, drafts | `plan.md`, `change-spec.md` |
+| 3 | enable plan mode → `/sdd-interview` | plan mode | idea pick, intake + change interview F → T → A + design draft, sprint placement; at close: `ExitPlanMode`, branch `feature/CHG-NNN-<slug>`, drafts | `plan.md`, `change-spec.md` |
 | 4 | `/sdd-plan-proposal` | branch | questions (opt.), tasks, ADR drafts; on approval `/sdd-change-init` §B runs | `plan.md`, `adr/ADR-*.md` |
-| 4b | `/sdd-change-init` | branch | only if you need to run it by hand: plan `Approved`, milestone, tasks, ROADMAP | `backlog board` |
+| 4b | `/sdd-change-init` | branch | only if you need to run it by hand: plan `Approved`, sprint applied, parent task + subtasks, ROADMAP | `backlog board`, `SPRINTS.md` |
 | 5 | `/sdd-execute` | branch | waves of `sdd-developer`; each task goes to `sdd-verifier` | code, tests |
 | 6 | *(inside `/sdd-execute`)* · by hand: *"use sdd-verifier on TASK-3"* | branch | per-task PASS/FAIL, then GLOBAL verification, commit `feat(CHG-NNN)` | `changelog.md` |
 | 7 | `/sdd-closure` | branch | closure review file + approval question | `closure-report.md` |
@@ -208,13 +289,15 @@ You never type `ExitPlanMode`, the branch creation, or the approvals: the skills
 
 | Command | What it does |
 |---------|--------------|
-| `backlog task list --plain -m "CHG-NNN <title>"` | state of the change's tasks |
+| `/sdd-idea <text>` · `list` · `prio` · `move` · `drop` | idea backlog (status `Backlog`) |
+| `/sdd-sprint` · `open` · `close` · `report` | sprint status, open, close with carry-over, regenerate burndown docs |
+| `backlog task list --plain -l chg-NNN` | state of the change's parent task and subtasks |
 | `backlog board` · `backlog browser` | visual progress |
 | `/backlog-md` | task tracking conventions |
 | `/sdd-kit-evolve` | change the pipeline itself |
 | `/sdd-setup-prompt` · `--check` | regenerate / verify `SETUP_PROMPT.md` |
 
-> **Resume**: on a `feature/CHG-*` branch Claude reads `plan.md` (`Draft` → back to the interview/approval, `Approved` → execution) and the task list, and continues from where you left.
+> **Resume**: on a `feature/CHG-*` branch Claude reads `plan.md` (`Draft` → back to the interview/approval, `Approved` → execution) and the change's parent task and subtasks, and continues from where you left.
 
 ---
 
@@ -242,7 +325,7 @@ Existing project (brownfield)? Same steps: the bootstrap interview then starts f
 ---
 
 ## 🔄 Upgrade the kit in a project
-Use it when a new `SETUP_PROMPT.md` exists (e.g. v2.0.0 → v2.1.0). Your **Profile (§2)** and **Overrides (§9)** are preserved.
+Use it when a new `SETUP_PROMPT.md` exists (e.g. v2.1.0 → v2.2.0). Your **Profile (§2)** and **Overrides (§9)** are preserved.
 
 ```bash
 git status                                                   # working tree must be clean
@@ -255,14 +338,14 @@ Run @SETUP_PROMPT.md
 | Step | Action |
 |------|--------|
 | Mode | installed version < bundle version → **upgrade** (equal or higher: stops and reports) |
-| Branch | `kit/upgrade-v2.1.0` from `main`, never on `main` |
+| Branch | `kit/upgrade-v2.2.0` from `main`, never on `main` |
 | Write | overwrites every kit file; **preserves** the `SDD:PROFILE` and `SDD:OVERRIDES` blocks of `CLAUDE.md` |
 | Migration | applies the `### Migration` sections of `KIT_CHANGELOG.md` to your Profile; an unmappable value is asked, never guessed |
 | Removed files | lists kit files no longer in the bundle and asks before deleting; never touches non-kit skills and agents |
-| Verify · Commit | `--check` exit 0 → `chore(kit): upgrade to v2.1.0` on the branch |
+| Verify · Commit | `--check` exit 0 → `chore(kit): upgrade to v2.2.0` on the branch |
 | Report | table of A/M/D files, version from → to, changelog excerpt |
 
-Then **you** merge: `git switch main && git merge kit/upgrade-v2.1.0`. Mid-change upgrade? Do it on the change's branch: new rules apply from the next phase.
+Then **you** merge: `git switch main && git merge kit/upgrade-v2.2.0`. Mid-change upgrade? Do it on the change's branch: new rules apply from the next phase.
 
 ---
 
@@ -287,12 +370,12 @@ For a kit evolution Claude shows a delta table (`file · section · op · abstra
 ```bash
 git switch main && git switch -c kit/<slug>                 # or stay on the active change branch
 # 1. edit CLAUDE.md §0–§8,§10 / .claude/skills / .claude/agents / .claude/kit/templates
-echo "2.2.0" > .claude/kit/VERSION                          # 2. bump
-# 3. add "## v2.2.0 — YYYY-MM-DD" on top of .claude/kit/KIT_CHANGELOG.md (Added / Changed / Removed / Migration)
+echo "2.3.0" > .claude/kit/VERSION                          # 2. bump
+# 3. add "## v2.3.0 — YYYY-MM-DD" on top of .claude/kit/KIT_CHANGELOG.md (Added / Changed / Removed / Migration)
 node .claude/kit/build-setup-prompt.mjs                     # 4. regenerate SETUP_PROMPT.md (validates skill/agent references)
 node .claude/kit/build-setup-prompt.mjs --check             # 5. must exit 0
 # 6. update SETUP_PROMPT.it.md and README.it.md by hand (Italian kit is maintained separately)
-git add -A && git commit -m "chore(kit): v2.2.0 <summary>"  # 7. one commit, then you merge
+git add -A && git commit -m "chore(kit): v2.3.0 <summary>"  # 7. one commit, then you merge
 ```
 Distribute: copy the new `SETUP_PROMPT.md` into each project and run the [upgrade](#-upgrade-the-kit-in-a-project).
 
@@ -347,6 +430,8 @@ Technical      · build ✓ lint ✓ test 24/24 · coverage 87%
 ```
 You choose **Approve** → consolidate → you merge. The next request ("add room availability search") starts `CHG-002` with the same flow, minus the bootstrap: the Profile is now `SET`.
 
+**Sprints in the same example**: the bootstrap opened `Sprint 1` (end date asked) and created the parent task `CHG-001 · Project setup` with its subtasks. Before CHG-002 you typed `/sdd-idea Export bookings as CSV` (TASK-9, status `Backlog`). At the CHG-002 interview Claude asks *"Place in Sprint 1 (active) · Close Sprint 1 and open Sprint 2"*; if you close it, unfinished subtasks move to Sprint 2 and `SPRINTS.md` lists Sprint 1 as *Closed* with its frozen burndown.
+
 ---
 
 ## 🧱 The Project Profile
@@ -365,6 +450,8 @@ The kit prescribes no architecture, modeling approach or test order. Your bootst
 | **Reading time** | `⏱ Reading time: ~N min` on line 2 of every `.md` opened in the editor (`ceil(words / 200)`), recomputed at every revision |
 | **Format** | every proposal is organised **Functional · Architectural · Technical**, followed by a table `file / class / method · full signature · abstract` |
 | **IDs** | `CHG-NNN` · `FR-<CHG>-<n>` · `NFR-<CHG>-<n>` · `AC-<n>` · `ADR-NNNN` (`Proposed → Accepted → Superseded`) |
+| **Backlog** | milestone `Sprint N` = sprint · parent task `CHG-NNN` = change · subtask = task (with its own `-m`) · idea = status `Backlog` · statuses `Backlog → To Do → In Progress → In Review → Done` |
+| **Sprint docs** | `SPRINTS.md`, `docs/sprints/S<N>.{md,csv}` are generated, never hand-edited; idea/sprint operations stay uncommitted until the next `feat` commit |
 
 ---
 
@@ -374,13 +461,16 @@ CLAUDE.md                      # rules, state machine, Project Profile, override
 SETUP_PROMPT.md                # self-contained bundle to install/upgrade the kit (EN)
 SETUP_PROMPT.it.md             # same bundle, Italian kit
 README.md · README.it.md       # this file, in English and Italian
+SPRINTS.md                     # (generated in your project) idea backlog + sprint index
 .claude/
   agents/   sdd-explorer · sdd-architect · sdd-developer · sdd-verifier · sdd-doc-keeper
   skills/   sdd-bootstrap · sdd-interview · sdd-design-review (internal) · sdd-plan-proposal · sdd-change-init
-            sdd-execute · sdd-closure · sdd-consolidate · backlog-md · sdd-kit-evolve · sdd-setup-prompt
+            sdd-execute · sdd-closure · sdd-consolidate · sdd-idea · sdd-sprint · backlog-md · sdd-kit-evolve · sdd-setup-prompt
   kit/      VERSION · KIT_CHANGELOG.md · setup.mjs · build-setup-prompt.mjs
+            scripts/sdd-sprints.mjs      # generates SPRINTS.md and docs/sprints/
             templates/{change,project,report}
 docs/changes/CHG-NNN-<slug>/   # plan.md · change-spec.md · adr/ · changelog.md · closure-report.md
+docs/sprints/                  # S<N>.md (stories, tasks, burndown) · S<N>.csv (snapshots), generated
 ```
 
 **Skills ↔ agents** (a skill is a procedure, an agent is a worker with limited tools):
@@ -394,6 +484,7 @@ flowchart LR
     s5[sdd-execute]
     s6[sdd-closure]
     s7[sdd-consolidate]
+    s8[sdd-idea · sdd-sprint]
   end
   subgraph Agents
     a1[sdd-explorer<br/>read-only]
@@ -410,6 +501,8 @@ flowchart LR
   s5 --> a3
   s5 --> a4
   s7 --> a5
+  s8 --> sc[sdd-sprints.mjs<br/>generates SPRINTS.md · burndown]
+  s5 -.-> sc
 ```
 
 ---
@@ -438,6 +531,16 @@ Drafts are uncommitted: discard the branch and `docs/changes/CHG-NNN-*`. After t
 <details><summary><b>Can I change a rule for just my project?</b></summary>
 
 Yes: say *"from now on …"* — it is recorded in `CLAUDE.md` §9 and survives upgrades. See [Maintain the kit](#-maintain-the-kit-in-this-repository) for the scopes.
+</details>
+
+<details><summary><b>A change spans two sprints.</b></summary>
+
+When you close a sprint, the parent task and its unfinished subtasks move to the next one; subtasks already `Done` stay in the closed sprint, so each sprint's burndown stays truthful. Close the sprint from the change's branch if a change is in flight (Backlog.md only reads the current working copy).
+</details>
+
+<details><summary><b>Why is `SPRINTS.md` not committed when I add an idea?</b></summary>
+
+The kit never commits on `main`. Idea and sprint updates stay in the working tree and are included in the next change's first `feat(CHG-NNN)` commit.
 </details>
 
 <details><summary><b>Upgrade says "equal or higher, stopped".</b></summary>
