@@ -1,10 +1,10 @@
 # 🗺️ Roadmap
 
-**Progress:** 0/0 changes approved · Active change: —
+**Progress:** 0/0 user stories approved · Active user story: —
 
-| CHG | Title | Status | Branch | Sprint | Docs |
+| US | Title | Status | Branch | Sprint | Docs |
 |-----|-------|--------|--------|--------|------|
 
-<!-- Row: | CHG-001 | Project setup | 🔵 In progress | `feature/CHG-001-project-setup` | Sprint 1 | [docs](changes/CHG-001-project-setup/) | -->
+<!-- Row: | US-001 | Project setup | 🔵 In progress | `feature/US-001-project-setup` | Sprint 1 | [docs](userstories/US-001-project-setup/) | -->
 
 **Status legend:** 🟡 Planned · 🔵 In progress · 🟣 Awaiting approval · ✅ Approved · merge pending · 🟢 Merged · ⏸ On hold · ❌ Dropped

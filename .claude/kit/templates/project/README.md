@@ -49,7 +49,7 @@ flowchart LR
 ```
 
 ## 🔁 Development workflow
-Spec-driven: every change follows **plan → interview → plan approval → feature branch → dev ⇄ verify → closure report → consolidate**.
+Spec-driven: every user story follows **plan → interview → plan approval → feature branch → dev ⇄ verify → closure report → consolidate**.
 | Artifact | Where |
 |----------|-------|
 | Functional spec | [docs/FUNCTIONAL_SPEC.md](docs/FUNCTIONAL_SPEC.md) |
@@ -59,7 +59,7 @@ Spec-driven: every change follows **plan → interview → plan approval → fea
 | Task board | `backlog board` · `backlog browser` |
 
 ## 🤝 Contributing
-Branch `feature/CHG-NNN-<slug>` · [Conventional Commits](https://www.conventionalcommits.org/) · PR to `main` after change approval.
+Branch `feature/US-NNN-<slug>` · [Conventional Commits](https://www.conventionalcommits.org/) · PR to `main` after user story approval.
 
 ## 📄 License
 <SPDX> — see [LICENSE](LICENSE).

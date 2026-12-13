@@ -47,8 +47,8 @@ for (const [dst, src] of Object.entries(files)) {
   copyFileSync(join(tpl, src), d);
   log(`created ${dst}`);
 }
-const keep = join(root, 'docs/changes/.gitkeep');
-if (!existsSync(keep)) { mkdirSync(dirname(keep), { recursive: true }); writeFileSync(keep, ''); log('created docs/changes/'); }
+const keep = join(root, 'docs/userstories/.gitkeep');
+if (!existsSync(keep)) { mkdirSync(dirname(keep), { recursive: true }); writeFileSync(keep, ''); log('created docs/userstories/'); }
 
 // 4. .gitignore
 const gi = join(root, '.gitignore');

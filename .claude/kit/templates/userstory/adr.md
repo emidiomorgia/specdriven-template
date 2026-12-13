@@ -1,9 +1,9 @@
 # ADR-NNNN · <Decision title>
 ⏱ Reading time: ~N min  <!-- ceil(words/200), recompute at every revision -->
 
-| Status | Date | Change | Supersedes |
+| Status | Date | User story | Supersedes |
 |--------|------|--------|------------|
-| Proposed | YYYY-MM-DD | CHG-NNN | — |
+| Proposed | YYYY-MM-DD | US-NNN | — |
 
 ## Context
 - <forces at play, constraints; max 4 bullets>

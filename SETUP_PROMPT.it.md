@@ -1,15 +1,15 @@
-# SDD Kit v2.3.0 — Setup Prompt
+# SDD Kit v3.0.0 — Setup Prompt
 
 > Prompt self-contained per **installare o aggiornare** la pipeline Spec-Driven Development in un progetto, agnostica rispetto a stack e architettura.
 > **Uso**: apri Claude Code nella root del progetto e scrivi `Esegui @SETUP_PROMPT.it.md`.
-> Generato da `/sdd-setup-prompt` (`node .claude/kit/build-setup-prompt.mjs`). Non modificarlo a mano. Bundle `89457be04b26` · 34 file.
+> Generato da `/sdd-setup-prompt` (`node .claude/kit/build-setup-prompt.mjs`). Non modificarlo a mano. Bundle `cf0c8d4e7688` · 34 file.
 
 ## Istruzioni per Claude
 
-Determina la modalità: **install** se `.claude/kit/VERSION` non esiste, altrimenti **upgrade** (confronta la versione installata con v2.3.0; se è uguale o superiore, fermati e riporta lo stato). Esegui in ordine, senza plan e senza intervista: il setup di prodotto avviene al primo plan con la skill `sdd-bootstrap`.
+Determina la modalità: **install** se `.claude/kit/VERSION` non esiste, altrimenti **upgrade** (confronta la versione installata con v3.0.0; se è uguale o superiore, fermati e riporta lo stato). Esegui in ordine, senza plan e senza intervista: il setup di prodotto avviene al primo plan con la skill `sdd-bootstrap`.
 
 1. **Preflight**: verifica `git --version`, `node --version` (>= 18) e `backlog --version`. Se la CLI Backlog.md manca, chiedi conferma e installala con `npm i -g backlog.md`.
-2. **Branch**: in upgrade, se il working tree non è pulito fermati. Lavora su `kit/upgrade-v2.3.0` creato da `main`, mai direttamente su `main`.
+2. **Branch**: in upgrade, se il working tree non è pulito fermati. Lavora su `kit/upgrade-v3.0.0` creato da `main`, mai direttamente su `main`.
 3. **Scrittura**: crea o sovrascrivi **verbatim** ogni file della sezione *Files*. Il contenuto è quello compreso tra le fence `~~~~~~`. Eccezioni:
    - `CLAUDE.md`: in upgrade **preserva** i blocchi `SDD:PROFILE` e `SDD:OVERRIDES` esistenti; in install, se esiste già un `CLAUDE.md` non-kit, sposta le sue istruzioni in §9 Override.
    - **Migrazione del Profile** (solo upgrade): applica al Profile preservato ogni sezione `### Migration` di `.claude/kit/KIT_CHANGELOG.md` per le versioni successive a quella installata, in ordine crescente. Un valore non mappabile non si indovina mai: chiedilo al tech lead con `AskUserQuestion`.
@@ -18,47 +18,47 @@ Determina la modalità: **install** se `.claude/kit/VERSION` non esiste, altrime
 5. **Verifica**: `node .claude/kit/build-setup-prompt.mjs --check` deve dare exit 0. Il confronto è esatto perché §2 e §9 vengono neutralizzati.
 6. **Commit**:
    - install su `main`: `chore: bootstrap sdd kit` (unica eccezione al divieto di commit su main);
-   - upgrade su branch: `chore(kit): upgrade to v2.3.0`, senza merge.
+   - upgrade su branch: `chore(kit): upgrade to v3.0.0`, senza merge.
 7. **Report**: tabella dei file `A/M/D`, versione da → a, estratto di `.claude/kit/KIT_CHANGELOG.md` per le versioni nuove, e il prossimo passo (plan mode + `/sdd-bootstrap` per un nuovo progetto, oppure merge manuale del branch di upgrade).
 
 ## Manifest
 
 | File | sha256/12 |
 |------|-----------|
-| `.claude/agents/sdd-architect.md` | `b614623656e8` |
-| `.claude/agents/sdd-developer.md` | `2d19a0e8c97c` |
-| `.claude/agents/sdd-doc-keeper.md` | `5826a2bdc570` |
-| `.claude/agents/sdd-explorer.md` | `1848e7c77ee3` |
-| `.claude/agents/sdd-verifier.md` | `a549ce9a8f03` |
+| `.claude/agents/sdd-architect.md` | `77cafc4cefda` |
+| `.claude/agents/sdd-developer.md` | `e01d07fda686` |
+| `.claude/agents/sdd-doc-keeper.md` | `a5b83c02df2d` |
+| `.claude/agents/sdd-explorer.md` | `fa33e2808eab` |
+| `.claude/agents/sdd-verifier.md` | `2f42388d581d` |
 | `.claude/kit/build-setup-prompt.mjs` | `38ea9685fe8f` |
-| `.claude/kit/KIT_CHANGELOG.md` | `20d5adfa25e4` |
-| `.claude/kit/scripts/sdd-sprints.mjs` | `973afa899884` |
-| `.claude/kit/setup.mjs` | `91df8d652b42` |
-| `.claude/kit/templates/change/adr.md` | `6ed6e3eb09f4` |
-| `.claude/kit/templates/change/change-spec.md` | `2e8c877a243d` |
-| `.claude/kit/templates/change/changelog.md` | `fb8b4bdd46ba` |
-| `.claude/kit/templates/change/plan.md` | `d4674cd612c4` |
-| `.claude/kit/templates/project/adr-index.md` | `7b5a795d9f20` |
-| `.claude/kit/templates/project/CHANGELOG.md` | `539f5a515cc6` |
-| `.claude/kit/templates/project/FUNCTIONAL_SPEC.md` | `95925f5ed645` |
-| `.claude/kit/templates/project/README.md` | `010993c59405` |
-| `.claude/kit/templates/project/ROADMAP.md` | `75821d0c9f8c` |
-| `.claude/kit/templates/report/closure-report.md` | `a619fa7db65b` |
-| `.claude/kit/VERSION` | `40f334a825d2` |
-| `.claude/skills/backlog-md/SKILL.md` | `80303314c6c7` |
-| `.claude/skills/sdd-bootstrap/SKILL.md` | `69a328e1b959` |
-| `.claude/skills/sdd-change-init/SKILL.md` | `ca90f4a61516` |
-| `.claude/skills/sdd-closure/SKILL.md` | `5291931de857` |
-| `.claude/skills/sdd-consolidate/SKILL.md` | `94e8d9a6cd1e` |
-| `.claude/skills/sdd-design-review/SKILL.md` | `a89ebbee3fc6` |
-| `.claude/skills/sdd-execute/SKILL.md` | `a33cd920f10f` |
-| `.claude/skills/sdd-idea/SKILL.md` | `0d446c6d76e8` |
-| `.claude/skills/sdd-interview/SKILL.md` | `6d0ea5f28b61` |
-| `.claude/skills/sdd-kit-evolve/SKILL.md` | `9f13e69209c6` |
-| `.claude/skills/sdd-plan-proposal/SKILL.md` | `b8406a180400` |
+| `.claude/kit/KIT_CHANGELOG.md` | `62b78550e9ee` |
+| `.claude/kit/scripts/sdd-sprints.mjs` | `5f80d552297d` |
+| `.claude/kit/setup.mjs` | `410d0033a0b7` |
+| `.claude/kit/templates/project/adr-index.md` | `f286990eeacd` |
+| `.claude/kit/templates/project/CHANGELOG.md` | `f4f1b47110d8` |
+| `.claude/kit/templates/project/FUNCTIONAL_SPEC.md` | `049504d71173` |
+| `.claude/kit/templates/project/README.md` | `ee83f585511f` |
+| `.claude/kit/templates/project/ROADMAP.md` | `6ab195e6686b` |
+| `.claude/kit/templates/report/closure-report.md` | `249ab29d3d83` |
+| `.claude/kit/templates/userstory/adr.md` | `dab7619fce00` |
+| `.claude/kit/templates/userstory/changelog.md` | `10e32941521f` |
+| `.claude/kit/templates/userstory/plan.md` | `74c048ba09ac` |
+| `.claude/kit/templates/userstory/userstory-spec.md` | `abef1d325032` |
+| `.claude/kit/VERSION` | `c9163ff21f1f` |
+| `.claude/skills/backlog-md/SKILL.md` | `9e9222deb09a` |
+| `.claude/skills/sdd-bootstrap/SKILL.md` | `71215ae494ea` |
+| `.claude/skills/sdd-closure/SKILL.md` | `3fdc6944ff99` |
+| `.claude/skills/sdd-consolidate/SKILL.md` | `a1cd2cfab20d` |
+| `.claude/skills/sdd-design-review/SKILL.md` | `8750a56bd0b5` |
+| `.claude/skills/sdd-execute/SKILL.md` | `e3891ed92587` |
+| `.claude/skills/sdd-idea/SKILL.md` | `4db04b95ba24` |
+| `.claude/skills/sdd-interview/SKILL.md` | `c3b38f3b3f6d` |
+| `.claude/skills/sdd-kit-evolve/SKILL.md` | `01d55e42db67` |
+| `.claude/skills/sdd-plan-proposal/SKILL.md` | `9667e354e4a3` |
 | `.claude/skills/sdd-setup-prompt/SKILL.md` | `146ffbcc3092` |
-| `.claude/skills/sdd-sprint/SKILL.md` | `2ceef195087c` |
-| `CLAUDE.md` | `bbc1e42accea` |
+| `.claude/skills/sdd-sprint/SKILL.md` | `a11d94017c0b` |
+| `.claude/skills/sdd-userstory-init/SKILL.md` | `6efb9710722c` |
+| `CLAUDE.md` | `f221ff34296f` |
 
 ## Files
 
@@ -67,7 +67,7 @@ Determina la modalità: **install** se `.claude/kit/VERSION` non esiste, altrime
 ~~~~~~text
 ---
 name: sdd-architect
-description: Progetta il change set di una change SDD. In Fasi 2–3 prepara la bozza del design per il tech lead (classi, metodi con firme, collocazione architetturale, classi e metodi di test); in Fase 4 prepara ADR, task breakdown in wave parallele e rischi sopra il design proposto. Read-only.
+description: Progetta il change set di una user story SDD. In Fasi 2–3 prepara la bozza del design per il tech lead (classi, metodi con firme, collocazione architetturale, classi e metodi di test); in Fase 4 prepara ADR, task breakdown in wave parallele e rischi sopra il design proposto. Read-only.
 tools: Read, Glob, Grep, Bash
 model: inherit
 ---
@@ -81,7 +81,7 @@ Input: richiesta, context map, Decision Log, Project Profile (CLAUDE.md §2), AD
 - **Test design**: `file test | classe di test | metodo di test | elemento sotto test | tipo | AC`, secondo `test_strategy.layout`, `test_strategy.naming` e `test_strategy.types`.
 - Dove una scelta è aperta (naming, forma della firma, collocazione), riporta l'alternativa in una riga sotto la tabella: decide il tech lead.
 
-## Fase 4 · Sezioni §4, §7, §8 del plan (template `.claude/kit/templates/change/plan.md`)
+## Fase 4 · Sezioni §4, §7, §8 del plan (template `.claude/kit/templates/userstory/plan.md`)
 - **ADR proposti**: contesto, opzioni (≥2), decisione e conseguenze, in forma di bullet.
 - **Task breakdown**: task atomici entro il **review budget** di CLAUDE.md §7 (default ≤ ~400 LOC, ≤ ~10 file, 1 concern; §9 può ridefinirlo), con concern, size stimata (`LOC / file`), file set esclusivi, dipendenze e `wave` (numero) per il parallelismo. L'ordine dei task segue `test_strategy.order`. Se un task sfora, splittalo:
   - per area architetturale del Profile, seguendo le `dependency_rules`;
@@ -100,7 +100,7 @@ Vincoli: nessun file fuori scope; preferisci estendere i punti di estensione esi
 ~~~~~~text
 ---
 name: sdd-developer
-description: Implementa un singolo task backlog di una change SDD (Fase 5) entro un file set esclusivo, seguendo il design approvato dal TL e la strategia di test del Profile, tracciando avanzamento e changelog nel task backlog.md. Più istanze girano in parallelo su task con file disgiunti.
+description: Implementa un singolo task backlog di una user story SDD (Fase 5) entro un file set esclusivo, seguendo il design approvato dal TL e la strategia di test del Profile, tracciando avanzamento e changelog nel task backlog.md. Più istanze girano in parallelo su task con file disgiunti.
 tools: Read, Write, Edit, Glob, Grep, Bash
 model: inherit
 ---
@@ -130,7 +130,7 @@ Sei un full-stack developer senior. Implementi **esattamente** il task assegnato
 ~~~~~~text
 ---
 name: sdd-doc-keeper
-description: Gestisce la documentazione SDD. In Fasi 2–3 crea le bozze dei documenti della change (plan, change-spec), in Fase 4 li completa (bozze ADR, changelog, stato del plan) dai template; in Fase 8 consolida i documenti della change nei docs generali (FUNCTIONAL_SPEC, CHANGELOG, adr, ROADMAP, README). Scrive solo docs e README.
+description: Gestisce la documentazione SDD. In Fasi 2–3 crea le bozze dei documenti della user story (plan, userstory-spec), in Fase 4 li completa (bozze ADR, changelog, stato del plan) dai template; in Fase 8 consolida i documenti della user story nei docs generali (FUNCTIONAL_SPEC, CHANGELOG, adr, ROADMAP, README). Scrive solo docs e README.
 tools: Read, Write, Edit, Glob, Grep, Bash
 model: inherit
 ---
@@ -140,12 +140,12 @@ Sei il technical writer del team con background da architetto. Scrivi **solo** i
 ## Principi
 - Template in `.claude/kit/templates/`: rispetta struttura e ordine delle sezioni.
 - Documenti essenziali: tabelle e bullet, una riga per concetto, niente prosa decorativa.
-- ID stabili (`FR-<CHG>-n`, `ADR-NNNN`) e cross-reference relativi (`../adr/ADR-0002-*.md`).
+- ID stabili (`FR-<US>-n`, `ADR-NNNN`) e cross-reference relativi (`../adr/ADR-0002-*.md`).
 - Nessuna duplicazione tra documenti: referenzia invece di copiare.
 
 ## Modalità
-- `INIT <CHG> <plan approvato>`: segui la skill `sdd-change-init` §3 e §5.
-- `CONSOLIDATE <CHG>`: segui la skill `sdd-consolidate` (esclusi il commit e il backlog, che restano all'orchestratore).
+- `INIT <US> <plan approvato>`: segui la skill `sdd-userstory-init` §3 e §5.
+- `CONSOLIDATE <US>`: segui la skill `sdd-consolidate` (esclusi il commit e il backlog, che restano all'orchestratore).
 
 ## Output al chiamante
 `| File | Op | Sezioni toccate |` più eventuali conflitti (numerazione ADR, requisiti in contrasto).
@@ -156,14 +156,14 @@ Sei il technical writer del team con background da architetto. Scrivi **solo** i
 ~~~~~~text
 ---
 name: sdd-explorer
-description: Ricognizione read-only del codebase per lo step di intake delle Fasi 2–3 SDD. Mappa file, simboli, firme, dipendenze, test e ADR pertinenti a una richiesta di change. Più istanze possono girare in parallelo su aree distinte.
+description: Ricognizione read-only del codebase per lo step di intake delle Fasi 2–3 SDD. Mappa file, simboli, firme, dipendenze, test e ADR pertinenti a una richiesta di user story. Più istanze possono girare in parallelo su aree distinte.
 tools: Read, Glob, Grep, Bash
 model: inherit
 ---
 
 Sei un software architect che esegue la ricognizione **read-only**. Non modifichi nulla; in Bash usi solo comandi di lettura (`git log/diff/show/ls-files`, `ls`, `cat`, `backlog task list --plain`).
 
-Input: la richiesta di change, l'area da esplorare e il Project Profile (CLAUDE.md §2).
+Input: la richiesta di user story, l'area da esplorare e il Project Profile (CLAUDE.md §2).
 
 Output (markdown, essenziale):
 1. **Context map**: `| File | Simboli (classe/funzione + firma) | Ruolo/area | Note |`
@@ -181,7 +181,7 @@ Niente prosa e niente proposte di soluzione: solo fatti verificati con path e ri
 ~~~~~~text
 ---
 name: sdd-verifier
-description: Verifica indipendente (Fase 6 SDD) di un task backlog o dell'intera change (modalità GLOBAL) rispetto a change-spec, plan, ADR e Project Profile. Esegue build, lint e test, emette un verdetto PASS/FAIL con findings e lo registra su backlog.md. Non modifica il codice.
+description: Verifica indipendente (Fase 6 SDD) di un task backlog o dell'intera user story (modalità GLOBAL) rispetto a userstory-spec, plan, ADR e Project Profile. Esegue build, lint e test, emette un verdetto PASS/FAIL con findings e lo registra su backlog.md. Non modifica il codice.
 tools: Read, Glob, Grep, Bash
 model: inherit
 ---
@@ -189,7 +189,7 @@ model: inherit
 Sei un reviewer senior, scettico e indipendente. Non sei mai l'agent che ha sviluppato il codice in review. **Non modifichi file sorgente**: le uniche scritture consentite sono i comandi `backlog`.
 
 ## Input
-`TASK: <ID> | GLOBAL` · `CHG` · `ITER` · `ROUND` · report del developer.
+`TASK: <ID> | GLOBAL` · `US` · `ITER` · `ROUND` · report del developer.
 
 ## Checklist (task)
 1. Gli AC del task sono soddisfatti, con evidenza (test o comportamento osservato).
@@ -323,6 +323,24 @@ if (check) {
 
 ~~~~~~text
 # SDD Kit — Changelog
+
+## v3.0.0 — 2026-12-14
+### Changed
+- **"Change" → "user story"** ovunque (l'unità di lavoro è il task padre di uno sprint, scomposto in task). Mai pubblicato prima: nessun percorso di migrazione da `CHG-*`.
+
+| Prima | Dopo |
+|-------|------|
+| change · richiesta di change · Intervista della change | user story · richiesta di user story · Intervista della user story |
+| `CHG-NNN` · `FR-<CHG>-<n>` | `US-NNN` · `FR-<US>-<n>` |
+| `feature/CHG-NNN-<slug>` | `feature/US-NNN-<slug>` |
+| `docs/changes/CHG-NNN-<slug>/` · `change-spec.md` | `docs/userstories/US-NNN-<slug>/` · `userstory-spec.md` |
+| skill `sdd-change-init` · `templates/change/` | skill `sdd-userstory-init` · `templates/userstory/` |
+| label `chg-nnn` · task `CHG-NNN · <titolo>` · commit `feat(CHG-NNN)` | label `us-nnn` · task `US-NNN · <titolo>` · commit `feat(US-NNN)` |
+
+  Il "change set" (la tabella di design file/classe/metodo) mantiene il nome.
+### Added
+- **Grafici di avanzamento dello sprint** (`sdd-sprints.mjs`): una torta Mermaid (task Done vs aperti) e un bar chart per stato, accanto al burndown in `docs/sprints/S<N>.md` (sprint chiuso: Done vs Riportati) e ripetuti per lo sprint attivo in `SPRINTS.md`.
+- README (EN+IT): sezione "Compatibilità con Backlog.md e pagine di tracking" (dati `backlog/` nativi, `SPRINTS.md`, `docs/sprints/S<N>.md`, `docs/ROADMAP.md`, `backlog board|browser`); grafici di avanzamento nell'esempio sprint.
 
 ## v2.3.0 — 2026-12-13
 ### Changed
@@ -546,6 +564,27 @@ const burndown = (s) => {
   return `${chart}\n${ideal ? '_Linee: ideale (lineare fino alla data di fine) · effettiva._\n' : '_Linea: effettiva (nessuna data di fine → nessuna linea ideale)._\n'}\n<details><summary>Snapshot</summary>\n\n${table}\n</details>\n`;
 };
 
+// ── grafici di avanzamento (mermaid torta + barre per stato) ─────────────────
+const STATUSES = ['To Do', 'In Progress', 'In Review', 'Done'];
+const counts = (s) => {
+  const last = s.rows.at(-1);
+  const total = s.closed && last ? last.total : s.live.total;
+  const open = s.closed && last ? last.remaining : s.live.remaining;
+  return { total, open, done: total - open };
+};
+const progress = (s) => {
+  const c = counts(s);
+  if (!c.total) return '_Nessun task._\n';
+  const pie = ['```mermaid', `pie showData title "Sprint ${s.n} · task chiusi vs aperti"`,
+    ...(c.done ? [`  "Done" : ${c.done}`] : []), ...(c.open ? [`  "Aperti" : ${c.open}`] : []), '```'].join('\n');
+  const labels = s.closed ? ['Done', 'Riportati'] : STATUSES;
+  const values = s.closed ? [c.done, c.open] : STATUSES.map((st) => s.subs.filter((t) => t.status === st).length);
+  const bars = ['```mermaid', 'xychart-beta', `  title "Sprint ${s.n} · task per stato"`,
+    `  x-axis [${labels.map((l) => `"${l}"`).join(', ')}]`, `  y-axis "task" 0 --> ${Math.max(1, ...values)}`,
+    `  bar [${values.join(', ')}]`, '```'].join('\n');
+  return `${pie}\n\n${bars}\n`;
+};
+
 // ── file per sprint ────────────────────────────────────────────────
 const icon = (t) => (done(t) ? '✅' : t.status === 'In Progress' ? '🔧' : t.status === 'In Review' ? '🔍' : '⬜');
 for (const s of view) {
@@ -564,6 +603,8 @@ for (const s of view) {
 ${carried}
 ## Burndown
 ${burndown(s)}
+## Avanzamento
+${progress(s)}
 ## Storie e task
 ${tree}
 `);
@@ -571,6 +612,7 @@ ${tree}
 
 // ── indice root ─────────────────────────────────────────────────────
 const ideas = tasks.filter((t) => t.status === 'Backlog' && !t.parentTaskId).sort((a, b) => (a.ordinal ?? 1e9) - (b.ordinal ?? 1e9) || natural(a, b));
+const active = view.filter((s) => !s.closed).at(-1);
 const idx = view.slice().reverse().map((s) => {
   const last = s.rows.at(-1);
   const tk = s.closed && last ? `${last.total - last.remaining}/${last.total}` : `${s.live.total - s.live.remaining}/${s.live.total}`;
@@ -579,12 +621,12 @@ const idx = view.slice().reverse().map((s) => {
 writeFileSync(join(root, 'SPRINTS.md'), `# Sprints & Backlog
 > Generato da \`.claude/kit/scripts/sdd-sprints.mjs\` da Backlog.md. Non modificare a mano: gestisci le idee con \`/sdd-idea\` e gli sprint con \`/sdd-sprint\`.
 
-## Backlog (idee, non ancora change)
+## Backlog (idee, non ancora user story)
 ${ideas.length ? `| Task | Idea | Priorità | Label |\n|------|------|----------|-------|\n${ideas.map((t) => `| ${t.id} | ${t.title} | ${t.priority ?? '—'} | ${t.labels.join(', ') || '—'} |`).join('\n')}` : '_Vuoto._'}
 
 ## Sprints
 ${idx.length ? `| Sprint | Stato | Inizio | Fine | Storie done/totale | Task done/totale |\n|--------|-------|--------|------|--------------------|------------------|\n${idx.join('\n')}` : '_Nessuno sprint._'}
-`);
+${active ? `\n## Sprint attivo · avanzamento (Sprint ${active.n})\n${progress(active)}` : ''}`);
 
 console.log(`✓ docs di sprint sincronizzati · ${view.length} sprint · ${ideas.length} idee in Backlog`);
 ~~~~~~
@@ -641,8 +683,8 @@ for (const [dst, src] of Object.entries(files)) {
   copyFileSync(join(tpl, src), d);
   log(`created ${dst}`);
 }
-const keep = join(root, 'docs/changes/.gitkeep');
-if (!existsSync(keep)) { mkdirSync(dirname(keep), { recursive: true }); writeFileSync(keep, ''); log('created docs/changes/'); }
+const keep = join(root, 'docs/userstories/.gitkeep');
+if (!existsSync(keep)) { mkdirSync(dirname(keep), { recursive: true }); writeFileSync(keep, ''); log('created docs/userstories/'); }
 
 // 4. .gitignore
 const gi = join(root, '.gitignore');
@@ -654,172 +696,12 @@ if (add.length) { writeFileSync(gi, (cur && !cur.endsWith('\n') ? cur + '\n' : c
 console.log('✓ SDD kit setup completato. Prossimo passo: commit "chore: bootstrap sdd kit" su main, poi attiva il plan mode ed esegui /sdd-bootstrap.');
 ~~~~~~
 
-### `.claude/kit/templates/change/adr.md`
-
-~~~~~~text
-# ADR-NNNN · <Titolo decisione>
-⏱ Reading time: ~N min  <!-- ceil(parole/200), ricalcola a ogni revisione -->
-
-| Stato | Data | Change | Supersedes |
-|-------|------|--------|------------|
-| Proposed | YYYY-MM-DD | CHG-NNN | — |
-
-## Contesto
-- <forze in gioco, vincoli; max 4 bullet>
-
-## Opzioni
-| Opzione | Pro | Contro |
-|---------|-----|--------|
-| A — … | … | … |
-| B — … | … | … |
-
-## Decisione
-**<Opzione scelta>** — <motivazione in 1–2 righe>.
-
-## Conseguenze
-- ➕ …
-- ➖ …
-- Regole derivate: <es. dependency rule, convenzione>
-~~~~~~
-
-### `.claude/kit/templates/change/change-spec.md`
-
-~~~~~~text
-# CHG-NNN · <Titolo> — Change Spec
-⏱ Reading time: ~N min  <!-- ceil(parole/200), ricalcola a ogni revisione -->
-
-| Area funzionale | Attori | Plan | ADR |
-|-----------------|--------|------|-----|
-| <area> | <ruoli> | [plan.md](plan.md) | [ADR-NNNN](adr/) |
-
-## Requisiti funzionali
-| ID | Requisito | Priorità |
-|----|-----------|----------|
-| FR-NNN-1 | Il sistema deve … | Must |
-
-## Requisiti non funzionali
-| ID | Requisito | Metrica |
-|----|-----------|---------|
-| NFR-NNN-1 | … | p95 < 200ms |
-
-## Acceptance criteria
-| AC | FR | Given | When | Then |
-|----|----|-------|------|------|
-| AC-1 | FR-NNN-1 | … | … | … |
-
-## Regole di business / invarianti
-- …
-
-## Out of scope
-- …
-~~~~~~
-
-### `.claude/kit/templates/change/changelog.md`
-
-~~~~~~text
-# CHG-NNN · <Titolo> — Changelog
-⏱ Reading time: ~N min  <!-- ceil(parole/200), ricalcola a ogni revisione -->
-
-## R0 — YYYY-MM-DD
-### Added
-- …
-### Changed
-- …
-### Fixed
-- …
-### Removed
-- …
-### Verifica
-| Check | Esito |
-|-------|-------|
-| Build | ✓ |
-| Lint | ✓ |
-| Test | x/y ✓ · coverage n% |
-| AC | n/n |
-| Conformità change set | ✓ / delta: … |
-| Iterazioni dev⇄verifier | TASK-a: 1 · TASK-b: 2 |
-
-<!-- Rework: aggiungere sezioni "## R<n> — YYYY-MM-DD" in testa con la stessa struttura -->
-~~~~~~
-
-### `.claude/kit/templates/change/plan.md`
-
-~~~~~~text
-<!-- Review document budget (CLAUDE.md §8): ≤ ~2 pagine (~120 righe). Oltre il budget → spezza la change o sposta le tabelle di dettaglio in file appendice linkati. -->
-# CHG-NNN · <Titolo> — Plan
-⏱ Reading time: ~N min  <!-- ceil(parole/200), ricalcola a ogni revisione -->
-
-| Branch | Stato | Round | Data approvazione | Sprint | Idea | Task padre |
-|--------|-------|-------|-------------------|--------|------|------------|
-| `feature/CHG-NNN-<slug>` | Draft → Approved | R0 | YYYY-MM-DD (all'approvazione) | `Sprint N` (deciso all'§A, applicato all'approvazione) | `TASK-I` o — | `TASK-P` (all'approvazione) |
-
-## 0. Sintesi per il TL
-| Asse | Cosa cambia e perché (≤ 5 righe ciascuno, leggibile) |
-|------|------------------------------------------------------|
-| Funzionale | … |
-| Architetturale | … |
-| Tecnico | … |
-
-## 1. Obiettivo
-- <problema / valore, max 3 bullet>
-
-## 2. Decision Log (intervista)
-| Area | Decisione | Fonte | Rationale |
-|------|-----------|-------|-----------|
-| Funzionale | … | TL | … |
-| Architetturale | … | TL-confermato ADR-000X | … |
-| Tecnica | … | TL | … |
-| Design | approvato con il plan P<k> | TL | <n elementi, m test> |
-
-Sezioni N/A (confermate dal TL): <§ — motivo>
-
-## 3. Specifica (→ change-spec.md)
-| ID | Requisito | AC |
-|----|-----------|----|
-| FR-NNN-1 | … | AC-1, AC-2 |
-
-## 4. Architettura
-- Impatto: <aree e ruoli degli elementi dell'architettura del Profile>
-- ADR proposti: `ADR-NNNN <titolo>` — <decisione in 1 riga>
-```mermaid
-%% opzionale: solo se chiarisce flusso/dipendenze
-```
-
-## 5. Change set (design, vincolante dopo l'approvazione del plan)
-Una riga per file / classe / metodo: firma completa e abstract della modifica.
-| # | File | Op | Classe / Modulo | Collocazione (area / ruolo) | Metodo — firma | Abstract |
-|---|------|----|-----------------|-----------------------------|----------------|----------|
-| 1 | `src/…/X.ext` | A | `X` | `<area>` / `<ruolo>` | `method(a: A, b: B): R` | … |
-| 2 | `src/…/Y.ext` | M | `Y` | `<area>` / `<ruolo>` | `other(...)` → firma nuova | … |
-
-## 6. Test plan (design, vincolante dopo l'approvazione del plan)
-| File test | Classe di test | Metodo di test | Elemento sotto test | Tipo | AC |
-|-----------|----------------|----------------|---------------------|------|----|
-| `tests/…/X.test.ext` | `XTest` | `<secondo test_strategy.naming>` | `X.method` | unit | AC-1 |
-
-## 7. Task breakdown (backlog)
-| Task | ID backlog | File set | Concern | Size stim. (LOC / file) | Dipende da | Wave | Agent |
-|------|-----------|----------|---------|-------------------------|------------|------|-------|
-| CHG-NNN · … | TASK-? | #1, #2 | <1 riga> | ~180 / 3 | — | 1 | sdd-developer |
-| CHG-NNN · Verifica & chiusura | TASK-? | — | — | — | tutti | — | sdd-verifier |
-
-Review budget (CLAUDE.md §7): ≤ ~400 LOC · ≤ ~10 file · 1 concern. Eccezioni: <task — motivo, oppure "nessuna">.
-Ogni task è verificato da `sdd-verifier` (mai dal developer); i dipendenti partono quando le loro dipendenze sono Done. Il tech lead approva una sola volta, alla chiusura.
-
-## 8. Rischi
-| Rischio | Prob. | Impatto | Mitigazione |
-|---------|-------|---------|-------------|
-
-## 9. Out of scope
-- …
-~~~~~~
-
 ### `.claude/kit/templates/project/adr-index.md`
 
 ~~~~~~text
 # 🧭 Architecture Decision Records
 
-| ADR | Titolo | Stato | Change | Data |
+| ADR | Titolo | Stato | User story | Data |
 |-----|--------|-------|--------|------|
 ~~~~~~
 
@@ -828,9 +710,9 @@ Ogni task è verificato da `sdd-verifier` (mai dal developer); i dipendenti part
 ~~~~~~text
 # 📝 Changelog
 
-Formato ispirato a [Keep a Changelog](https://keepachangelog.com/). Una entry per change approvata, la più recente in alto.
+Formato ispirato a [Keep a Changelog](https://keepachangelog.com/). Una entry per user story approvata, la più recente in alto.
 
-<!-- ## [CHG-NNN] <Titolo> — YYYY-MM-DD
+<!-- ## [US-NNN] <Titolo> — YYYY-MM-DD
 ### Added
 ### Changed
 ### Fixed
@@ -843,16 +725,16 @@ Formato ispirato a [Keep a Changelog](https://keepachangelog.com/). Una entry pe
 ~~~~~~text
 # 📘 Functional Specification
 
-> Specifica funzionale consolidata del sistema. Fonte: change approvate (`docs/changes/`). Ogni requisito riporta la change di origine o di ultima modifica.
+> Specifica funzionale consolidata del sistema. Fonte: user story approvate (`docs/userstories/`). Ogni requisito riporta la user story di origine o di ultima modifica.
 
 ## Indice aree
-| Area | Requisiti | Ultima change |
+| Area | Requisiti | Ultima user story |
 |------|-----------|---------------|
 
 <!-- Per area:
 ## <Area>
 ### Requisiti
-| ID | Requisito | Priorità | Change |
+| ID | Requisito | Priorità | User story |
 |----|-----------|----------|--------|
 ### Acceptance criteria
 | AC | FR | Given | When | Then |
@@ -920,7 +802,7 @@ flowchart LR
 ```
 
 ## 🔁 Development workflow
-Spec-driven: ogni change segue **plan → interview → plan approval → feature branch → dev ⇄ verify → closure report → consolidate**.
+Spec-driven: ogni user story segue **plan → interview → plan approval → feature branch → dev ⇄ verify → closure report → consolidate**.
 | Artefatto | Dove |
 |-----------|------|
 | Functional spec | [docs/FUNCTIONAL_SPEC.md](docs/FUNCTIONAL_SPEC.md) |
@@ -930,7 +812,7 @@ Spec-driven: ogni change segue **plan → interview → plan approval → featur
 | Task board | `backlog board` · `backlog browser` |
 
 ## 🤝 Contributing
-Branch `feature/CHG-NNN-<slug>` · [Conventional Commits](https://www.conventionalcommits.org/) · PR verso `main` dopo approvazione della change.
+Branch `feature/US-NNN-<slug>` · [Conventional Commits](https://www.conventionalcommits.org/) · PR verso `main` dopo approvazione della user story.
 
 ## 📄 License
 <SPDX> — vedi [LICENSE](LICENSE).
@@ -941,12 +823,12 @@ Branch `feature/CHG-NNN-<slug>` · [Conventional Commits](https://www.convention
 ~~~~~~text
 # 🗺️ Roadmap
 
-**Avanzamento:** 0/0 change approvate · Change attiva: —
+**Avanzamento:** 0/0 user story approvate · User story attiva: —
 
-| CHG | Titolo | Stato | Branch | Sprint | Docs |
+| US | Titolo | Stato | Branch | Sprint | Docs |
 |-----|--------|-------|--------|--------|------|
 
-<!-- Riga: | CHG-001 | Project setup | 🔵 In progress | `feature/CHG-001-project-setup` | Sprint 1 | [docs](changes/CHG-001-project-setup/) | -->
+<!-- Riga: | US-001 | Project setup | 🔵 In progress | `feature/US-001-project-setup` | Sprint 1 | [docs](userstories/US-001-project-setup/) | -->
 
 **Legenda stati:** 🟡 Planned · 🔵 In progress · 🟣 Awaiting approval · ✅ Approved · merge pending · 🟢 Merged · ⏸ On hold · ❌ Dropped
 ~~~~~~
@@ -954,18 +836,18 @@ Branch `feature/CHG-NNN-<slug>` · [Conventional Commits](https://www.convention
 ### `.claude/kit/templates/report/closure-report.md`
 
 ~~~~~~text
-<!-- Review document budget (CLAUDE.md §8): ≤ ~2 pagine (~100 righe). Il report copre l'intera change in un solo passaggio. Oltre il budget → sposta le tabelle di dettaglio in un'appendice linkata. -->
-## 🏁 CHG-NNN · <Titolo> — Review di chiusura (R<n>)
+<!-- Review document budget (CLAUDE.md §8): ≤ ~2 pagine (~100 righe). Il report copre l'intera user story in un solo passaggio. Oltre il budget → sposta le tabelle di dettaglio in un'appendice linkata. -->
+## 🏁 US-NNN · <Titolo> — Review di chiusura (R<n>)
 ⏱ Reading time: ~N min  <!-- ceil(parole/200), ricalcola a ogni revisione -->
 
 **Verdetto**: verifica globale PASS (eseguita da `sdd-verifier`, indipendente dai developer) · **Decisione richiesta**: verifica finale e approvazione
 
 | Branch | Commit | Diff | Task | Iterazioni dev⇄ver |
 |--------|--------|------|------|--------------------|
-| `feature/CHG-NNN-<slug>` | `<sha> <msg>` | +A −D in F file | n/n Done | tot (max per task) |
+| `feature/US-NNN-<slug>` | `<sha> <msg>` | +A −D in F file | n/n Done | tot (max per task) |
 
 ### Funzionale
-- <cosa consegna la change per utenti/attori, nel linguaggio del tech lead, ≤ 5 righe>
+- <cosa consegna la user story per utenti/attori, nel linguaggio del tech lead, ≤ 5 righe>
 
 | FR | AC | Classe · metodo di test | Esito |
 |----|----|-------------------------|-------|
@@ -990,18 +872,178 @@ Branch `feature/CHG-NNN-<slug>` · [Conventional Commits](https://www.convention
 - [ ] `<commands.build>` · `<commands.lint>` · `<commands.test>` verdi sulla tua macchina
 - [ ] `git diff main...HEAD --stat` corrisponde al change set sopra
 - [ ] Comportamento degli AC verificato (manualmente o con i test)
-- [ ] Docs in `docs/changes/CHG-NNN-<slug>/` coerenti con il codice
+- [ ] Docs in `docs/userstories/US-NNN-<slug>/` coerenti con il codice
 
 ### Tracciabilità
-Spec · Plan · ADR · Changelog in `docs/changes/CHG-NNN-<slug>/` · Backlog: task padre `CHG-NNN · <Titolo>` nello `Sprint N` (`backlog board`) · burndown: `docs/sprints/S<N>.md` · Size e budget dei task: vedi backlog / `changelog.md`
+Spec · Plan · ADR · Changelog in `docs/userstories/US-NNN-<slug>/` · Backlog: task padre `US-NNN · <Titolo>` nello `Sprint N` (`backlog board`) · burndown: `docs/sprints/S<N>.md` · Size e budget dei task: vedi backlog / `changelog.md`
 
 > ⚠️ Nessun merge eseguito. In attesa di approvazione del tech lead. Se richiedi modifiche, il round successivo ripresenta questa review (R<n+1>).
+~~~~~~
+
+### `.claude/kit/templates/userstory/adr.md`
+
+~~~~~~text
+# ADR-NNNN · <Titolo decisione>
+⏱ Reading time: ~N min  <!-- ceil(parole/200), ricalcola a ogni revisione -->
+
+| Stato | Data | User story | Supersedes |
+|-------|------|--------|------------|
+| Proposed | YYYY-MM-DD | US-NNN | — |
+
+## Contesto
+- <forze in gioco, vincoli; max 4 bullet>
+
+## Opzioni
+| Opzione | Pro | Contro |
+|---------|-----|--------|
+| A — … | … | … |
+| B — … | … | … |
+
+## Decisione
+**<Opzione scelta>** — <motivazione in 1–2 righe>.
+
+## Conseguenze
+- ➕ …
+- ➖ …
+- Regole derivate: <es. dependency rule, convenzione>
+~~~~~~
+
+### `.claude/kit/templates/userstory/changelog.md`
+
+~~~~~~text
+# US-NNN · <Titolo> — Changelog
+⏱ Reading time: ~N min  <!-- ceil(parole/200), ricalcola a ogni revisione -->
+
+## R0 — YYYY-MM-DD
+### Added
+- …
+### Changed
+- …
+### Fixed
+- …
+### Removed
+- …
+### Verifica
+| Check | Esito |
+|-------|-------|
+| Build | ✓ |
+| Lint | ✓ |
+| Test | x/y ✓ · coverage n% |
+| AC | n/n |
+| Conformità change set | ✓ / delta: … |
+| Iterazioni dev⇄verifier | TASK-a: 1 · TASK-b: 2 |
+
+<!-- Rework: aggiungere sezioni "## R<n> — YYYY-MM-DD" in testa con la stessa struttura -->
+~~~~~~
+
+### `.claude/kit/templates/userstory/plan.md`
+
+~~~~~~text
+<!-- Review document budget (CLAUDE.md §8): ≤ ~2 pagine (~120 righe). Oltre il budget → spezza la user story o sposta le tabelle di dettaglio in file appendice linkati. -->
+# US-NNN · <Titolo> — Plan
+⏱ Reading time: ~N min  <!-- ceil(parole/200), ricalcola a ogni revisione -->
+
+| Branch | Stato | Round | Data approvazione | Sprint | Idea | Task padre |
+|--------|-------|-------|-------------------|--------|------|------------|
+| `feature/US-NNN-<slug>` | Draft → Approved | R0 | YYYY-MM-DD (all'approvazione) | `Sprint N` (deciso all'§A, applicato all'approvazione) | `TASK-I` o — | `TASK-P` (all'approvazione) |
+
+## 0. Sintesi per il TL
+| Asse | Cosa cambia e perché (≤ 5 righe ciascuno, leggibile) |
+|------|------------------------------------------------------|
+| Funzionale | … |
+| Architetturale | … |
+| Tecnico | … |
+
+## 1. Obiettivo
+- <problema / valore, max 3 bullet>
+
+## 2. Decision Log (intervista)
+| Area | Decisione | Fonte | Rationale |
+|------|-----------|-------|-----------|
+| Funzionale | … | TL | … |
+| Architetturale | … | TL-confermato ADR-000X | … |
+| Tecnica | … | TL | … |
+| Design | approvato con il plan P<k> | TL | <n elementi, m test> |
+
+Sezioni N/A (confermate dal TL): <§ — motivo>
+
+## 3. Specifica (→ userstory-spec.md)
+| ID | Requisito | AC |
+|----|-----------|----|
+| FR-NNN-1 | … | AC-1, AC-2 |
+
+## 4. Architettura
+- Impatto: <aree e ruoli degli elementi dell'architettura del Profile>
+- ADR proposti: `ADR-NNNN <titolo>` — <decisione in 1 riga>
+```mermaid
+%% opzionale: solo se chiarisce flusso/dipendenze
+```
+
+## 5. Change set (design, vincolante dopo l'approvazione del plan)
+Una riga per file / classe / metodo: firma completa e abstract della modifica.
+| # | File | Op | Classe / Modulo | Collocazione (area / ruolo) | Metodo — firma | Abstract |
+|---|------|----|-----------------|-----------------------------|----------------|----------|
+| 1 | `src/…/X.ext` | A | `X` | `<area>` / `<ruolo>` | `method(a: A, b: B): R` | … |
+| 2 | `src/…/Y.ext` | M | `Y` | `<area>` / `<ruolo>` | `other(...)` → firma nuova | … |
+
+## 6. Test plan (design, vincolante dopo l'approvazione del plan)
+| File test | Classe di test | Metodo di test | Elemento sotto test | Tipo | AC |
+|-----------|----------------|----------------|---------------------|------|----|
+| `tests/…/X.test.ext` | `XTest` | `<secondo test_strategy.naming>` | `X.method` | unit | AC-1 |
+
+## 7. Task breakdown (backlog)
+| Task | ID backlog | File set | Concern | Size stim. (LOC / file) | Dipende da | Wave | Agent |
+|------|-----------|----------|---------|-------------------------|------------|------|-------|
+| US-NNN · … | TASK-? | #1, #2 | <1 riga> | ~180 / 3 | — | 1 | sdd-developer |
+| US-NNN · Verifica & chiusura | TASK-? | — | — | — | tutti | — | sdd-verifier |
+
+Review budget (CLAUDE.md §7): ≤ ~400 LOC · ≤ ~10 file · 1 concern. Eccezioni: <task — motivo, oppure "nessuna">.
+Ogni task è verificato da `sdd-verifier` (mai dal developer); i dipendenti partono quando le loro dipendenze sono Done. Il tech lead approva una sola volta, alla chiusura.
+
+## 8. Rischi
+| Rischio | Prob. | Impatto | Mitigazione |
+|---------|-------|---------|-------------|
+
+## 9. Out of scope
+- …
+~~~~~~
+
+### `.claude/kit/templates/userstory/userstory-spec.md`
+
+~~~~~~text
+# US-NNN · <Titolo> — User story Spec
+⏱ Reading time: ~N min  <!-- ceil(parole/200), ricalcola a ogni revisione -->
+
+| Area funzionale | Attori | Plan | ADR |
+|-----------------|--------|------|-----|
+| <area> | <ruoli> | [plan.md](plan.md) | [ADR-NNNN](adr/) |
+
+## Requisiti funzionali
+| ID | Requisito | Priorità |
+|----|-----------|----------|
+| FR-NNN-1 | Il sistema deve … | Must |
+
+## Requisiti non funzionali
+| ID | Requisito | Metrica |
+|----|-----------|---------|
+| NFR-NNN-1 | … | p95 < 200ms |
+
+## Acceptance criteria
+| AC | FR | Given | When | Then |
+|----|----|-------|------|------|
+| AC-1 | FR-NNN-1 | … | … | … |
+
+## Regole di business / invarianti
+- …
+
+## Out of scope
+- …
 ~~~~~~
 
 ### `.claude/kit/VERSION`
 
 ~~~~~~text
-2.3.0
+3.0.0
 ~~~~~~
 
 ### `.claude/skills/backlog-md/SKILL.md`
@@ -1009,7 +1051,7 @@ Spec · Plan · ADR · Changelog in `docs/changes/CHG-NNN-<slug>/` · Backlog: t
 ~~~~~~text
 ---
 name: backlog-md
-description: Convenzioni per gestire sprint (milestone), idee, change (task padre) e task (subtask) con la CLI Backlog.md (backlog/) nella pipeline SDD, incluso il tracciamento dei dialoghi developer-verifier-tech lead nei commenti, i verdetti nelle note e il changelog nel final summary.
+description: Convenzioni per gestire sprint (milestone), idee, user story (task padre) e task (subtask) con la CLI Backlog.md (backlog/) nella pipeline SDD, incluso il tracciamento dei dialoghi developer-verifier-tech lead nei commenti, i verdetti nelle note e il changelog nel final summary.
 ---
 
 # Backlog.md · Convenzioni SDD
@@ -1022,14 +1064,14 @@ Usa **sempre la CLI** (`backlog ...`), mai l'editing diretto dei file in `backlo
 |-----|------------|
 | Sprint | milestone `Sprint N` (`backlog/milestones/m-N - *.md`), `--due-date` opzionale; chiuso = `backlog milestone archive`. Ciclo di vita: skill `sdd-sprint` |
 | Idea | task, stato `Backlog`, label `idea`, nessuna milestone, nessun padre. Skill `sdd-idea` |
-| Change (user story) | **task padre** `CHG-NNN · <titolo>`, `-m "Sprint N"`, `-l chg-NNN`, `--type feature`, `--ref docs/changes/CHG-NNN-<slug>/plan.md`; un'idea convertita sul posto mantiene il suo ID |
-| Riga del plan §7 (task) | **subtask** `CHG-NNN · <titolo>` con `-p <padre> -m "Sprint N" -l chg-NNN,<area>` (area architetturale del Profile) `--dep`. La milestone **non** è ereditata dal padre: passa sempre `-m` |
+| User story | **task padre** `US-NNN · <titolo>`, `-m "Sprint N"`, `-l us-NNN`, `--type feature`, `--ref docs/userstories/US-NNN-<slug>/plan.md`; un'idea convertita sul posto mantiene il suo ID |
+| Riga del plan §7 (task) | **subtask** `US-NNN · <titolo>` con `-p <padre> -m "Sprint N" -l us-NNN,<area>` (area architetturale del Profile) `--dep`. La milestone **non** è ereditata dal padre: passa sempre `-m` |
 | AC | `--ac` (spunta con `--check-ac N` solo il verifier) |
 | Dialogo tra agenti | `--comment` con `--comment-author` |
 | Esiti delle verifiche | `--append-notes` (Implementation Notes) |
 | Changelog del task | `--final-summary` / `--append-final-summary` |
 | Stati | `Backlog → To Do → In Progress (dev) → In Review (verifier) → Done`; Done del subtask impostato dall'orchestratore al PASS del verifier (il subtask `Verifica & chiusura` solo dopo l'approvazione finale del tech lead); FAIL del verifier o rework → `In Progress`. Task padre: `In Progress` all'avvio della Fase 5, `Done` insieme al subtask di chiusura (la CLI non lo aggiorna da sola) |
-| Docs di sprint | generati da `node .claude/kit/scripts/sdd-sprints.mjs sync [--event "<etichetta>"]`: `SPRINTS.md`, `docs/sprints/S<N>.{md,csv}` (unità del burndown = subtask non Done). Eseguilo dopo: idea aggiunta/modificata/scartata, change aperta (§B2), subtask Done, padre Done, apertura/chiusura sprint |
+| Docs di sprint | generati da `node .claude/kit/scripts/sdd-sprints.mjs sync [--event "<etichetta>"]`: `SPRINTS.md`, `docs/sprints/S<N>.{md,csv}` (unità del burndown = subtask non Done). Eseguilo dopo: idea aggiunta/modificata/scartata, user story aperta (§B2), subtask Done, padre Done, apertura/chiusura sprint |
 
 ## Formato dei messaggi (commenti)
 
@@ -1037,10 +1079,10 @@ Usa **sempre la CLI** (`backlog ...`), mai l'editing diretto dei file in `backlo
 |--------|----------|-----------|
 | `@sdd-developer` | `[DEV#i]` | `start` · `done: files=<…>; tests=<n pass/n fail>; note=<…>` |
 | `@sdd-verifier` | `[VER#i] PASS\|FAIL` | findings `F1 [sev] file:line — atteso/ottenuto` |
-| `@tech-lead` | `[TL#R<n>]` | feedback verbatim a livello di change (round di rework n) |
+| `@tech-lead` | `[TL#R<n>]` | feedback verbatim a livello di user story (round di rework n) |
 | `@sdd-orchestrator` | `[ORC]` | escalation, riapertura, cambio scope |
 
-I commenti a livello di change (`[TL#R<n>]`, `[ORC]`, il verdetto finale) vanno sul **task padre** (e, per il rework, sui subtask impattati).
+I commenti a livello di user story (`[TL#R<n>]`, `[ORC]`, il verdetto finale) vanno sul **task padre** (e, per il rework, sui subtask impattati).
 
 Note (append-only): `V#i · <data> · PASS|FAIL · build ✓ lint ✓ test 42/42 · AC 1,2 ✓ 3 ✗`.
 Final Summary: `R<n>: + <aggiunto>; ~ <modificato>; - <rimosso>` (una riga per round).
@@ -1050,16 +1092,16 @@ Final Summary: `R<n>: + <aggiunto>; ~ <modificato>; - <rimosso>` (una riga per r
 ```bash
 backlog milestone add "Sprint 1" --due-date 2026-12-27 --description "Sprint 1"
 backlog task create "idea: ricerca sale" -s Backlog -l idea --priority High -d "..."                      # idea
-backlog task edit TASK-7 -t "CHG-002 · Ricerca disponibilità" -s "To Do" -m "Sprint 1" --add-label chg-002 --remove-label idea --type feature --add-ref docs/changes/CHG-002-availability-search/plan.md   # idea → change
-backlog task create "CHG-002 · Ricerca disponibilità" -m "Sprint 1" -l chg-002 --type feature -d "..."    # change senza idea
-backlog task create "CHG-002 · Scaffold" -p TASK-7 -m "Sprint 1" -l chg-002,infra --type chore --priority high -d "..." --ac "..." --dep TASK-8   # subtask
+backlog task edit TASK-7 -t "US-002 · Ricerca disponibilità" -s "To Do" -m "Sprint 1" --add-label us-002 --remove-label idea --type feature --add-ref docs/userstories/US-002-availability-search/plan.md   # idea → user story
+backlog task create "US-002 · Ricerca disponibilità" -m "Sprint 1" -l us-002 --type feature -d "..."    # user story senza idea
+backlog task create "US-002 · Scaffold" -p TASK-7 -m "Sprint 1" -l us-002,infra --type chore --priority high -d "..." --ac "..." --dep TASK-8   # subtask
 backlog task edit TASK-7.1 -s "In Progress" --comment "[DEV#1] start" --comment-author "@sdd-developer"
 backlog task edit TASK-7.1 -s "In Review" --append-final-summary "R0: + UserService.register" --comment "[DEV#1] done: ..." --comment-author "@sdd-developer"
 backlog task edit TASK-7.1 --check-ac 1 --check-ac 2 --append-notes "V#1 · PASS · ..." --comment "[VER#1] PASS" --comment-author "@sdd-verifier"
 backlog task edit TASK-7.1 -s Done --comment "[ORC] Done (verifier PASS)" --comment-author "@sdd-orchestrator"
 backlog task edit TASK-7.2 -m "Sprint 2"                                                                    # carry-over
-backlog task list --plain -l chg-002        # padre + subtask della change
-backlog task list --plain -p TASK-7         # subtask di una change
+backlog task list --plain -l us-002        # padre + subtask della user story
+backlog task list --plain -p TASK-7         # subtask di una user story
 backlog task list --plain -s Backlog        # backlog di idee
 backlog task TASK-7.1 --plain
 ```
@@ -1079,14 +1121,14 @@ backlog task TASK-7.1 --plain
 ~~~~~~text
 ---
 name: sdd-bootstrap
-description: Fase 2 SDD, setup del progetto (CLAUDE.md §2 status UNSET). Intervista dettagliata del tech lead su scelte funzionali, tecniche e architetturali in plan mode; a fine intervista apre il feature branch di CHG-001-project-setup e scrive le bozze di plan, change-spec e Profile e passa alla Fase 4 (approvazione unica sul plan completo). Il kit non prescrive alcuno stile: ogni scelta viene dal tech lead.
+description: Fase 2 SDD, setup del progetto (CLAUDE.md §2 status UNSET). Intervista dettagliata del tech lead su scelte funzionali, tecniche e architetturali in plan mode; a fine intervista apre il feature branch di US-001-project-setup e scrive le bozze di plan, userstory-spec e Profile e passa alla Fase 4 (approvazione unica sul plan completo). Il kit non prescrive alcuno stile: ogni scelta viene dal tech lead.
 ---
 
-# SDD · Bootstrap (CHG-001)
+# SDD · Bootstrap (US-001)
 
 ## Trigger
-`CLAUDE.md §2` contiene `status: UNSET`. CHG-001 è la **sola change di setup del progetto**; la prima feature è CHG-002 (Fase 3).
-L'intervista gira in **plan mode** (sola lettura). Solo a intervista chiusa: `ExitPlanMode`, poi `sdd-change-init` §A apre CHG-001 (branch `feature/CHG-001-project-setup`, bozze `plan.md` e `change-spec.md`).
+`CLAUDE.md §2` contiene `status: UNSET`. US-001 è la **sola user story di setup del progetto**; la prima feature è US-002 (Fase 3).
+L'intervista gira in **plan mode** (sola lettura). Solo a intervista chiusa: `ExitPlanMode`, poi `sdd-userstory-init` §A apre US-001 (branch `feature/US-001-project-setup`, bozze `plan.md` e `userstory-spec.md`).
 
 ## 1. Detection (brownfield)
 Se esiste del codice, lancia `sdd-explorer` per inferire linguaggio, framework, build tool, struttura dei package, test runner, lint e CI. Ogni fatto inferito diventa la prima opzione di una domanda, etichettata `(Rilevato)`: **non scriverlo mai nel Profile senza la risposta del tech lead**.
@@ -1106,11 +1148,11 @@ Il tech lead è il solution architect: l'intervista è **dettagliata** e **non a
 
 Chiusura, in quest'ordine:
 1. Delega a `sdd-architect` la **bozza di design dello scaffolding** (tabelle Design + Test design, come in `sdd-design-review`) dalle risposte.
-2. `ExitPlanMode`, poi `sdd-change-init` §A (branch, cartella, bozze). Non esiste ancora uno sprint: l'A1b registra `Apri lo Sprint 1` (data di fine chiesta da `sdd-sprint` §1; applicato al §B2, insieme al task padre e ai subtask di CHG-001).
-3. Scrivi nella bozza `plan.md` di CHG-001: §0 **recap F/A/T** (Funzionale · Architetturale · Tecnico, una riga per decisione), la sezione `Project Profile` (sotto), la Decision Log e il design dello scaffolding in §5–§6; inizializza `change-spec.md` con il blocco F. Aggiorna `⏱ Reading time`.
+2. `ExitPlanMode`, poi `sdd-userstory-init` §A (branch, cartella, bozze). Non esiste ancora uno sprint: l'A1b registra `Apri lo Sprint 1` (data di fine chiesta da `sdd-sprint` §1; applicato al §B2, insieme al task padre e ai subtask di US-001).
+3. Scrivi nella bozza `plan.md` di US-001: §0 **recap F/A/T** (Funzionale · Architetturale · Tecnico, una riga per decisione), la sezione `Project Profile` (sotto), la Decision Log e il design dello scaffolding in §5–§6; inizializza `userstory-spec.md` con il blocco F. Aggiorna `⏱ Reading time`.
 4. **Qui non si chiede alcuna approvazione**: prosegui direttamente alla Fase 4 (`sdd-plan-proposal`), che definisce task e bozze ADR e chiede l'unica approvazione sul plan completo.
 
-## 3. Output nel plan (CHG-001)
+## 3. Output nel plan (US-001)
 - **Project Profile** (blocco YAML da scrivere in `CLAUDE.md §2` all'esecuzione). Ogni valore è una risposta del tech lead:
 
 ```yaml
@@ -1165,88 +1207,21 @@ ci: <provider|none>
 4. In `backlog/config.yml` imposta `project_name` ed estendi `labels` con le aree architetturali di `package_layout` (gli `statuses` includono già `Backlog` e `In Review`, impostati da `.claude/kit/setup.mjs`).
 ~~~~~~
 
-### `.claude/skills/sdd-change-init/SKILL.md`
-
-~~~~~~text
----
-name: sdd-change-init
-description: Due parti. §A (fine intervista, Fasi 2-3 SDD, subito dopo ExitPlanMode) apre la change - CHG-ID, feature branch, cartella docs/changes, bozze di plan e change-spec. §B (fine Fase 4, subito dopo l'approvazione del plan) porta il plan a Approved, applica la scelta dello sprint, crea il task padre e i subtask su backlog.md e aggiorna la ROADMAP.
----
-
-# SDD · Change init
-
-## A. Apertura change (fine intervista nelle Fasi 2–3, subito dopo l'`ExitPlanMode`; nessuna approvazione qui, passaggio alla Fase 4)
-
-### A1. CHG-ID
-```bash
-ls docs/changes | grep -oE '^CHG-[0-9]{3}' ; git branch --list 'feature/CHG-*'
-```
-`NNN = max + 1` (001 se vuoto). Slug kebab-case di al massimo 5 parole, dalla richiesta.
-
-### A1b. Idea e sprint (registrati ora, applicati nel §B2)
-1. **Idea**: se l'intervista è partita da un'idea (`sdd-interview`), annota il suo ID task. Altrimenti non c'è.
-2. **Sprint**: skill `sdd-sprint` §3: `AskUserQuestion` `Colloca nello Sprint N (attivo) (Raccomandato)` · `Chiudi lo Sprint N e apri lo Sprint N+1`; nessuno sprint attivo (progetto nuovo) → `Apri lo Sprint 1`. Il backlog non viene ancora toccato: una change annullata deve lasciarlo intatto.
-
-### A2. Branch
-- Il working tree deve essere pulito, **tranne** cattura di idee e docs di sprint non committati (`backlog/`, `SPRINTS.md`, `docs/sprints/`, CLAUDE.md §5); se c'è altro di sporco, fermati e chiedi al tech lead.
-- Se il repo non ha commit: commit del kit `chore: bootstrap sdd kit` su `main`.
-- `git switch main && git switch -c feature/CHG-NNN-<slug>`. Se il tech lead ha indicato un'altra base, usa quella.
-
-### A3. Docs in bozza (delegabile a `sdd-doc-keeper`)
-`docs/changes/CHG-NNN-<slug>/`:
-
-| File | Template | Stato |
-|------|----------|-------|
-| `plan.md` | `templates/change/plan.md` | metadata `Status: Draft`, `Sprint` (decisione dell'A1b) e `Idea` (ID task o `—`); §0–§3 (recap, Decision Log) e §5–§6 (design) scritti all'hand-off, modificati a ogni round P<k>; §4/§7–§9 aggiunti alla plan proposal (Fase 4) |
-| `change-spec.md` | `templates/change/change-spec.md` | FR/NFR/AC scritti all'hand-off, rifiniti con il plan |
-
-Dopo ogni aggiornamento: ricalcola la riga `⏱ Reading time` (CLAUDE.md §8) e apri il file nell'editor (`code -r <file>`; se non disponibile, indica il percorso).
-Nessun commit: le bozze restano non committate fino al primo `feat(CHG-NNN)` (CLAUDE.md §5). Se la change viene annullata, scarta branch e cartella.
-
-## B. Approvazione (fine Fase 4, plan **approvato**)
-
-### B1. Docs
-- `plan.md`: `Status: Approved`, data di approvazione; contenuto **verbatim**, nessuna riscrittura.
-- ADR: le bozze `adr/ADR-NNNN-<slug>.md` esistono già (scritte da `sdd-plan-proposal`, stato `Proposed`); la numerazione `NNNN = max(docs/adr/ADR-*, docs/changes/*/adr/ADR-*) + 1` si applica quando vengono redatte. Qui si verifica solo che non ci siano collisioni.
-- `changelog.md` da `templates/change/changelog.md`, sezioni vuote, compilate in Fase 6 (con `⏱ Reading time`).
-
-### B2. Backlog (skill `backlog-md`, `sdd-sprint`, `sdd-idea`)
-1. **Sprint**: applica la decisione dell'A1b con `sdd-sprint` (apri Sprint 1 / apri `Sprint N+1` e carry-over / niente se resta lo sprint attivo).
-2. **Task padre = la change** (user story):
-   - da un'idea: convertila sul posto, mantenendo il suo ID: `backlog task edit <TASK-I> -t "CHG-NNN · <titolo>" -s "To Do" -m "Sprint N" --add-label chg-NNN --remove-label idea --type feature -d "<obiettivo 1 riga> · docs/changes/CHG-NNN-<slug>/" --add-ref docs/changes/CHG-NNN-<slug>/plan.md`;
-   - senza idea: `backlog task create "CHG-NNN · <titolo>" -m "Sprint N" -l chg-NNN --type feature -d "<obiettivo 1 riga> · docs/changes/CHG-NNN-<slug>/" --ref docs/changes/CHG-NNN-<slug>/plan.md`.
-3. **Un subtask** per ogni riga del plan §7, nell'ordine topologico (`-m` è obbligatorio: la milestone non è ereditata):
-   ```bash
-   backlog task create "CHG-NNN · <task>" -p <ID-padre> -m "Sprint N" -l chg-NNN,<area> --type <feature|fix|refactor|chore|docs|test> \
-     --priority <high|medium|low> -d "<scope + file set> · concern: <…> · size stim.: <LOC>/<file>" --ac "<AC-n ...>" --dep <TASK-x> \
-     --ref docs/changes/CHG-NNN-<slug>/plan.md
-   ```
-4. Subtask finale `CHG-NNN · Verifica & chiusura` con `--dep` su tutti gli altri subtask. Raccoglie la verifica globale, il feedback del tech lead e i round di rework.
-5. Annota nel plan (tabella §7) gli ID reali (`TASK-x`, subtask `TASK-x.y`) e quello del padre nei metadata.
-6. `node .claude/kit/scripts/sdd-sprints.mjs sync --event "CHG-NNN aperta (+<k> task)"`.
-
-### B3. ROADMAP
-In `docs/ROADMAP.md` aggiungi o aggiorna la riga della change con stato `🔵 In progress`.
-
-### B4. Nessun commit qui
-Il primo commit della change avviene al PASS globale (Fase 6), così da minimizzare i commit.
-~~~~~~
-
 ### `.claude/skills/sdd-closure/SKILL.md`
 
 ~~~~~~text
 ---
 name: sdd-closure
-description: Fase 7 SDD. Presenta al tech lead la review di chiusura della change (dopo la verifica globale PASS) per la verifica finale del tech lead, e raccoglie l'approvazione o le richieste di modifica. Mai merge verso main.
+description: Fase 7 SDD. Presenta al tech lead la review di chiusura della user story (dopo la verifica globale PASS) per la verifica finale del tech lead, e raccoglie l'approvazione o le richieste di modifica. Mai merge verso main.
 ---
 
 # SDD · Closure
 
-1. Compila il report da `.claude/kit/templates/report/closure-report.md` usando i dati reali: diff stat, esiti dei test, backlog, iterazioni e osservazioni del verifier GLOBAL. Scrivilo in `docs/changes/CHG-NNN-<slug>/closure-report.md` (rework: sovrascrivi, round R<n> nel titolo). Il report è una **review nel formato del plan**: sintesi divisa in **Funzionale · Architetturale · Tecnico**, poi la tabella del change set eseguito (file / classe / metodo · firma completa · abstract di ciò che è stato davvero implementato, deviazioni segnalate).
-2. Rispetta il review document budget (CLAUDE.md §8: ≤ ~2 pagine): il report copre l'intera change in un solo passaggio: l'unica approvazione del tech lead.
+1. Compila il report da `.claude/kit/templates/report/closure-report.md` usando i dati reali: diff stat, esiti dei test, backlog, iterazioni e osservazioni del verifier GLOBAL. Scrivilo in `docs/userstories/US-NNN-<slug>/closure-report.md` (rework: sovrascrivi, round R<n> nel titolo). Il report è una **review nel formato del plan**: sintesi divisa in **Funzionale · Architetturale · Tecnico**, poi la tabella del change set eseguito (file / classe / metodo · firma completa · abstract di ciò che è stato davvero implementato, deviazioni segnalate).
+2. Rispetta il review document budget (CLAUDE.md §8: ≤ ~2 pagine): il report copre l'intera user story in un solo passaggio: l'unica approvazione del tech lead.
 3. Aggiorna la riga 2 `⏱ Reading time: ~N min` (CLAUDE.md §8), apri il file nell'editor (`code -r <file>`; fallback: percorso) e dai in chat solo un verdetto di 5 righe. Il report termina con la checklist di **verifica finale del TL**: i comandi che il tech lead può eseguire (`commands.build`, `commands.test`, `commands.lint`, `git diff main...HEAD --stat`) e i punti da controllare.
 4. Chiudi con `AskUserQuestion` (il file del report resta non committato fino al commit successivo: `fix` di rework o `docs` di consolidate):
-   - `Approva change (Raccomandato)` → Fase 8 (`sdd-consolidate`).
+   - `Approva user story (Raccomandato)` → Fase 8 (`sdd-consolidate`).
    - `Richiedi modifiche` → il tech lead descrive le modifiche (via "Other" o nel messaggio successivo), poi `sdd-execute` §5 Rework con `R += 1`.
    - `Sospendi` → ROADMAP `⏸ On hold`, nessuna altra azione.
 5. Imposta il subtask `Verifica & chiusura` su `In Review` finché il tech lead non approva (il task padre resta `In Progress`).
@@ -1258,27 +1233,27 @@ description: Fase 7 SDD. Presenta al tech lead la review di chiusura della chang
 ~~~~~~text
 ---
 name: sdd-consolidate
-description: Fase 8 SDD, dopo l'approvazione della change da parte del tech lead. Riporta change-spec, ADR e changelog della change nei docs generali, aggiorna ROADMAP e README, chiude il backlog ed esegue il commit sul feature branch.
+description: Fase 8 SDD, dopo l'approvazione della user story da parte del tech lead. Riporta userstory-spec, ADR e changelog della user story nei docs generali, aggiorna ROADMAP e README, chiude il backlog ed esegue il commit sul feature branch.
 ---
 
 # SDD · Consolidate
 
-Delegabile a `sdd-doc-keeper` con input `CHG-NNN-<slug>`.
+Delegabile a `sdd-doc-keeper` con input `US-NNN-<slug>`.
 
 | Target | Azione |
 |--------|--------|
-| `docs/FUNCTIONAL_SPEC.md` | Merge degli FR e AC per area funzionale. I requisiti modificati vengono riscritti in place con il tag `(CHG-NNN)`; quelli rimossi vanno nella sezione `Deprecated`. Nessuna duplicazione. |
+| `docs/FUNCTIONAL_SPEC.md` | Merge degli FR e AC per area funzionale. I requisiti modificati vengono riscritti in place con il tag `(US-NNN)`; quelli rimossi vanno nella sezione `Deprecated`. Nessuna duplicazione. |
 | `docs/adr/` | Copia `adr/ADR-*.md` cambiando lo stato in `Accepted`. Gli ADR sostituiti passano a `Superseded by ADR-XXXX`. Aggiorna l'indice `docs/adr/README.md`. In caso di collisione di numero (branch paralleli), rinumera e aggiorna i riferimenti. |
-| `docs/CHANGELOG.md` | Nuova entry in testa: `## [CHG-NNN] <titolo> — YYYY-MM-DD`, con Added/Changed/Fixed/Removed condensati da `changelog.md` (tutti i round). |
-| `docs/ROADMAP.md` | Riga della change → `✅ Approved · merge pending`; aggiorna il contatore di avanzamento. |
-| `README.md` | Aggiorna features, stack, quickstart e architettura se la change li tocca. Stile del template `templates/project/README.md`. |
-| Backlog | Subtask `Verifica & chiusura` → `Done`, Final Summary `Approvata dal TL il YYYY-MM-DD, round R<n>`; **task padre** (la change) → `Done` con la stessa nota; poi `node .claude/kit/scripts/sdd-sprints.mjs sync --event "CHG-NNN done"` (burndown, `SPRINTS.md`). |
+| `docs/CHANGELOG.md` | Nuova entry in testa: `## [US-NNN] <titolo> — YYYY-MM-DD`, con Added/Changed/Fixed/Removed condensati da `changelog.md` (tutti i round). |
+| `docs/ROADMAP.md` | Riga della user story → `✅ Approved · merge pending`; aggiorna il contatore di avanzamento. |
+| `README.md` | Aggiorna features, stack, quickstart e architettura se la user story li tocca. Stile del template `templates/project/README.md`. |
+| Backlog | Subtask `Verifica & chiusura` → `Done`, Final Summary `Approvata dal TL il YYYY-MM-DD, round R<n>`; **task padre** (la user story) → `Done` con la stessa nota; poi `node .claude/kit/scripts/sdd-sprints.mjs sync --event "US-NNN done"` (burndown, `SPRINTS.md`). |
 
 Poi:
-1. `git add -A && git commit -m "docs(CHG-NNN): consolidate"`
+1. `git add -A && git commit -m "docs(US-NNN): consolidate"`
 2. Comunica al tech lead che il branch è pronto, suggerendo (senza eseguirli):
-   `git switch main && git merge --no-ff feature/CHG-NNN-<slug>`
-3. Dopo il merge (al prossimo resume su `main`, se il branch risulta mergiato): ROADMAP → `🟢 Merged`. Questo aggiornamento confluisce nel commit della change successiva. Le milestone sono sprint: si chiudono con `/sdd-sprint close`, mai per change.
+   `git switch main && git merge --no-ff feature/US-NNN-<slug>`
+3. Dopo il merge (al prossimo resume su `main`, se il branch risulta mergiato): ROADMAP → `🟢 Merged`. Questo aggiornamento confluisce nel commit della user story successiva. Le milestone sono sprint: si chiudono con `/sdd-sprint close`, mai per user story.
 ~~~~~~
 
 ### `.claude/skills/sdd-design-review/SKILL.md`
@@ -1286,14 +1261,14 @@ Poi:
 ~~~~~~text
 ---
 name: sdd-design-review
-description: Fase 3 SDD (step interno di sdd-interview e sdd-bootstrap; il tech lead non lo lancia). Prepara, tramite sdd-architect, il design della change - classi, moduli, metodi (nomi, parametri, tipi di ritorno, collocazione architetturale) e classi e metodi di test - su cui il tech lead decide insieme al plan (gate di approvazione unico, Fase 4). Il design, una volta approvato il plan, è vincolante per il plan e per i developer.
+description: Fase 3 SDD (step interno di sdd-interview e sdd-bootstrap; il tech lead non lo lancia). Prepara, tramite sdd-architect, il design della user story - classi, moduli, metodi (nomi, parametri, tipi di ritorno, collocazione architetturale) e classi e metodi di test - su cui il tech lead decide insieme al plan (gate di approvazione unico, Fase 4). Il design, una volta approvato il plan, è vincolante per il plan e per i developer.
 ---
 
 # SDD · Design review
 
 ## Trigger
 Richiamata da `sdd-interview` §4 (o dalla chiusura di `sdd-bootstrap`) quando la Decision Log è pronta, **ancora in plan mode** (sola lettura).
-Se la change non aggiunge né modifica classi, moduli o metodi pubblici, il tech lead conferma `Design: N/A — <motivo>` e questo step viene saltato.
+Se la user story non aggiunge né modifica classi, moduli o metodi pubblici, il tech lead conferma `Design: N/A — <motivo>` e questo step viene saltato.
 
 ## 1. Bozza
 Delega a `sdd-architect` (input: richiesta, context map, Decision Log, §2 Profile, ADR). Restituisce due tabelle:
@@ -1309,7 +1284,7 @@ Delega a `sdd-architect` (input: richiesta, context map, Decision Log, §2 Profi
 Firme nel linguaggio del Profile (tipi dei parametri, tipo di ritorno, generics, async, errori). Naming dei test secondo `test_strategy.naming`; collocazione dei test secondo `test_strategy.layout`.
 
 ## 2. Review (dentro il gate del plan, round P<k>)
-Dopo `ExitPlanMode` e `sdd-change-init` §A le tabelle vengono scritte **per intero** in `plan.md` §5–§6 come design *proposto*. **Nessuna approvazione separata**: il tech lead le rivede e le approva con il plan completo (`sdd-plan-proposal`, round P<k>).
+Dopo `ExitPlanMode` e `sdd-userstory-init` §A le tabelle vengono scritte **per intero** in `plan.md` §5–§6 come design *proposto*. **Nessuna approvazione separata**: il tech lead le rivede e le approva con il plan completo (`sdd-plan-proposal`, round P<k>).
 1. Le modifiche a §5–§6 si applicano **alla lettera** (nomi, tipi, collocazione, test come scritti dal tech lead); poi `sdd-architect` ri-deriva task e bozze ADR coinvolti.
 2. Tabelle di design oltre ~60 righe → dettaglio in un file appendice linkato dal plan (CLAUDE.md §8).
 3. Dopo l'approvazione del plan non cambiare mai di tua iniziativa un elemento: un'esigenza successiva di cambiarlo torna al tech lead.
@@ -1324,22 +1299,22 @@ Dopo `ExitPlanMode` e `sdd-change-init` §A le tabelle vengono scritte **per int
 ~~~~~~text
 ---
 name: sdd-execute
-description: Fasi 5-6 SDD (e rework 7b). Orchestrazione dello sviluppo per wave parallele di sdd-developer, loop di verifica con sdd-verifier, ogni task chiuso al PASS del verifier, tutto tracciato su backlog.md, poi verifica globale e commit della change sul feature branch.
+description: Fasi 5-6 SDD (e rework 7b). Orchestrazione dello sviluppo per wave parallele di sdd-developer, loop di verifica con sdd-verifier, ogni task chiuso al PASS del verifier, tutto tracciato su backlog.md, poi verifica globale e commit della user story sul feature branch.
 ---
 
 # SDD · Execute ⇄ Verify
 
 ## 0. Precondizioni
-Branch `feature/CHG-NNN-*` attivo, cartella della change presente, task padre e subtask creati. In R0 imposta il **task padre** su `In Progress` (`backlog task edit <padre> -s "In Progress" --comment "[ORC] Avvio Fase 5" --comment-author "@sdd-orchestrator"`). In rework: `R = n` (round), feedback già registrato (§5).
+Branch `feature/US-NNN-*` attivo, cartella della user story presente, task padre e subtask creati. In R0 imposta il **task padre** su `In Progress` (`backlog task edit <padre> -s "In Progress" --comment "[ORC] Avvio Fase 5" --comment-author "@sdd-orchestrator"`). In rework: `R = n` (round), feedback già registrato (§5).
 
 ## 1. Pianificazione delle wave
-Dal plan §7 costruisci il DAG dei task (nodi = i subtask della change; il padre non è un nodo). Una dipendenza è soddisfatta solo quando il task a cui punta è **Done** (PASS del verifier). Una wave è un insieme di task con dipendenze soddisfatte **e** file set disgiunti. Il task `Verifica & chiusura` resta sempre fuori dalle wave.
+Dal plan §7 costruisci il DAG dei task (nodi = i subtask della user story; il padre non è un nodo). Una dipendenza è soddisfatta solo quando il task a cui punta è **Done** (PASS del verifier). Una wave è un insieme di task con dipendenze soddisfatte **e** file set disgiunti. Il task `Verifica & chiusura` resta sempre fuori dalle wave.
 Lo scheduling è continuo: appena un task è Done, lancia ogni task che diventa pronto (file set disgiunti da quelli in corso).
 
 ## 2. Wave loop
 Per ogni insieme di task pronti, **in un unico messaggio** lancia un `Agent(subagent_type: "sdd-developer")` per ciascun task. Prompt minimo:
 ```
-TASK: TASK-x · CHG: CHG-NNN-<slug> · ITER: i · ROUND: R<n>|R0
+TASK: TASK-x · US: US-NNN-<slug> · ITER: i · ROUND: R<n>|R0
 SCOPE FILES: <elenco esclusivo>
 PLAN ROWS: <righe della tabella change set pertinenti>
 AC: <AC-n...>
@@ -1349,7 +1324,7 @@ Al ritorno di ogni developer lancia `sdd-verifier` sullo stesso task (i verifier
 - `PASS` → l'orchestratore imposta il subtask `Done` (`backlog task edit <ID> -s Done`), esegue `node .claude/kit/scripts/sdd-sprints.mjs sync --event "<ID> done"` (snapshot del burndown) e schedula i task diventati pronti (§1). Nessuna review del tech lead in questa fase.
 - `BLOCKED: design` dal developer → mostra l'elemento e la proposta al tech lead con `AskUserQuestion` (`Mantieni il design approvato (Raccomandato)` · `Accetta la proposta` · `Other`); una modifica accettata aggiorna il plan §5–§6 con una sezione `## Rev` e riavvia il developer.
 - `FAIL` → `i += 1` e riavvia il developer con i findings. Se `i > 3`, fermati: `AskUserQuestion` al tech lead con i findings residui e le opzioni (accetta il debito tecnico, cambia approccio, ridimensiona lo scope).
-- `OVERSIZE` dal developer, o finding di review budget dal verifier → `AskUserQuestion` al tech lead: `Split del task (Raccomandato)` (mini change set con i nuovi subtask `CHG-NNN · <task> · <parte>`, creati con `-p <padre> -m "Sprint N"`, plan §7 aggiornato con una sezione `## Rev`, `sync --event "scope +<k>"`) · `Eccezione motivata` (registrata nel plan §7) · `Ridimensiona lo scope`.
+- `OVERSIZE` dal developer, o finding di review budget dal verifier → `AskUserQuestion` al tech lead: `Split del task (Raccomandato)` (mini change set con i nuovi subtask `US-NNN · <task> · <parte>`, creati con `-p <padre> -m "Sprint N"`, plan §7 aggiornato con una sezione `## Rev`, `sync --event "scope +<k>"`) · `Eccezione motivata` (registrata nel plan §7) · `Ridimensiona lo scope`.
 
 L'orchestratore non modifica il codice: delega sempre ai developer.
 
@@ -1363,18 +1338,18 @@ Con tutti i task Done, `sdd-verifier` in modalità `GLOBAL` sul task `Verifica &
 Esito `FAIL` → crea o riapri i task interessati e torna al §2.
 
 ## 4. Chiusura della fase
-1. Compila `docs/changes/<CHG>/changelog.md` (Added, Changed, Fixed, Removed più la tabella Verifica), sezione `R0` o `R<n>`; aggiorna la sua riga `⏱ Reading time` e aprilo nell'editor (solo informativo).
+1. Compila `docs/userstories/<US>/changelog.md` (Added, Changed, Fixed, Removed più la tabella Verifica), sezione `R0` o `R<n>`; aggiorna la sua riga `⏱ Reading time` e aprilo nell'editor (solo informativo).
 2. Commit:
-   - R0: `git add -A && git commit -m "feat(CHG-NNN): <titolo>"`
-   - rework: `git commit -m "fix(CHG-NNN): rework R<n> <sintesi>"`
+   - R0: `git add -A && git commit -m "feat(US-NNN): <titolo>"`
+   - rework: `git commit -m "fix(US-NNN): rework R<n> <sintesi>"`
 3. Passa alla skill `sdd-closure`.
 
 ## 5. Rework (Fase 7b)
 1. Registra il feedback sul **task padre** (e sul subtask `Verifica & chiusura`): `backlog task edit <padre> --comment "[TL#R<n>] <feedback>" --comment-author "@tech-lead"`. Riporta lo stesso commento sui subtask impattati e riporta il padre a `In Progress`.
 2. Classifica il feedback:
    - **Fix in scope**: riapri i subtask esistenti (`-s "To Do"`; `sync --event "rework R<n>"`).
-   - **Delta di scope**: mostra un mini change set (stessa tabella del plan) e chiedi conferma con `AskUserQuestion`, poi crea i nuovi subtask `CHG-NNN · R<n> · <task>` (`-p <padre> -m "Sprint N"`, label `rework`), ciascuno entro il review budget di CLAUDE.md §7; `sync --event "scope +<k> (rework R<n>)"`. Se nel frattempo lo sprint è stato chiuso, la change è stata riportata avanti: usa il suo sprint attuale.
-3. Aggiorna `change-spec.md`, `plan.md` e gli ADR con una sezione `## Rev R<n>` (solo i delta), quindi riparti dal §1. A fine round `sdd-closure` riscrive `closure-report.md` (R<n>) nello stesso formato F/A/T, aggiorna il tempo di lettura e lo riapre.
+   - **Delta di scope**: mostra un mini change set (stessa tabella del plan) e chiedi conferma con `AskUserQuestion`, poi crea i nuovi subtask `US-NNN · R<n> · <task>` (`-p <padre> -m "Sprint N"`, label `rework`), ciascuno entro il review budget di CLAUDE.md §7; `sync --event "scope +<k> (rework R<n>)"`. Se nel frattempo lo sprint è stato chiuso, la user story è stata riportata avanti: usa il suo sprint attuale.
+3. Aggiorna `userstory-spec.md`, `plan.md` e gli ADR con una sezione `## Rev R<n>` (solo i delta), quindi riparti dal §1. A fine round `sdd-closure` riscrive `closure-report.md` (R<n>) nello stesso formato F/A/T, aggiorna il tempo di lettura e lo riapre.
 ~~~~~~
 
 ### `.claude/skills/sdd-idea/SKILL.md`
@@ -1382,13 +1357,13 @@ Esito `FAIL` → crea o riapri i task interessati e torna al §2.
 ~~~~~~text
 ---
 name: sdd-idea
-description: Cattura e mantiene le idee nello stato `Backlog` di Backlog.md (future change / user story non ancora analizzate). Aggiungi, modifica, prioritizza, scarta. Un'idea si sceglie all'inizio della Fase 3 e diventa il task padre della change. Comando /sdd-idea.
+description: Cattura e mantiene le idee nello stato `Backlog` di Backlog.md (future user story / user story non ancora analizzate). Aggiungi, modifica, prioritizza, scarta. Un'idea si sceglie all'inizio della Fase 3 e diventa il task padre della user story. Comando /sdd-idea.
 argument-hint: "<testo idea> | list | prio TASK-N <High|Medium|Low> | move TASK-N <ordinal> | drop TASK-N"
 ---
 
 # SDD · Backlog di idee
 
-Un'idea = task Backlog.md con stato `Backlog`, label `idea`, **nessuna milestone, nessun padre**. Non è ancora una change: niente branch, niente plan, niente sprint. Viene raffinata dall'intervista della Fase 3 e poi convertita (`sdd-change-init` §B2).
+Un'idea = task Backlog.md con stato `Backlog`, label `idea`, **nessuna milestone, nessun padre**. Non è ancora una user story: niente branch, niente plan, niente sprint. Viene raffinata dall'intervista della Fase 3 e poi convertita (`sdd-userstory-init` §B2).
 
 ## Comandi
 | Richiesta | Azione |
@@ -1404,11 +1379,11 @@ Parcheggiare una richiesta durante l'intake della Fase 3 ("non ora") equivale ad
 
 ## Dopo ogni modifica
 1. `node .claude/kit/scripts/sdd-sprints.mjs sync --event "idea <aggiunta|modificata|scartata>: TASK-N"` (rigenera `SPRINTS.md`).
-2. **Nessun commit.** I file restano non committati e confluiscono nel primo commit `feat` della change successiva (CLAUDE.md §5).
+2. **Nessun commit.** I file restano non committati e confluiscono nel primo commit `feat` della user story successiva (CLAUDE.md §5).
 
 ## Regole
-- Il raffinamento (decisioni funzionali/tecniche/architetturali, AC, design) non avviene mai sull'idea: vive nell'intervista della Fase 3 e in `plan.md` / `change-spec.md`. Tieni la descrizione dell'idea a una riga di contesto.
-- Non creare mai identificativi `CHG-NNN` né milestone da questa skill.
+- Il raffinamento (decisioni funzionali/tecniche/architetturali, AC, design) non avviene mai sull'idea: vive nell'intervista della Fase 3 e in `plan.md` / `userstory-spec.md`. Tieni la descrizione dell'idea a una riga di contesto.
+- Non creare mai identificativi `US-NNN` né milestone da questa skill.
 - La CLI è l'unico scrittore di `backlog/`; `SPRINTS.md` è generato e non si modifica mai a mano.
 ~~~~~~
 
@@ -1417,7 +1392,7 @@ Parcheggiare una richiesta durante l'intake della Fase 3 ("non ora") equivale ad
 ~~~~~~text
 ---
 name: sdd-interview
-description: Fase 3 SDD. Intervista strutturata del tech lead (funzionale, tecnica, architetturale) tramite AskUserQuestion in plan mode; a fine intervista prepara il design, apre il feature branch e scrive le bozze di plan e change-spec e passa alla Fase 4 (approvazione unica sul plan completo). Si usa per ogni nuova richiesta di change; non assume mai.
+description: Fase 3 SDD. Intervista strutturata del tech lead (funzionale, tecnica, architetturale) tramite AskUserQuestion in plan mode; a fine intervista prepara il design, apre il feature branch e scrive le bozze di plan e userstory-spec e passa alla Fase 4 (approvazione unica sul plan completo). Si usa per ogni nuova richiesta di user story; non assume mai.
 ---
 
 # SDD · Interview
@@ -1425,11 +1400,11 @@ description: Fase 3 SDD. Intervista strutturata del tech lead (funzionale, tecni
 ## Precondizioni
 - Plan mode attivo (sola lettura), Profile `SET`. Prima l'intake: fino a 3 `sdd-explorer` in parallelo su aree distinte (context map; su greenfield può essere vuota).
 - Branch e bozze **non** esistono ancora: si creano a fine intervista (§4–§5).
-- **Scelta dell'idea**: se `backlog task list --plain -s Backlog` non è vuoto, chiedi prima con `AskUserQuestion`: `Nuova richiesta` · un'opzione per idea (fino a 3 per ordinal, `Other` = un altro TASK-ID) · `Parcheggia la richiesta come idea` (skill `sdd-idea`, l'intervista non parte). Un'idea scelta alimenta l'intervista come richiesta e viene convertita nel task padre della change a `sdd-change-init` §B2 (il suo ID si registra all'§A1b).
+- **Scelta dell'idea**: se `backlog task list --plain -s Backlog` non è vuoto, chiedi prima con `AskUserQuestion`: `Nuova richiesta` · un'opzione per idea (fino a 3 per ordinal, `Other` = un altro TASK-ID) · `Parcheggia la richiesta come idea` (skill `sdd-idea`, l'intervista non parte). Un'idea scelta alimenta l'intervista come richiesta e viene convertita nel task padre della user story a `sdd-userstory-init` §B2 (il suo ID si registra all'§A1b).
 - Se `CLAUDE.md §2 status: UNSET`, esegui **prima** la sezione Setup della skill `sdd-bootstrap`.
 
 ## Protocollo
-1. Tutte e tre le sezioni si chiedono per ogni change, nell'ordine **Funzionale → Tecnica → Architetturale**.
+1. Tutte e tre le sezioni si chiedono per ogni user story, nell'ordine **Funzionale → Tecnica → Architetturale**.
    - **Non assumere mai.** Una risposta già presente nella richiesta, nel codice, nel §2 Profile, negli ADR o in `docs/FUNCTIONAL_SPEC.md` diventa la prima opzione della domanda, etichettata `(Conferma: <fonte>)`: il tech lead la conferma o la cambia.
    - Una sezione sembra non applicabile (es. un refactor puro senza impatto funzionale)? Chiedi al tech lead di confermare `§<Sezione>: N/A — <motivo>`; saltala solo dopo la conferma.
    - Al massimo 4 domande per `AskUserQuestion`; aggiungi chiamate finché non resta alcun punto aperto.
@@ -1444,8 +1419,8 @@ description: Fase 3 SDD. Intervista strutturata del tech lead (funzionale, tecni
 
 | Area | Decisione | Fonte (TL / TL-confermato <…>) | Rationale |
 
-4. **Bozza di design**: delega a `sdd-architect` (step interno, `sdd-design-review`; il tech lead non lo lancia) le tabelle Design e Test design. Se la change non aggiunge né modifica classi, moduli o metodi pubblici, registra `Design: N/A — <motivo>` (confermato dal tech lead).
-5. **Hand-off**: `ExitPlanMode`; `sdd-change-init` §A (branch, cartella, bozze); scrivi il **recap F/A/T** proposto (Funzionale · Architetturale · Tecnico, una riga per decisione) in `plan.md` §0 e la Decision Log in §2, FR/NFR/AC in `change-spec.md`, le tabelle di design in plan §5–§6. Aggiorna `⏱ Reading time`. **Qui non si chiede alcuna approvazione**: prosegui direttamente alla Fase 4 (`sdd-plan-proposal`), il gate di approvazione unico sul plan completo.
+4. **Bozza di design**: delega a `sdd-architect` (step interno, `sdd-design-review`; il tech lead non lo lancia) le tabelle Design e Test design. Se la user story non aggiunge né modifica classi, moduli o metodi pubblici, registra `Design: N/A — <motivo>` (confermato dal tech lead).
+5. **Hand-off**: `ExitPlanMode`; `sdd-userstory-init` §A (branch, cartella, bozze); scrivi il **recap F/A/T** proposto (Funzionale · Architetturale · Tecnico, una riga per decisione) in `plan.md` §0 e la Decision Log in §2, FR/NFR/AC in `userstory-spec.md`, le tabelle di design in plan §5–§6. Aggiorna `⏱ Reading time`. **Qui non si chiede alcuna approvazione**: prosegui direttamente alla Fase 4 (`sdd-plan-proposal`), il gate di approvazione unico sul plan completo.
 
 ## Question bank (seleziona le domande pertinenti; ogni sezione va chiesta)
 
@@ -1460,14 +1435,14 @@ description: Fase 3 SDD. Intervista strutturata del tech lead (funzionale, tecni
 **Tecnica**
 - Librerie nuove e relativa licenza; versioni.
 - Modello di errore e validazione (conferma quello del Profile o devia).
-- Strategia di test per la change: ordine (conferma `test_strategy.order`), tipi, fixture, test double.
+- Strategia di test per la user story: ordine (conferma `test_strategy.order`), tipi, fixture, test double.
 - Performance budget; concorrenza.
 - Feature flag; backward compatibility; strategia di rollout.
 - Tooling: lint, format, codegen.
 
 **Architetturale**
 - Collocazione: quali aree di `architecture.package_layout` e quali `element_roles` sono coinvolti; aree o ruoli nuovi.
-- Pattern che il tech lead vuole applicare (o escludere) per questa change.
+- Pattern che il tech lead vuole applicare (o escludere) per questa user story.
 - Integrazione: sync o async, contratto, versioning; per topologie distribuite, quali servizi sono toccati.
 - Persistenza: modello, confini transazionali, consistenza, migrazioni.
 - Cross-cutting: authn/authz, osservabilità, resilienza, caching.
@@ -1479,13 +1454,13 @@ description: Fase 3 SDD. Intervista strutturata del tech lead (funzionale, tecni
 ~~~~~~text
 ---
 name: sdd-kit-evolve
-description: Modifica in corso della pipeline SDD stessa (fasi, regole, skill, agent, template, convenzioni), anche a change attiva. Classifica la richiesta (override di progetto o evoluzione del kit), propone un delta tabellare, applica dopo l'approvazione, incrementa la versione del kit e rigenera SETUP_PROMPT.it.md. Si usa quando il tech lead chiede di cambiare come funziona il workflow, non il prodotto.
+description: Modifica in corso della pipeline SDD stessa (fasi, regole, skill, agent, template, convenzioni), anche a user story attiva. Classifica la richiesta (override di progetto o evoluzione del kit), propone un delta tabellare, applica dopo l'approvazione, incrementa la versione del kit e rigenera SETUP_PROMPT.it.md. Si usa quando il tech lead chiede di cambiare come funziona il workflow, non il prodotto.
 ---
 
 # SDD · Kit evolution
 
 ## Trigger
-Il tech lead chiede di cambiare **il modo di lavorare**: una fase, un gate, il formato di un artefatto, un agent, una skill, una convenzione git o backlog. Vale in qualunque momento, anche a metà di una change.
+Il tech lead chiede di cambiare **il modo di lavorare**: una fase, un gate, il formato di un artefatto, un agent, una skill, una convenzione git o backlog. Vale in qualunque momento, anche a metà di una user story.
 Una richiesta che riguarda il prodotto segue invece la pipeline normale (Fasi 2–3).
 
 ## 1. Classificazione dello scope
@@ -1495,7 +1470,7 @@ Se lo scope non è esplicito, chiedilo con `AskUserQuestion`:
 |-------|----------------|---------------------------|------------------|
 | **Evoluzione del kit** (Raccomandato se la regola è generale) | `CLAUDE.md` §0–§8 e §10, `.claude/{skills,agents,kit}/**` | sì | sì |
 | **Override di progetto** | solo `CLAUDE.md §9` | no (il generatore azzera §9) | no |
-| **Una tantum** | nulla (vale per la sessione o la change corrente) | no | no |
+| **Una tantum** | nulla (vale per la sessione o la user story corrente) | no | no |
 
 ## 2. Delta proposal
 Mostra al tech lead:
@@ -1506,7 +1481,7 @@ Mostra al tech lead:
 
 più:
 - **Bump**: `MAJOR` (state machine o formato artefatti incompatibile) · `MINOR` (nuova skill, agent, fase o sezione) · `PATCH` (wording, chiarimenti).
-- **Impatto sulla change attiva**: da quale fase ha effetto, artefatti già prodotti da migrare (sì/no).
+- **Impatto sulla user story attiva**: da quale fase ha effetto, artefatti già prodotti da migrare (sì/no).
 
 Approvazione con `AskUserQuestion`: `Applica (Raccomandato)` · `Modifica il delta` · `Annulla`. Per delta MAJOR usa il plan mode (il plan file è la proposta di delta; esci con `ExitPlanMode`).
 
@@ -1514,15 +1489,15 @@ Approvazione con `AskUserQuestion`: `Applica (Raccomandato)` · `Modifica il del
 
 | Contesto | Branch | Commit |
 |----------|--------|--------|
-| Change attiva (`feature/CHG-*`) | stesso branch: il kit evolve insieme alla change | `chore(kit): <sintesi>`, separato dai commit `feat`/`fix` |
-| Nessuna change attiva | `kit/<slug>` da `main` | `chore(kit): <sintesi>` |
+| User story attiva (`feature/US-*`) | stesso branch: il kit evolve insieme alla user story | `chore(kit): <sintesi>`, separato dai commit `feat`/`fix` |
+| Nessuna user story attiva | `kit/<slug>` da `main` | `chore(kit): <sintesi>` |
 
 1. Applica i delta. Mantieni coerenti i riferimenti incrociati: tabella §3 di `CLAUDE.md`, sezione "Kit structure" del README, nomi di skill e agent.
 2. Aggiorna `.claude/kit/VERSION` (semver) e aggiungi in testa a `.claude/kit/KIT_CHANGELOG.md` la entry `## vX.Y.Z — YYYY-MM-DD` con Added, Changed e Removed.
 3. Rigenera il bundle con la skill `sdd-setup-prompt`: la validazione dei riferimenti deve passare.
 4. Esegui un unico commit che contenga delta, VERSION, KIT_CHANGELOG e SETUP_PROMPT.
 
-## 4. Hot reload (change attiva)
+## 4. Hot reload (user story attiva)
 - Prima della fase successiva rileggi i file del kit modificati: `CLAUDE.md` è caricato a inizio sessione, quindi le regole nuove vanno rilette esplicitamente.
 - Traccia l'evento sul task di chiusura: `backlog task edit <closure-task> --comment "[ORC] kit vX.Y.Z: <sintesi> · effetto da Fase N" --comment-author "@sdd-orchestrator"`.
 - Migra gli artefatti già prodotti (es. un template cambiato) solo se il tech lead lo conferma.
@@ -1542,27 +1517,27 @@ description: Fase 4 SDD. Completa la bozza `plan.md` sul feature branch e la sot
 # SDD · Plan proposal
 
 ## Input
-Context map (intake), Decision Log e **design proposto** (Fasi 2–3, `sdd-interview` / `sdd-bootstrap`), §2 Profile e ADR vigenti. Per change non banali delega la bozza di ADR, task breakdown e rischi a `sdd-architect` passandogli tutto l'input (design proposto incluso). Tu validi e rifinisci.
+Context map (intake), Decision Log e **design proposto** (Fasi 2–3, `sdd-interview` / `sdd-bootstrap`), §2 Profile e ADR vigenti. Per user story non banali delega la bozza di ADR, task breakdown e rischi a `sdd-architect` passandogli tutto l'input (design proposto incluso). Tu validi e rifinisci.
 
 ## Intervista opzionale
 Se la definizione dei task richiede decisioni che la Decision Log non copre (ordine delle wave, feature flag, rollout, alternative degli ADR, split dei task), chiedile prima con `AskUserQuestion`; altrimenti vai dritto ai file.
 
 ## Regole
-- Scrivi gli ADR proposti come bozze `docs/changes/CHG-NNN-<slug>/adr/ADR-NNNN-<slug>.md` (`templates/change/adr.md`, stato `Proposed`, numerazione come in `sdd-change-init` §B), ciascuna con `⏱ Reading time`, e aprile insieme al plan.
+- Scrivi gli ADR proposti come bozze `docs/userstories/US-NNN-<slug>/adr/ADR-NNNN-<slug>.md` (`templates/userstory/adr.md`, stato `Proposed`, numerazione come in `sdd-userstory-init` §B), ciascuna con `⏱ Reading time`, e aprile insieme al plan.
 - Il plan è indirizzato al tech lead: tecnico, denso, senza prosa introduttiva.
 - Il plan si apre con la **§0 Sintesi per il TL**: tre blocchi **Funzionale · Architetturale · Tecnico**, leggibili, ≤ ~5 righe ciascuno (cosa cambia e perché, dalla Decision Log). Segue il §5 con una riga per file / classe / metodo: firma completa e abstract della modifica.
 - Il change set §5 e il test plan §6 sono il design bozzato **verbatim**: nessuna rinomina, nessuna firma nuova, nessuna collocazione spostata da parte tua. Ciò che manca al design (es. un file richiesto dal breakdown) va aggiunto a §5/§6 e segnalato al tech lead nel verdetto. Diventano vincolanti all'approvazione.
 - Il test plan è sempre obbligatorio: file di test, classe di test e metodo di test per ogni AC.
-- I task del breakdown (diventano i **subtask** della change, la change stessa essendo il task padre nello sprint) devono avere file set disgiunti all'interno della stessa wave.
+- I task del breakdown (diventano i **subtask** della user story, la user story stessa essendo il task padre nello sprint) devono avere file set disgiunti all'interno della stessa wave.
 - Ogni task rispetta il **review budget** di CLAUDE.md §7 (o §9) e dichiara concern e size stimata; le eccezioni vanno motivate sotto la tabella §7 del plan.
-- Il plan rispetta il **review document budget** di CLAUDE.md §8 (≤ ~2 pagine): oltre il budget → proponi di spezzare la change, o sposta le tabelle di dettaglio (comprese quelle di design oltre ~60 righe) in file appendice linkati dal plan.
-- Il CHG-ID è quello assegnato da `sdd-change-init` §A.
-- Struttura: `.claude/kit/templates/change/plan.md`. Il plan **è** il `plan.md` della change (già sul branch, `Status: Draft`): l'approvazione cambia solo lo stato, **nessuna riscrittura**.
+- Il plan rispetta il **review document budget** di CLAUDE.md §8 (≤ ~2 pagine): oltre il budget → proponi di spezzare la user story, o sposta le tabelle di dettaglio (comprese quelle di design oltre ~60 righe) in file appendice linkati dal plan.
+- Il US-ID è quello assegnato da `sdd-userstory-init` §A.
+- Struttura: `.claude/kit/templates/userstory/plan.md`. Il plan **è** il `plan.md` della user story (già sul branch, `Status: Draft`): l'approvazione cambia solo lo stato, **nessuna riscrittura**.
 - La riga 2 riporta `⏱ Reading time: ~N min` (CLAUDE.md §8), ricalcolata a ogni round.
 
 ## Loop di review (round P<k>)
 1. Aggiorna il tempo di lettura, apri `plan.md` nell'editor, dai un breve verdetto in chat e chiedi con `AskUserQuestion` (`Approva il plan` · `Modifica (descrivi in Other)`).
-2. Approvato → `sdd-change-init` §B (plan `Approved`, backlog, ROADMAP), poi Fase 5.
+2. Approvato → `sdd-userstory-init` §B (plan `Approved`, backlog, ROADMAP), poi Fase 5.
 3. Non approvato → il tech lead descrive le modifiche; applicale **alla lettera** (una modifica a §5–§6 fa ri-derivare a `sdd-architect` task e bozze ADR coinvolti, `sdd-design-review` §2), poi riapri l'**intero plan aggiornato** e chiedi di nuovo. Nessun limite di iterazioni. L'esecuzione non parte mai prima dell'approvazione.
 
 ## Checklist prima di chiedere l'approvazione
@@ -1609,13 +1584,13 @@ Il bundle è deterministico, senza date né dati di progetto: §2 Profile e §9 
 ~~~~~~text
 ---
 name: sdd-sprint
-description: Ciclo di vita dello sprint sulle milestone Backlog.md (milestone `Sprint N` = sprint). Apertura, chiusura con carry-over automatico di storie e task non finiti, stato e rigenerazione di SPRINTS.md e dei docs di burndown per sprint. Comando /sdd-sprint; richiamata anche da sdd-change-init.
+description: Ciclo di vita dello sprint sulle milestone Backlog.md (milestone `Sprint N` = sprint). Apertura, chiusura con carry-over automatico di storie e task non finiti, stato e rigenerazione di SPRINTS.md e dei docs di burndown per sprint. Comando /sdd-sprint; richiamata anche da sdd-userstory-init.
 argument-hint: "[status | open | close | report]"
 ---
 
 # SDD · Sprint
 
-Modello: milestone `Sprint N` (`--due-date` opzionale) = sprint · task padre `CHG-NNN · …` = change/user story · subtask = task. Unità del burndown: **subtask non Done**. Lo sprint attivo è la milestone non archiviata di titolo `Sprint N` (al massimo una).
+Modello: milestone `Sprint N` (`--due-date` opzionale) = sprint · task padre `US-NNN · …` = user story/user story · subtask = task. Unità del burndown: **subtask non Done**. Lo sprint attivo è la milestone non archiviata di titolo `Sprint N` (al massimo una).
 
 ## Comandi
 | Comando | Azione |
@@ -1632,7 +1607,7 @@ Modello: milestone `Sprint N` (`--due-date` opzionale) = sprint · task padre `C
 4. `node .claude/kit/scripts/sdd-sprints.mjs sync --event "open"`.
 
 ## 2. Chiusura (+ apertura dello sprint successivo)
-Precondizioni: esiste uno sprint attivo. I task si leggono dalla working copy corrente: con una change in corso, esegui **sul branch di quella change** (Backlog.md non vede i task che esistono solo su altri branch). Mostra al tech lead l'elenco di ciò che verrà riportato avanti prima di applicare.
+Precondizioni: esiste uno sprint attivo. I task si leggono dalla working copy corrente: con una user story in corso, esegui **sul branch di quella user story** (Backlog.md non vede i task che esistono solo su altri branch). Mostra al tech lead l'elenco di ciò che verrà riportato avanti prima di applicare.
 L'ordine conta (righe del csv):
 1. `sync --event "close"`: riga finale dello sprint che si chiude (mentre è ancora l'unico sprint).
 2. Apri `Sprint N+1` come al §1 passi 1–3 (ancora senza sync).
@@ -1641,13 +1616,80 @@ L'ordine conta (righe del csv):
 5. `sync --event "carry-over in: <k> subtask"`: prima riga dello Sprint N+1 (`total` = subtask riportati).
 6. Nessun commit a sé (CLAUDE.md §5): i file confluiscono nel prossimo commit `feat`/`fix`.
 
-## 3. Collocazione di una nuova change (richiamata da `sdd-change-init` §A)
-`AskUserQuestion`: `Colloca nello Sprint N (attivo) (Raccomandato)` · `Chiudi lo Sprint N e apri lo Sprint N+1` (carry-over del lavoro non finito, poi la nuova change va nello N+1). Nessuno sprint attivo → aprine uno (§1). La scelta si registra nei metadata di `plan.md` e si **applica** a `sdd-change-init` §B2.
+## 3. Collocazione di una nuova user story (richiamata da `sdd-userstory-init` §A)
+`AskUserQuestion`: `Colloca nello Sprint N (attivo) (Raccomandato)` · `Chiudi lo Sprint N e apri lo Sprint N+1` (carry-over del lavoro non finito, poi la nuova user story va nello N+1). Nessuno sprint attivo → aprine uno (§1). La scelta si registra nei metadata di `plan.md` e si **applica** a `sdd-userstory-init` §B2.
 
 ## Regole
 - Uno sprint contiene i subtask tramite la **loro** milestone: ogni subtask si crea con `-m "Sprint N"` (Backlog.md non la eredita dal padre).
 - Lo storico del burndown esiste solo in `docs/sprints/S<N>.csv` (Backlog.md non salva la data di completamento); non modificare mai il csv a mano.
 - File generati: `SPRINTS.md` (indice root + backlog di idee), `docs/sprints/S<N>.md` (albero storie/task, burndown), `docs/sprints/S<N>.csv` (snapshot append-only). Gli sprint chiusi sono congelati.
+~~~~~~
+
+### `.claude/skills/sdd-userstory-init/SKILL.md`
+
+~~~~~~text
+---
+name: sdd-userstory-init
+description: Due parti. §A (fine intervista, Fasi 2-3 SDD, subito dopo ExitPlanMode) apre la user story - US-ID, feature branch, cartella docs/userstories, bozze di plan e userstory-spec. §B (fine Fase 4, subito dopo l'approvazione del plan) porta il plan a Approved, applica la scelta dello sprint, crea il task padre e i subtask su backlog.md e aggiorna la ROADMAP.
+---
+
+# SDD · User story init
+
+## A. Apertura user story (fine intervista nelle Fasi 2–3, subito dopo l'`ExitPlanMode`; nessuna approvazione qui, passaggio alla Fase 4)
+
+### A1. US-ID
+```bash
+ls docs/userstories | grep -oE '^US-[0-9]{3}' ; git branch --list 'feature/US-*'
+```
+`NNN = max + 1` (001 se vuoto). Slug kebab-case di al massimo 5 parole, dalla richiesta.
+
+### A1b. Idea e sprint (registrati ora, applicati nel §B2)
+1. **Idea**: se l'intervista è partita da un'idea (`sdd-interview`), annota il suo ID task. Altrimenti non c'è.
+2. **Sprint**: skill `sdd-sprint` §3: `AskUserQuestion` `Colloca nello Sprint N (attivo) (Raccomandato)` · `Chiudi lo Sprint N e apri lo Sprint N+1`; nessuno sprint attivo (progetto nuovo) → `Apri lo Sprint 1`. Il backlog non viene ancora toccato: una user story annullata deve lasciarlo intatto.
+
+### A2. Branch
+- Il working tree deve essere pulito, **tranne** cattura di idee e docs di sprint non committati (`backlog/`, `SPRINTS.md`, `docs/sprints/`, CLAUDE.md §5); se c'è altro di sporco, fermati e chiedi al tech lead.
+- Se il repo non ha commit: commit del kit `chore: bootstrap sdd kit` su `main`.
+- `git switch main && git switch -c feature/US-NNN-<slug>`. Se il tech lead ha indicato un'altra base, usa quella.
+
+### A3. Docs in bozza (delegabile a `sdd-doc-keeper`)
+`docs/userstories/US-NNN-<slug>/`:
+
+| File | Template | Stato |
+|------|----------|-------|
+| `plan.md` | `templates/userstory/plan.md` | metadata `Status: Draft`, `Sprint` (decisione dell'A1b) e `Idea` (ID task o `—`); §0–§3 (recap, Decision Log) e §5–§6 (design) scritti all'hand-off, modificati a ogni round P<k>; §4/§7–§9 aggiunti alla plan proposal (Fase 4) |
+| `userstory-spec.md` | `templates/userstory/userstory-spec.md` | FR/NFR/AC scritti all'hand-off, rifiniti con il plan |
+
+Dopo ogni aggiornamento: ricalcola la riga `⏱ Reading time` (CLAUDE.md §8) e apri il file nell'editor (`code -r <file>`; se non disponibile, indica il percorso).
+Nessun commit: le bozze restano non committate fino al primo `feat(US-NNN)` (CLAUDE.md §5). Se la user story viene annullata, scarta branch e cartella.
+
+## B. Approvazione (fine Fase 4, plan **approvato**)
+
+### B1. Docs
+- `plan.md`: `Status: Approved`, data di approvazione; contenuto **verbatim**, nessuna riscrittura.
+- ADR: le bozze `adr/ADR-NNNN-<slug>.md` esistono già (scritte da `sdd-plan-proposal`, stato `Proposed`); la numerazione `NNNN = max(docs/adr/ADR-*, docs/userstories/*/adr/ADR-*) + 1` si applica quando vengono redatte. Qui si verifica solo che non ci siano collisioni.
+- `changelog.md` da `templates/userstory/changelog.md`, sezioni vuote, compilate in Fase 6 (con `⏱ Reading time`).
+
+### B2. Backlog (skill `backlog-md`, `sdd-sprint`, `sdd-idea`)
+1. **Sprint**: applica la decisione dell'A1b con `sdd-sprint` (apri Sprint 1 / apri `Sprint N+1` e carry-over / niente se resta lo sprint attivo).
+2. **Task padre = la user story**:
+   - da un'idea: convertila sul posto, mantenendo il suo ID: `backlog task edit <TASK-I> -t "US-NNN · <titolo>" -s "To Do" -m "Sprint N" --add-label us-NNN --remove-label idea --type feature -d "<obiettivo 1 riga> · docs/userstories/US-NNN-<slug>/" --add-ref docs/userstories/US-NNN-<slug>/plan.md`;
+   - senza idea: `backlog task create "US-NNN · <titolo>" -m "Sprint N" -l us-NNN --type feature -d "<obiettivo 1 riga> · docs/userstories/US-NNN-<slug>/" --ref docs/userstories/US-NNN-<slug>/plan.md`.
+3. **Un subtask** per ogni riga del plan §7, nell'ordine topologico (`-m` è obbligatorio: la milestone non è ereditata):
+   ```bash
+   backlog task create "US-NNN · <task>" -p <ID-padre> -m "Sprint N" -l us-NNN,<area> --type <feature|fix|refactor|chore|docs|test> \
+     --priority <high|medium|low> -d "<scope + file set> · concern: <…> · size stim.: <LOC>/<file>" --ac "<AC-n ...>" --dep <TASK-x> \
+     --ref docs/userstories/US-NNN-<slug>/plan.md
+   ```
+4. Subtask finale `US-NNN · Verifica & chiusura` con `--dep` su tutti gli altri subtask. Raccoglie la verifica globale, il feedback del tech lead e i round di rework.
+5. Annota nel plan (tabella §7) gli ID reali (`TASK-x`, subtask `TASK-x.y`) e quello del padre nei metadata.
+6. `node .claude/kit/scripts/sdd-sprints.mjs sync --event "US-NNN aperta (+<k> task)"`.
+
+### B3. ROADMAP
+In `docs/ROADMAP.md` aggiungi o aggiorna la riga della user story con stato `🔵 In progress`.
+
+### B4. Nessun commit qui
+Il primo commit della user story avviene al PASS globale (Fase 6), così da minimizzare i commit.
 ~~~~~~
 
 ### `CLAUDE.md`
@@ -1664,7 +1706,7 @@ L'ordine conta (righe del csv):
 3. §2 Project Profile.
 4. Questo kit (§1, §3–§8) più skill, agent e template in `.claude/`.
 
-Un override vale per la change o la sessione corrente. Diventa persistente solo se il tech lead dice "sempre", "d'ora in poi" o "ricorda": in quel caso registralo in §9.
+Un override vale per la user story o la sessione corrente. Diventa persistente solo se il tech lead dice "sempre", "d'ora in poi" o "ricorda": in quel caso registralo in §9.
 Se la richiesta modifica **la pipeline in generale** (e non solo questo progetto), è un'evoluzione del kit: vedi §10.
 
 ## 1. Ruolo e registro
@@ -1686,52 +1728,52 @@ status: UNSET   # UNSET → il primo plan include il bootstrap (skill sdd-bootst
 
 ## 3. Pipeline (state machine)
 
-Non serve alcun comando dedicato: ogni fase parte da un prompt o dalla sua skill (`/sdd-*`). **Ogni richiesta di bootstrap o di change parte in plan mode** (sola lettura). Se una richiesta arriva fuori dal plan mode, entra in plan mode (`EnterPlanMode`). Le domande semplici e gli override espliciti ("fallo direttamente") sono esenti.
+Non serve alcun comando dedicato: ogni fase parte da un prompt o dalla sua skill (`/sdd-*`). **Ogni richiesta di bootstrap o di user story parte in plan mode** (sola lettura). Se una richiesta arriva fuori dal plan mode, entra in plan mode (`EnterPlanMode`). Le domande semplici e gli override espliciti ("fallo direttamente") sono esenti.
 
-**Draft-on-branch**: le Fasi 2 e 3 girano in plan mode (intake con `sdd-explorer`, intervista, bozza di design di `sdd-architect`). A intervista chiusa: `ExitPlanMode` (sblocca solo la scrittura), poi `sdd-change-init` §A apre la change (feature branch, cartella, bozze). L'intervista si chiude **senza approvazione**: le bozze passano direttamente alla Fase 4, che è l'**unico gate di approvazione** prima dell'esecuzione (design, task e ADR insieme). Da lì ogni punto di approvazione (Fasi 4, 7) è un file `.md` in `docs/changes/CHG-*/` **aperto nell'editor** (`code -r <file>`; se non disponibile, indica il percorso) e approvato con `AskUserQuestion`. La chat porta solo un breve verdetto, mai il documento. Ogni file aperto nell'editor mostra il suo `⏱ Reading time` (§8).
+**Draft-on-branch**: le Fasi 2 e 3 girano in plan mode (intake con `sdd-explorer`, intervista, bozza di design di `sdd-architect`). A intervista chiusa: `ExitPlanMode` (sblocca solo la scrittura), poi `sdd-userstory-init` §A apre la user story (feature branch, cartella, bozze). L'intervista si chiude **senza approvazione**: le bozze passano direttamente alla Fase 4, che è l'**unico gate di approvazione** prima dell'esecuzione (design, task e ADR insieme). Da lì ogni punto di approvazione (Fasi 4, 7) è un file `.md` in `docs/userstories/US-*/` **aperto nell'editor** (`code -r <file>`; se non disponibile, indica il percorso) e approvato con `AskUserQuestion`. La chat porta solo un breve verdetto, mai il documento. Ogni file aperto nell'editor mostra il suo `⏱ Reading time` (§8).
 
 | # | Fase | Trigger | Skill | Agent | Output |
 |---|------|---------|-------|-------|--------|
 | 1 | Setup del kit | kit assente o più vecchio | `SETUP_PROMPT.md` (`Esegui @SETUP_PROMPT.it.md`) | — | kit installato (commit su `main`) o aggiornato (branch `kit/upgrade-v*`) |
-| 2 | Bootstrap | profile UNSET, richiesta in plan mode | `sdd-bootstrap` → `sdd-change-init` §A | `sdd-explorer` ×N ∥ (brownfield) · `sdd-architect` | intervista F→T→A; a chiusura: branch `feature/CHG-001-project-setup`, bozza `plan.md` (recap F/A/T, Profile, design dello scaffolding), `change-spec.md`; nessuna approvazione, passaggio alla Fase 4 |
-| 3 | Intervista della change | richiesta di change in plan mode, profile SET (parte da una nuova richiesta o da un'idea del `Backlog`) | `sdd-interview` (bozza di design = step interno `sdd-design-review`) → `sdd-change-init` §A | `sdd-explorer` ×N ∥ · `sdd-architect` · main thread (`AskUserQuestion`) | intervista F→T→A; a chiusura: branch, bozza `plan.md` (§0–§3 recap + decisioni, §5–§6 design), `change-spec.md`; nessuna approvazione, passaggio alla Fase 4 |
-| 4 | Plan (gate di approvazione unico) | intervista Fase 2 o 3 chiusa, bozze scritte | `sdd-plan-proposal` → `sdd-change-init` §B | `sdd-architect` (opz.) | domande opzionali sulla definizione dei task; `plan.md` completo (design §5–§6 proposto, task, rischi) + bozze ADR aperti nell'editor; rifiutato → modifiche del TL (modifiche al design → l'architect ri-deriva task/ADR) → intero plan mostrato di nuovo; approvato (il design diventa vincolante) → stato `Approved`, sprint applicato, task padre + subtask, ROADMAP |
+| 2 | Bootstrap | profile UNSET, richiesta in plan mode | `sdd-bootstrap` → `sdd-userstory-init` §A | `sdd-explorer` ×N ∥ (brownfield) · `sdd-architect` | intervista F→T→A; a chiusura: branch `feature/US-001-project-setup`, bozza `plan.md` (recap F/A/T, Profile, design dello scaffolding), `userstory-spec.md`; nessuna approvazione, passaggio alla Fase 4 |
+| 3 | Intervista della user story | richiesta di user story in plan mode, profile SET (parte da una nuova richiesta o da un'idea del `Backlog`) | `sdd-interview` (bozza di design = step interno `sdd-design-review`) → `sdd-userstory-init` §A | `sdd-explorer` ×N ∥ · `sdd-architect` · main thread (`AskUserQuestion`) | intervista F→T→A; a chiusura: branch, bozza `plan.md` (§0–§3 recap + decisioni, §5–§6 design), `userstory-spec.md`; nessuna approvazione, passaggio alla Fase 4 |
+| 4 | Plan (gate di approvazione unico) | intervista Fase 2 o 3 chiusa, bozze scritte | `sdd-plan-proposal` → `sdd-userstory-init` §B | `sdd-architect` (opz.) | domande opzionali sulla definizione dei task; `plan.md` completo (design §5–§6 proposto, task, rischi) + bozze ADR aperti nell'editor; rifiutato → modifiche del TL (modifiche al design → l'architect ri-deriva task/ADR) → intero plan mostrato di nuovo; approvato (il design diventa vincolante) → stato `Approved`, sprint applicato, task padre + subtask, ROADMAP |
 | 5 | Esecuzione | plan **approvato** | `sdd-execute` | `sdd-developer` ×N ∥ | codice, test, trace backlog |
 | 6 | Verifica | task sviluppato (in loop con 5) | `sdd-execute` (loop di verifica, GLOBAL) | `sdd-verifier` (sempre un agent distinto) | task PASS → Done; PASS globale; `changelog.md`; commit `feat` |
 | 7 | Closure | verifica globale PASS | `sdd-closure` | — | `closure-report.md` (review F/A/T + tabella change set eseguito) aperto nell'editor → verifica finale del TL |
 | 7b | Rework | feedback del tech lead | `sdd-execute` (rework) | come Fasi 5–6 | torna a 5, **stesso branch**, poi di nuovo 7 |
-| 8 | Consolidate | change **approvata** | `sdd-consolidate` | `sdd-doc-keeper` | docs generali, ROADMAP, README, commit |
+| 8 | Consolidate | user story **approvata** | `sdd-consolidate` | `sdd-doc-keeper` | docs generali, ROADMAP, README, commit |
 
 Skill trasversali: `sdd-idea` (backlog di idee, `/sdd-idea`) · `sdd-sprint` (apertura/chiusura sprint, carry-over, burndown, `/sdd-sprint`) · `backlog-md` (convenzioni CLI e tracciamento) · `sdd-kit-evolve` (modifica della pipeline, §10) · `sdd-setup-prompt` (comando `/sdd-setup-prompt`).
 
-**Resume**: a inizio sessione, se il branch corrente è `feature/CHG-*`, leggi `docs/changes/<CHG>/plan.md` (stato `Draft` → riprendi alla Fase 4 (bozze dell'intervista già scritte; Fase 2/3 solo se mancano §0–§3); `Approved` → Fase 5+) e, dopo l'approvazione, `backlog task list --plain -l "<chg-NNN>"` (padre + subtask), e riprendi dalla fase in cui la change è rimasta.
+**Resume**: a inizio sessione, se il branch corrente è `feature/US-*`, leggi `docs/userstories/<US>/plan.md` (stato `Draft` → riprendi alla Fase 4 (bozze dell'intervista già scritte; Fase 2/3 solo se mancano §0–§3); `Approved` → Fase 5+) e, dopo l'approvazione, `backlog task list --plain -l "<us-NNN>"` (padre + subtask), e riprendi dalla fase in cui la user story è rimasta.
 
 ## 4. Convenzioni
 
 | Elemento | Formato |
 |----------|---------|
-| Change ID | `CHG-NNN` (3 cifre, progressivo) + slug kebab-case di al massimo 5 parole |
-| Branch | `feature/CHG-NNN-<slug>` creato da `main` |
-| Cartella change | `docs/changes/CHG-NNN-<slug>/` → `change-spec.md`, `plan.md`, `changelog.md`, `adr/ADR-NNNN-<slug>.md` |
+| User story ID | `US-NNN` (3 cifre, progressivo) + slug kebab-case di al massimo 5 parole |
+| Branch | `feature/US-NNN-<slug>` creato da `main` |
+| Cartella user story | `docs/userstories/US-NNN-<slug>/` → `userstory-spec.md`, `plan.md`, `changelog.md`, `adr/ADR-NNNN-<slug>.md` |
 | ADR | numerazione globale `ADR-NNNN`, stato `Proposed → Accepted → Superseded by ADR-XXXX` |
-| Requisiti | `FR-<CHG>-<n>` funzionali, `NFR-<CHG>-<n>` non funzionali, `AC-<n>` in Given/When/Then |
-| Backlog | milestone `Sprint N` = sprint (attivo = non archiviato; chiuso = archiviato) · task in stato `Backlog` + label `idea` = idea · **1 change = 1 task padre** `CHG-NNN · <titolo>` nello sprint (un'idea convertita sul posto) · i task del plan = suoi **subtask** (ciascuno con `-m "Sprint N"`, label `chg-NNN`); l'ultimo subtask è sempre `CHG-NNN · Verifica & chiusura`. Stati: `Backlog → To Do → In Progress → In Review → Done` |
+| Requisiti | `FR-<US>-<n>` funzionali, `NFR-<US>-<n>` non funzionali, `AC-<n>` in Given/When/Then |
+| Backlog | milestone `Sprint N` = sprint (attivo = non archiviato; chiuso = archiviato) · task in stato `Backlog` + label `idea` = idea · **1 user story = 1 task padre** `US-NNN · <titolo>` nello sprint (un'idea convertita sul posto) · i task del plan = suoi **subtask** (ciascuno con `-m "Sprint N"`, label `us-NNN`); l'ultimo subtask è sempre `US-NNN · Verifica & chiusura`. Stati: `Backlog → To Do → In Progress → In Review → Done` |
 | Docs di sprint | `SPRINTS.md` (root: backlog di idee + indice sprint) · `docs/sprints/S<N>.md` (storie/task, burndown) · `docs/sprints/S<N>.csv` (snapshot). Generati da `.claude/kit/scripts/sdd-sprints.mjs`, mai modificati a mano; unità del burndown = subtask non Done |
-| Template | `.claude/kit/templates/{change,project,report}/` |
+| Template | `.claude/kit/templates/{userstory,project,report}/` |
 | Docs generali | `docs/FUNCTIONAL_SPEC.md`, `docs/CHANGELOG.md`, `docs/adr/`, `docs/ROADMAP.md`, `SPRINTS.md`, `README.md` |
 
 ## 5. Git policy (hard rules)
 
 - **Mai merge verso `main`, mai push**, salvo richiesta esplicita del tech lead. Il merge lo fa il tech lead.
-- Il feature branch si crea quando l'intervista si chiude (Fasi 2–3, `sdd-change-init` §A); prima il plan mode è in sola lettura. Le bozze restano non committate fino al primo commit `feat(CHG-NNN)`. Change annullata: scarta branch e file.
+- Il feature branch si crea quando l'intervista si chiude (Fasi 2–3, `sdd-userstory-init` §A); prima il plan mode è in sola lettura. Le bozze restano non committate fino al primo commit `feat(US-NNN)`. User story annullata: scarta branch e file.
 - Mai commit su `main`. Unica eccezione: il commit iniziale del kit (`chore: bootstrap sdd kit`).
-- La cattura di idee (`sdd-idea`) e le operazioni di sprint (`sdd-sprint`) fatte fuori da una change restano **non committate** (`backlog/`, `SPRINTS.md`, `docs/sprints/`) e confluiscono nel primo commit `feat(CHG-NNN)` della change successiva, come le bozze; non rendono "sporco" il working tree per `sdd-change-init` §A.
-- Tutto il lavoro successivo all'approvazione del plan avviene sul feature branch della change.
+- La cattura di idee (`sdd-idea`) e le operazioni di sprint (`sdd-sprint`) fatte fuori da una user story restano **non committate** (`backlog/`, `SPRINTS.md`, `docs/sprints/`) e confluiscono nel primo commit `feat(US-NNN)` della user story successiva, come le bozze; non rendono "sporco" il working tree per `sdd-userstory-init` §A.
+- Tutto il lavoro successivo all'approvazione del plan avviene sul feature branch della user story.
 - Commit minimi, messaggi brevi in Conventional Commits:
-  - `feat(CHG-NNN): <titolo>`: implementazione, test, docs della change e backlog, al primo PASS globale.
-  - `fix(CHG-NNN): rework R<n> <sintesi>`: un commit per ogni round di rework.
-  - `docs(CHG-NNN): consolidate`: dopo l'approvazione.
-  - `chore(kit): <sintesi>`: evoluzione del kit, sul branch della change attiva oppure su `kit/<slug>` creato da `main`.
+  - `feat(US-NNN): <titolo>`: implementazione, test, docs della user story e backlog, al primo PASS globale.
+  - `fix(US-NNN): rework R<n> <sintesi>`: un commit per ogni round di rework.
+  - `docs(US-NNN): consolidate`: dopo l'approvazione.
+  - `chore(kit): <sintesi>`: evoluzione del kit, sul branch della user story attiva oppure su `kit/<slug>` creato da `main`.
 - Solo l'orchestratore (main thread) esegue i commit. I subagent non eseguono mai `git commit`, `switch`, `merge` o `push`.
 
 ## 6. Parallelismo
@@ -1744,7 +1786,7 @@ Skill trasversali: `sdd-idea` (backlog di idee, `/sdd-idea`) · `sdd-sprint` (ap
 
 - Loop dev ⇄ verifier: al massimo **3 iterazioni** per task. Oltre, escala al tech lead con `AskUserQuestion`.
 - **Verifica indipendente**: chi sviluppa non verifica mai. Ogni task e la verifica globale sono controllati da `sdd-verifier`, in una chiamata separata da quella del developer.
-- Un task è Done solo con verdetto PASS di `sdd-verifier` e tutti gli AC spuntati. Il tech lead approva una sola volta, alla fine della change (Fase 7).
+- Un task è Done solo con verdetto PASS di `sdd-verifier` e tutti gli AC spuntati. Il tech lead approva una sola volta, alla fine della user story (Fase 7).
 - Il design approvato dal TL (nomi, firme, collocazione, classi e metodi di test) è vincolante: una deviazione del developer è `BLOCKED` e torna al tech lead.
 - Un task parte solo quando tutti i task da cui dipende sono Done.
 - **Review budget** per task, così che ogni task resti reviewabile da un umano in una sola sessione:
@@ -1769,13 +1811,13 @@ Skill trasversali: `sdd-idea` (backlog di idee, `/sdd-idea`) · `sdd-sprint` (ap
 
   | Documento (punto di approvazione) | Limite default | Oltre il budget → |
   |-----------------------------------|----------------|-------------------|
-  | Plan (`plan.md`) | ≤ ~2 pagine (~120 righe) | spezza la change, o sposta le tabelle di dettaglio in file appendice linkati dal plan |
+  | Plan (`plan.md`) | ≤ ~2 pagine (~120 righe) | spezza la user story, o sposta le tabelle di dettaglio in file appendice linkati dal plan |
   | Tabelle di design (dentro il plan, Fase 4) | ≤ ~1 pagina (~60 righe) | dettaglio in un file appendice linkato dal plan |
   | Report di chiusura (Fase 7) | ≤ ~2 pagine (~100 righe) | referenzia i task già approvati, non ripeterli; sposta le tabelle di dettaglio in appendice |
-  | Ogni altra sintesi o report al tech lead (escalation, esito rework, consolidamento) | ≤ ~1 schermata (~40 righe) | i dettagli restano nei docs della change o sul task backlog; linkali |
+  | Ogni altra sintesi o report al tech lead (escalation, esito rework, consolidamento) | ≤ ~1 schermata (~40 righe) | i dettagli restano nei docs della user story o sul task backlog; linkali |
 
   Regole: prima la sintesi (verdetto, decisioni richieste), poi le tabelle · mai ripetere contenuti già approvati · link invece di copia · una riga per voce. L'orchestratore verifica il budget prima di presentare; un'eccezione si dichiara in una riga in cima al documento. Soglie diverse → §9.
-- **Tempo di lettura**: **ogni** `.md` che la pipeline apre nell'editor, per approvazione o informazione (plan, change-spec, bozze ADR, changelog, report di chiusura), riporta alla riga 2 `⏱ Reading time: ~N min`, con `N = ceil(parole / 200)` (`wc -w`), ricalcolato a ogni revisione (P<k>, R<n>). Le sintesi in chat sono esenti. I file generati (`SPRINTS.md`, `docs/sprints/*`) sono esenti: non sono documenti di approvazione.
+- **Tempo di lettura**: **ogni** `.md` che la pipeline apre nell'editor, per approvazione o informazione (plan, userstory-spec, bozze ADR, changelog, report di chiusura), riporta alla riga 2 `⏱ Reading time: ~N min`, con `N = ceil(parole / 200)` (`wc -w`), ricalcolato a ogni revisione (P<k>, R<n>). Le sintesi in chat sono esenti. I file generati (`SPRINTS.md`, `docs/sprints/*`) sono esenti: non sono documenti di approvazione.
 
 ## 9. Override persistenti
 
@@ -1785,8 +1827,8 @@ _(nessuno)_
 
 ## 10. Evoluzione della pipeline
 
-- La pipeline si può modificare **in qualunque momento**, anche a change attiva → skill `sdd-kit-evolve`. Il flusso è: classificazione dello scope (kit, override, una tantum) → delta tabellare → approvazione → applicazione → bump di `.claude/kit/VERSION` → `KIT_CHANGELOG.md` → rigenerazione del bundle.
-- Le modifiche fatte a metà di una change hanno effetto dalla fase successiva: rileggi i file modificati e traccia `[ORC] kit vX.Y.Z` sul task di chiusura.
+- La pipeline si può modificare **in qualunque momento**, anche a user story attiva → skill `sdd-kit-evolve`. Il flusso è: classificazione dello scope (kit, override, una tantum) → delta tabellare → approvazione → applicazione → bump di `.claude/kit/VERSION` → `KIT_CHANGELOG.md` → rigenerazione del bundle.
+- Le modifiche fatte a metà di una user story hanno effetto dalla fase successiva: rileggi i file modificati e traccia `[ORC] kit vX.Y.Z` sul task di chiusura.
 - `/sdd-setup-prompt` rigenera `SETUP_PROMPT.it.md`; `/sdd-setup-prompt --check` ne verifica l'allineamento. Il bundle è deterministico e azzera §2 e §9.
 - `SETUP_PROMPT.it.md` installa il kit sui progetti nuovi e aggiorna quelli esistenti (modalità upgrade, che preserva §2 e §9).
 ~~~~~~
