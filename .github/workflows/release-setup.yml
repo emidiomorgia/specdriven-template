@@ -1,0 +1,46 @@
+name: Release setup prompts
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  setup-prompts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Require tag on main
+        run: |
+          git merge-base --is-ancestor "$GITHUB_SHA" origin/main \
+            || { echo "::error::Tag $GITHUB_REF_NAME is not on main"; exit 1; }
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Check SETUP_PROMPT.md is up to date
+        run: node .claude/kit/build-setup-prompt.mjs --check
+
+      - name: Stage per-language bundles
+        run: |
+          mkdir -p dist/en dist/it
+          cp SETUP_PROMPT.md dist/en/SETUP_PROMPT.md
+          cp SETUP_PROMPT.it.md dist/it/SETUP_PROMPT.md
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: setup-prompt-en-${{ github.ref_name }}
+          path: dist/en/SETUP_PROMPT.md
+          if-no-files-found: error
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: setup-prompt-it-${{ github.ref_name }}
+          path: dist/it/SETUP_PROMPT.md
+          if-no-files-found: error
