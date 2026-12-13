@@ -39,17 +39,17 @@ No dedicated command is needed: every phase starts from a prompt or from its ski
 |---|-------|---------|-------|-------|--------|
 | 1 | Kit setup | kit missing or older | `SETUP_PROMPT.md` (`Run @SETUP_PROMPT.md`) | — | kit installed (commit on `main`) or upgraded (branch `kit/upgrade-v*`) |
 | 2 | Bootstrap | profile UNSET, request in plan mode | `sdd-bootstrap` → `sdd-change-init` §A | `sdd-explorer` ×N ∥ (brownfield) · `sdd-architect` | interview F→T→A; at close: branch `feature/CHG-001-project-setup`, draft `plan.md` (F/A/T recap, Profile, scaffolding design), `change-spec.md`; TL approves in editor |
-| 3 | Change interview | change request in plan mode, profile SET | `sdd-interview` (design draft = internal step `sdd-design-review`) → `sdd-change-init` §A | `sdd-explorer` ×N ∥ · `sdd-architect` · main thread (`AskUserQuestion`) | interview F→T→A; at close: branch, draft `plan.md` (§0–§3 recap + decisions, §5–§6 design), `change-spec.md`; TL approves or edits in editor |
-| 4 | Plan | Phase 2 or 3 approved | `sdd-plan-proposal` → `sdd-change-init` §B | `sdd-architect` (opt.) | optional questions on task definition; `plan.md` complete + ADR drafts opened in editor; rejected → TL edits → shown again; approved → status `Approved`, backlog, ROADMAP |
+| 3 | Change interview | change request in plan mode, profile SET (starts from a new request or from an idea of the `Backlog`) | `sdd-interview` (design draft = internal step `sdd-design-review`) → `sdd-change-init` §A | `sdd-explorer` ×N ∥ · `sdd-architect` · main thread (`AskUserQuestion`) | interview F→T→A; at close: branch, draft `plan.md` (§0–§3 recap + decisions, §5–§6 design), `change-spec.md`; TL approves or edits in editor |
+| 4 | Plan | Phase 2 or 3 approved | `sdd-plan-proposal` → `sdd-change-init` §B | `sdd-architect` (opt.) | optional questions on task definition; `plan.md` complete + ADR drafts opened in editor; rejected → TL edits → shown again; approved → status `Approved`, sprint applied, parent task + subtasks, ROADMAP |
 | 5 | Execute | plan **approved** | `sdd-execute` | `sdd-developer` ×N ∥ | code, tests, backlog trace |
 | 6 | Verify | task developed (loops with 5) | `sdd-execute` (verification loop, GLOBAL) | `sdd-verifier` (always a distinct agent) | task PASS → Done; global PASS; `changelog.md`; commit `feat` |
 | 7 | Closure | global verification PASS | `sdd-closure` | — | `closure-report.md` (F/A/T review + executed change table) opened in editor → TL final verification |
 | 7b | Rework | tech lead feedback | `sdd-execute` (rework) | as Phases 5–6 | back to 5, **same branch**, then 7 again |
 | 8 | Consolidate | change **approved** | `sdd-consolidate` | `sdd-doc-keeper` | general docs, ROADMAP, README, commit |
 
-Cross-cutting skills: `backlog-md` (CLI conventions and tracking) · `sdd-kit-evolve` (pipeline modification, §10) · `sdd-setup-prompt` (command `/sdd-setup-prompt`).
+Cross-cutting skills: `sdd-idea` (idea backlog, `/sdd-idea`) · `sdd-sprint` (sprint open/close, carry-over, burndown, `/sdd-sprint`) · `backlog-md` (CLI conventions and tracking) · `sdd-kit-evolve` (pipeline modification, §10) · `sdd-setup-prompt` (command `/sdd-setup-prompt`).
 
-**Resume**: at session start, if the current branch is `feature/CHG-*`, read `docs/changes/<CHG>/plan.md` (status `Draft` → resume at Phase 2/3/4 per the sections already filled; `Approved` → Phase 5+) and, once approved, `backlog task list --plain -m "<CHG>"`, and resume from the phase the change was left in.
+**Resume**: at session start, if the current branch is `feature/CHG-*`, read `docs/changes/<CHG>/plan.md` (status `Draft` → resume at Phase 2/3/4 per the sections already filled; `Approved` → Phase 5+) and, once approved, `backlog task list --plain -l "<chg-NNN>"` (parent + subtasks), and resume from the phase the change was left in.
 
 ## 4. Conventions
 
@@ -60,15 +60,17 @@ Cross-cutting skills: `backlog-md` (CLI conventions and tracking) · `sdd-kit-ev
 | Change folder | `docs/changes/CHG-NNN-<slug>/` → `change-spec.md`, `plan.md`, `changelog.md`, `adr/ADR-NNNN-<slug>.md` |
 | ADR | global numbering `ADR-NNNN`, status `Proposed → Accepted → Superseded by ADR-XXXX` |
 | Requirements | `FR-<CHG>-<n>` functional, `NFR-<CHG>-<n>` non-functional, `AC-<n>` in Given/When/Then |
-| Backlog | 1 change = 1 milestone `CHG-NNN <title>`; tasks labeled `chg-NNN`; the last task is always `CHG-NNN · Verification & closure` |
+| Backlog | milestone `Sprint N` = sprint (active = not archived; closed = archived) · task in status `Backlog` + label `idea` = idea · **1 change = 1 parent task** `CHG-NNN · <title>` in the sprint (an idea converted in place) · plan tasks = its **subtasks** (each with `-m "Sprint N"`, label `chg-NNN`); the last subtask is always `CHG-NNN · Verification & closure`. Statuses: `Backlog → To Do → In Progress → In Review → Done` |
+| Sprint docs | `SPRINTS.md` (root: idea backlog + sprint index) · `docs/sprints/S<N>.md` (stories/tasks, burndown) · `docs/sprints/S<N>.csv` (snapshots). Generated by `.claude/kit/scripts/sdd-sprints.mjs`, never edited by hand; burndown unit = subtasks not Done |
 | Templates | `.claude/kit/templates/{change,project,report}/` |
-| General docs | `docs/FUNCTIONAL_SPEC.md`, `docs/CHANGELOG.md`, `docs/adr/`, `docs/ROADMAP.md`, `README.md` |
+| General docs | `docs/FUNCTIONAL_SPEC.md`, `docs/CHANGELOG.md`, `docs/adr/`, `docs/ROADMAP.md`, `SPRINTS.md`, `README.md` |
 
 ## 5. Git policy (hard rules)
 
 - **Never merge into `main`, never push**, unless the tech lead explicitly asks. The tech lead does the merge.
 - The feature branch is created when the interview closes (Phases 2–3, `sdd-change-init` §A); before that plan mode is read-only. Drafts stay uncommitted until the first `feat(CHG-NNN)` commit. A cancelled change: discard branch and files.
 - Never commit on `main`. Sole exception: the kit's initial commit (`chore: bootstrap sdd kit`).
+- Idea capture (`sdd-idea`) and sprint operations (`sdd-sprint`) made outside a change stay **uncommitted** (`backlog/`, `SPRINTS.md`, `docs/sprints/`) and go into the next change's first `feat(CHG-NNN)` commit, like drafts; they do not make the working tree "dirty" for `sdd-change-init` §A.
 - All work after plan approval happens on the change's feature branch.
 - Minimal commits, short Conventional Commits messages:
   - `feat(CHG-NNN): <title>`: implementation, tests, change docs and backlog, at the first global PASS.
@@ -118,7 +120,7 @@ Cross-cutting skills: `backlog-md` (CLI conventions and tracking) · `sdd-kit-ev
   | Any other summary or report to the tech lead (escalations, rework outcome, consolidation) | ≤ ~1 screen (~40 lines) | details stay in the change docs or on the backlog task; link them |
 
   Rules: summary first (verdict, decisions needed), then tables · never repeat content already approved · link instead of copy · one line per item. The orchestrator checks the budget before presenting; an exception is stated in one line at the top of the document. Different thresholds → §9.
-- **Reading time**: **every** `.md` the pipeline opens in the editor, for approval or for information (plan, change-spec, ADR drafts, changelog, closure report), carries on line 2 `⏱ Reading time: ~N min`, with `N = ceil(words / 200)` (`wc -w`), recomputed at every revision (D<k>, P<k>, R<n>). Chat summaries are exempt.
+- **Reading time**: **every** `.md` the pipeline opens in the editor, for approval or for information (plan, change-spec, ADR drafts, changelog, closure report), carries on line 2 `⏱ Reading time: ~N min`, with `N = ceil(words / 200)` (`wc -w`), recomputed at every revision (D<k>, P<k>, R<n>). Chat summaries are exempt. Generated files (`SPRINTS.md`, `docs/sprints/*`) are exempt: they are not approval documents.
 
 ## 9. Persistent overrides
 

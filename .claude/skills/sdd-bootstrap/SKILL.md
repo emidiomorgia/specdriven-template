@@ -27,7 +27,7 @@ The tech lead is the solution architect: the interview is **detailed** and **ass
 
 Closing, in this order:
 1. Delegate to `sdd-architect` the **scaffolding design draft** (tables Design + Test design, as in `sdd-design-review`) from the answers.
-2. `ExitPlanMode`, then `sdd-change-init` §A (branch, folder, drafts).
+2. `ExitPlanMode`, then `sdd-change-init` §A (branch, folder, drafts). No sprint exists yet: A1b records `Open Sprint 1` (end date asked by `sdd-sprint` §1; applied at §B2, together with CHG-001's parent task and subtasks).
 3. Write into CHG-001's draft `plan.md`: §0 **F/A/T recap** (Functional · Architectural · Technical, one line per decision), the `Project Profile` section (below), the Decision Log and the scaffolding design in §5–§6; seed `change-spec.md` with block F. Update `⏱ Reading time`, open `plan.md` in the editor, short verdict in chat.
 4. `AskUserQuestion` (`Approve` · `Edit (describe in Other)`): edits applied literally to the file, which is re-opened; loop (rounds D<k>) until approved. Then Phase 4 (`sdd-plan-proposal`) defines tasks and ADR drafts.
 
@@ -83,4 +83,4 @@ ci: <provider|none>
 1. Write the Profile block into `CLAUDE.md` between `SDD:PROFILE:BEGIN/END`.
 2. Apply the scaffolding, then verify that `commands.build`, `commands.test` and `commands.lint` are green.
 3. Regenerate `README.md` from `.claude/kit/templates/project/README.md`.
-4. In `backlog/config.yml` set `project_name` and extend `labels` with the architectural areas of `package_layout`.
+4. In `backlog/config.yml` set `project_name` and extend `labels` with the architectural areas of `package_layout` (`statuses` already include `Backlog` and `In Review`, set by `.claude/kit/setup.mjs`).

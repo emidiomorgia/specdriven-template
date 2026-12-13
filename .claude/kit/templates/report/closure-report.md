@@ -37,6 +37,6 @@
 - [ ] Docs in `docs/changes/CHG-NNN-<slug>/` consistent with the code
 
 ### Traceability
-Spec · Plan · ADR · Changelog in `docs/changes/CHG-NNN-<slug>/` · Backlog: milestone `CHG-NNN <Title>` (`backlog board`) · Task sizes and budget: see backlog / `changelog.md`
+Spec · Plan · ADR · Changelog in `docs/changes/CHG-NNN-<slug>/` · Backlog: parent task `CHG-NNN · <Title>` in `Sprint N` (`backlog board`) · burndown: `docs/sprints/S<N>.md` · Task sizes and budget: see backlog / `changelog.md`
 
 > ⚠️ No merge performed. Awaiting tech lead approval. If you request changes, the next round re-presents this review (R<n+1>).

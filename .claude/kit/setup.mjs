@@ -25,12 +25,12 @@ if (!existsSync(cfg)) {
   log('backlog init');
 }
 let y = readFileSync(cfg, 'utf8');
-y = y.replace(/^statuses:.*$/m, 'statuses: ["To Do", "In Progress", "In Review", "Done"]')
+y = y.replace(/^statuses:.*$/m, 'statuses: ["Backlog", "To Do", "In Progress", "In Review", "Done"]')
      .replace(/^labels:.*$/m, 'labels: ["rework"]')
      .replace(/^remote_operations:.*$/m, `remote_operations: ${hasRemote}`)
      .replace(/^auto_commit:.*$/m, 'auto_commit: false');
 writeFileSync(cfg, y);
-log('backlog/config.yml patched (statuses + In Review, auto_commit false)');
+log('backlog/config.yml patched (statuses + Backlog, In Review; auto_commit false)');
 
 // 3. docs skeleton (does not overwrite)
 const files = {

@@ -14,10 +14,10 @@ Delegable to `sdd-doc-keeper` with input `CHG-NNN-<slug>`.
 | `docs/CHANGELOG.md` | New entry at the top: `## [CHG-NNN] <title> — YYYY-MM-DD`, with Added/Changed/Fixed/Removed condensed from `changelog.md` (all rounds). |
 | `docs/ROADMAP.md` | Change row → `✅ Approved · merge pending`; update the progress counter. |
 | `README.md` | Update features, stack, quickstart and architecture if the change touches them. Style of the template `templates/project/README.md`. |
-| Backlog | `Verification & closure` task → `Done`, Final Summary `Approved by TL on YYYY-MM-DD, round R<n>`. |
+| Backlog | `Verification & closure` subtask → `Done`, Final Summary `Approved by TL on YYYY-MM-DD, round R<n>`; **parent task** (the change) → `Done` with the same note; then `node .claude/kit/scripts/sdd-sprints.mjs sync --event "CHG-NNN done"` (burndown, `SPRINTS.md`). |
 
 Then:
 1. `git add -A && git commit -m "docs(CHG-NNN): consolidate"`
 2. Tell the tech lead the branch is ready, suggesting (without running them):
    `git switch main && git merge --no-ff feature/CHG-NNN-<slug>`
-3. After the merge (at the next resume on `main`, if the branch turns out merged): ROADMAP → `🟢 Merged` and `backlog milestone archive "CHG-NNN <title>"`. This update goes into the next change's commit.
+3. After the merge (at the next resume on `main`, if the branch turns out merged): ROADMAP → `🟢 Merged`. This update goes into the next change's commit. Milestones are sprints: they are closed with `/sdd-sprint close`, never per change.

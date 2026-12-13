@@ -17,7 +17,7 @@ If the task definition needs decisions the Decision Log does not cover (wave ord
 - The plan opens with **§0 TL summary**: three blocks **Functional · Architectural · Technical**, human readable, ≤ ~5 lines each (what changes and why, from the Decision Log). §5 follows with one row per file / class / method: full signature and abstract of the change.
 - §5 change set and §6 test plan are the TL-approved design **verbatim**: no renaming, no new signatures, no moved placement. Anything missing from the design (e.g. a file needed by the breakdown) reopens `sdd-design-review` for that element.
 - The test plan is always mandatory: test file, test class and test method for each AC.
-- The breakdown's tasks must have disjoint file sets within the same wave.
+- The breakdown's tasks (they become the change's **subtasks**, the change itself being the parent task in the sprint) must have disjoint file sets within the same wave.
 - Every task respects the **review budget** of CLAUDE.md §7 (or §9) and declares concern and estimated size; exceptions must be motivated under the plan's §7 table.
 - The plan respects the **review document budget** of CLAUDE.md §8 (≤ ~2 pages): over budget → propose splitting the change, or move detail tables to appendix files linked from the plan.
 - The CHG-ID is the one assigned at `sdd-change-init` §A.
