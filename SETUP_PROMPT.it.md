@@ -1,15 +1,15 @@
-# SDD Kit v3.0.1 — Setup Prompt
+# SDD Kit v1.0.0 — Setup Prompt
 
 > Prompt self-contained per **installare o aggiornare** la pipeline Spec-Driven Development in un progetto, agnostica rispetto a stack e architettura.
 > **Uso**: apri Claude Code nella root del progetto e scrivi `Esegui @SETUP_PROMPT.it.md`.
-> Generato da `/sdd-setup-prompt` (`node .claude/kit/build-setup-prompt.mjs`). Non modificarlo a mano. Bundle `02e60d1940b9` · 34 file.
+> Generato da `/sdd-setup-prompt` (`node .claude/kit/build-setup-prompt.mjs`). Non modificarlo a mano. Bundle `e20ad8706c4f` · 34 file.
 
 ## Istruzioni per Claude
 
-Determina la modalità: **install** se `.claude/kit/VERSION` non esiste, altrimenti **upgrade** (confronta la versione installata con v3.0.1; se è uguale o superiore, fermati e riporta lo stato). Esegui in ordine, senza plan e senza intervista: il setup di prodotto avviene al primo plan con la skill `sdd-bootstrap`.
+Determina la modalità: **install** se `.claude/kit/VERSION` non esiste, altrimenti **upgrade** (confronta la versione installata con v1.0.0; se è uguale o superiore, fermati e riporta lo stato). Esegui in ordine, senza plan e senza intervista: il setup di prodotto avviene al primo plan con la skill `sdd-bootstrap`.
 
 1. **Preflight**: verifica `git --version`, `node --version` (>= 18) e `backlog --version`. Se la CLI Backlog.md manca, chiedi conferma e installala con `npm i -g backlog.md`.
-2. **Branch**: in upgrade, se il working tree non è pulito fermati. Lavora su `kit/upgrade-v3.0.1` creato da `main`, mai direttamente su `main`.
+2. **Branch**: in upgrade, se il working tree non è pulito fermati. Lavora su `kit/upgrade-v1.0.0` creato da `main`, mai direttamente su `main`.
 3. **Scrittura**: crea o sovrascrivi **verbatim** ogni file della sezione *Files*. Il contenuto è quello compreso tra le fence `~~~~~~`. Eccezioni:
    - `CLAUDE.md`: in upgrade **preserva** i blocchi `SDD:PROFILE` e `SDD:OVERRIDES` esistenti; in install, se esiste già un `CLAUDE.md` non-kit, sposta le sue istruzioni in §9 Override.
    - **Migrazione del Profile** (solo upgrade): applica al Profile preservato ogni sezione `### Migration` di `.claude/kit/KIT_CHANGELOG.md` per le versioni successive a quella installata, in ordine crescente. Un valore non mappabile non si indovina mai: chiedilo al tech lead con `AskUserQuestion`.
@@ -18,7 +18,7 @@ Determina la modalità: **install** se `.claude/kit/VERSION` non esiste, altrime
 5. **Verifica**: `node .claude/kit/build-setup-prompt.mjs --check` deve dare exit 0. Il confronto è esatto perché §2 e §9 vengono neutralizzati.
 6. **Commit**:
    - install su `main`: `chore: bootstrap sdd kit` (unica eccezione al divieto di commit su main);
-   - upgrade su branch: `chore(kit): upgrade to v3.0.1`, senza merge.
+   - upgrade su branch: `chore(kit): upgrade to v1.0.0`, senza merge.
 7. **Report**: tabella dei file `A/M/D`, versione da → a, estratto di `.claude/kit/KIT_CHANGELOG.md` per le versioni nuove, e il prossimo passo (plan mode + `/sdd-bootstrap` per un nuovo progetto, oppure merge manuale del branch di upgrade).
 
 ## Manifest
@@ -31,7 +31,7 @@ Determina la modalità: **install** se `.claude/kit/VERSION` non esiste, altrime
 | `.claude/agents/sdd-explorer.md` | `fa33e2808eab` |
 | `.claude/agents/sdd-verifier.md` | `2f42388d581d` |
 | `.claude/kit/build-setup-prompt.mjs` | `38ea9685fe8f` |
-| `.claude/kit/KIT_CHANGELOG.md` | `9fa149e7ebbd` |
+| `.claude/kit/KIT_CHANGELOG.md` | `a9ac6271ba27` |
 | `.claude/kit/scripts/sdd-sprints.mjs` | `5f80d552297d` |
 | `.claude/kit/setup.mjs` | `410d0033a0b7` |
 | `.claude/kit/templates/project/adr-index.md` | `f286990eeacd` |
@@ -44,7 +44,7 @@ Determina la modalità: **install** se `.claude/kit/VERSION` non esiste, altrime
 | `.claude/kit/templates/userstory/changelog.md` | `10e32941521f` |
 | `.claude/kit/templates/userstory/plan.md` | `74c048ba09ac` |
 | `.claude/kit/templates/userstory/userstory-spec.md` | `abef1d325032` |
-| `.claude/kit/VERSION` | `892bef45a1a5` |
+| `.claude/kit/VERSION` | `92521fc3cbd9` |
 | `.claude/skills/backlog-md/SKILL.md` | `9e9222deb09a` |
 | `.claude/skills/sdd-bootstrap/SKILL.md` | `71215ae494ea` |
 | `.claude/skills/sdd-closure/SKILL.md` | `3fdc6944ff99` |
@@ -324,154 +324,17 @@ if (check) {
 ~~~~~~text
 # SDD Kit — Changelog
 
-## v3.0.1 — 2026-12-14
+## v1.0.0 — 2026-12-14
 ### Added
-- Workflow di release del repository `.github/workflows/release-setup.yml` (solo repo del kit, non incluso nel bundle): il push di un tag `v*` su `main` pubblica una GitHub Release con i soli asset `SETUP_PROMPT.md` (EN) e `SETUP_PROMPT.it.md` (IT). Fallisce se il tag non è su `main` o se `SETUP_PROMPT.md` è obsoleto.
-- README (EN+IT): la struttura del kit elenca il workflow; la checklist di release aggiunge il passo del tag.
-
-## v3.0.0 — 2026-12-14
-### Changed
-- **"Change" → "user story"** ovunque (l'unità di lavoro è il task padre di uno sprint, scomposto in task). Mai pubblicato prima: nessun percorso di migrazione da `CHG-*`.
-
-| Prima | Dopo |
-|-------|------|
-| change · richiesta di change · Intervista della change | user story · richiesta di user story · Intervista della user story |
-| `CHG-NNN` · `FR-<CHG>-<n>` | `US-NNN` · `FR-<US>-<n>` |
-| `feature/CHG-NNN-<slug>` | `feature/US-NNN-<slug>` |
-| `docs/changes/CHG-NNN-<slug>/` · `change-spec.md` | `docs/userstories/US-NNN-<slug>/` · `userstory-spec.md` |
-| skill `sdd-change-init` · `templates/change/` | skill `sdd-userstory-init` · `templates/userstory/` |
-| label `chg-nnn` · task `CHG-NNN · <titolo>` · commit `feat(CHG-NNN)` | label `us-nnn` · task `US-NNN · <titolo>` · commit `feat(US-NNN)` |
-
-  Il "change set" (la tabella di design file/classe/metodo) mantiene il nome.
-### Added
-- **Grafici di avanzamento dello sprint** (`sdd-sprints.mjs`): una torta Mermaid (task Done vs aperti) e un bar chart per stato, accanto al burndown in `docs/sprints/S<N>.md` (sprint chiuso: Done vs Riportati) e ripetuti per lo sprint attivo in `SPRINTS.md`.
-- README (EN+IT): sezione "Compatibilità con Backlog.md e pagine di tracking" (dati `backlog/` nativi, `SPRINTS.md`, `docs/sprints/S<N>.md`, `docs/ROADMAP.md`, `backlog board|browser`); grafici di avanzamento nell'esempio sprint.
-
-## v2.3.0 — 2026-12-13
-### Changed
-- **Gate di approvazione unico prima dell'esecuzione.** L'intervista (Fasi 2–3) non termina più con un'approvazione: scrive le bozze (recap, Decision Log, design proposto in plan §5–§6, `change-spec.md`) e passa alla Fase 4, dove il `plan.md` completo (design, task, bozze ADR, rischi) viene approvato una sola volta (round P<k>). Round D<k> rimossi.
-- Il design diventa vincolante all'approvazione del plan (prima: al gate di design). Una modifica al design al gate fa ri-derivare a `sdd-architect` task e bozze ADR coinvolti; l'intero plan viene riaperto.
-- Le tabelle di design oltre ~60 righe vanno in un file appendice linkato dal plan (CLAUDE.md §8); i round di design per area sono rimossi.
-- Toccati: CLAUDE.md §3 (draft-on-branch, righe 2–4, resume), §4/§8; skill `sdd-interview`, `sdd-bootstrap`, `sdd-design-review`, `sdd-plan-proposal`, `sdd-change-init`; agent `sdd-architect`; template del plan (titoli §5/§6, riga Decision Log); README.
-### Migration
-- Change in corso su feature branch con `Status: Draft` e §5–§6 già scritti: riprendi alla Fase 4 (`sdd-plan-proposal`); nessuna riscrittura degli artefatti. La riga Decision Log `approvato al round D<k>` resta valida come storico.
-
-## v2.2.0 — 2026-12-13
-### Added
-- **Modello a sprint su Backlog.md**: milestone `Sprint N` = sprint · task padre `CHG-NNN · <titolo>` = change (user story) · subtask = task del plan. I subtask portano la propria `-m "Sprint N"` (Backlog.md non la eredita).
-- **Backlog di idee**: task in stato `Backlog` (label `idea`, nessuna milestone). Nuova skill `sdd-idea` (`/sdd-idea`: aggiungi, list, prio, move, drop). La Fase 3 parte da una nuova richiesta o da un'idea, che viene convertita sul posto nel task padre della change (`sdd-change-init` §B2).
-- Nuova skill `sdd-sprint` (`/sdd-sprint`: status, open, close, report). Domanda di collocazione a ogni nuova change: sprint attivo, oppure chiudilo e apri il successivo; la chiusura riporta allo sprint nuovo ogni task padre e subtask non Done e archivia la vecchia milestone. Lo Sprint 1 si apre con CHG-001.
-- **Docs di sprint generati** da `.claude/kit/scripts/sdd-sprints.mjs` (`sync [--event]`): `SPRINTS.md` (root: backlog di idee + indice sprint), `docs/sprints/S<N>.md` (albero storie/task + burndown mermaid, anche per lo sprint in corso, congelato alla chiusura), `docs/sprints/S<N>.csv` (snapshot append-only a ogni cambio di stato; unità del burndown = subtask non Done).
-- Metadata del template plan: `Sprint`, `Idea`, `Task padre`.
-### Changed
-- Stati del backlog: `Backlog → To Do → In Progress → In Review → Done` (`setup.mjs` scrive `statuses:` in `backlog/config.yml`, unico editing diretto di `backlog/` ammesso, la CLI lo rifiuta).
-- `sdd-change-init` §A1b registra la decisione su idea e sprint; §B2 le applica e crea padre + subtask (niente più milestone per change). `sdd-execute`, `sdd-closure`, `sdd-consolidate`: stato del task padre (`In Progress` in Fase 5, `Done` al consolidate), `[TL#R<n>]` sul padre, snapshot del burndown a ogni subtask Done.
-- Il resume filtra per label `chg-NNN`. Colonna ROADMAP `Milestone` → `Sprint`.
-- CLAUDE.md §5: cattura di idee e operazioni di sprint restano non committate fino al prossimo commit `feat` e non contano come working tree sporco a `sdd-change-init` §A. §8: i docs di sprint generati sono esenti dalla riga reading time.
-### Migration
-- Progetti con una milestone per change: le milestone esistenti non vengono convertite in automatico; apri lo `Sprint 1` con `/sdd-sprint open` e crea le nuove change sotto di esso. Le vecchie milestone `CHG-*` possono restare o essere archiviate a mano.
-
-## v2.1.0 — 2026-12-13
-### Added
-- Modello di fasi rinumerato **1–8**: 1 Setup del kit · 2 Bootstrap · 3 Intervista della change · 4 Plan · 5 Esecuzione · 6 Verifica · 7 Closure (7b Rework) · 8 Consolidate. Comando manuale per ogni fase documentato nel README.
-- Tempo di lettura su **ogni** `.md` aperto nell'editor, anche quelli informativi: bozze ADR e `changelog.md` (template aggiornati).
-- La fase di plan può aprirsi con un'intervista opzionale sulla definizione dei task; le bozze ADR vengono scritte e aperte con il plan.
-### Changed
-- Il branch non nasce più a inizio Fase 1: l'intervista (bootstrap o change) gira in plan mode (sola lettura); a fine intervista `ExitPlanMode` → `sdd-change-init` §A apre branch, cartella e bozze → file aperti nell'editor per l'approvazione (round D<k>).
-- Ordine dell'intervista **Funzionale → Tecnico → Architetturale** (era F → A → T); il recap mantiene gli assi Funzionale · Architetturale · Tecnico.
-- La design review è ora uno step interno di `sdd-interview` / `sdd-bootstrap` (nessun comando manuale): le tabelle di design si approvano insieme al recap in `plan.md`.
-- Bootstrap = sola change CHG-001 di setup del progetto; la prima feature è CHG-002. L'intake (`sdd-explorer`) non è più una fase a sé: apre le Fasi 2–3.
-- `sdd-change-init` §B: i file ADR esistono già come bozze; §B porta il plan a `Approved`, crea backlog e ROADMAP.
-- README (EN/IT) riscritti: grafico della pipeline, ciclo completo a prompt e con comandi manuali, guide a installazione, upgrade e manutenzione del kit.
-
-## v2.0.0 — 2026-12-13
-### Added
-- Draft-on-branch: il feature branch e le bozze `plan.md` / `change-spec.md` esistono dall'inizio della Fase 1 (`sdd-change-init` §A). Ogni punto di approvazione (recap F/A/T, round di design, plan, report di chiusura) è un file `.md` **aperto nell'editor** e approvato con `AskUserQuestion`; la chat porta solo un breve verdetto.
-- Tempo di lettura: ogni `.md` sottoposto ad approvazione riporta `⏱ Reading time: ~N min` alla riga 2 (`ceil(parole/200)`), ricalcolato a ogni revisione (CLAUDE.md §8, template).
-- Il report di chiusura è un file: `docs/changes/CHG-*/closure-report.md`, riscritto a ogni round di rework.
-### Changed
-- Il plan mode copre solo la Fase 0 e termina con `ExitPlanMode` (sblocca solo la scrittura); `ExitPlanMode` non approva più il plan.
-- `sdd-change-init` diviso in §A Apertura change (Fase 1) e §B Approvazione (Fase 3: stato del plan, file ADR, backlog, ROADMAP). Template plan: stato `Draft → Approved`.
-- La regola Resume legge lo stato del plan (`Draft`/`Approved`). Il bootstrap (CHG-001) segue lo stesso loop: Profile e recap vivono nel suo `plan.md`.
-
-## v1.6.0 — 2026-12-12
-### Added
-- Formato Funzionale · Architetturale · Tecnico (F/A/T) per ogni punto di contatto con il tech lead: recap dell'intervista (`sdd-interview`, `sdd-bootstrap`), §0 Sintesi per il TL del plan, review di chiusura. Ognuno è seguito da una tabella file / classe / metodo con firma completa e abstract.
-- Loop di review del plan `P<k>` (`sdd-plan-proposal`): plan non approvato → modifiche applicate alla lettera → intero plan mostrato di nuovo, fino all'approvazione.
-- Regola di verifica indipendente (CLAUDE.md §7, `sdd-execute`, `sdd-verifier`): il developer non verifica mai; il verifier GLOBAL restituisce anche osservazioni F/A/T.
-### Changed
-- Il report di chiusura diventa una **review di chiusura** F/A/T con la tabella del change set eseguito (`Classe / Metodo — firma · abstract`); budget ~1,5 → ~2 pagine (~100 righe). Il rework la ripresenta nello stesso formato.
-- Template del plan: nuova `§0 Sintesi per il TL`; rimosso il residuo di wording sulla task review per task.
-
-## v1.5.1 — 2026-12-09
-### Changed
-- CLAUDE.md §1: rapporto di lavoro esplicito (il tech lead coordina, l'assistente è lo sviluppatore senior sotto la sua direzione) e regola per cui ogni sintesi, report o review è leggibile da un umano.
-- CLAUDE.md §8: review budget esteso a ogni altra sintesi o report al tech lead (≤ ~1 schermata, ~40 righe).
-
-## v1.5.0 — 2026-12-09
-### Changed
-- Approvazione unica del tech lead sulla change, alla fine (Fase 5 closure), come prima della v1.4.0: un task è Done al PASS del verifier, impostato dall'orchestratore; i task dipendenti partono quando le loro dipendenze sono Done.
-- La design review di Fase 1b e l'approvazione del plan restano invariate.
-- Report di chiusura: nessuna colonna di task review del TL; copre l'intera change.
-### Removed
-- Task review del TL per task (`sdd-execute` §2b), template `templates/report/task-review.md`, prefisso di commento `[TL#T<k>]`, la scheda di task review nella tabella di budget del §8.
-
-## v1.4.0 — 2026-12-07
-### Added
-- Skill `sdd-design-review` (Fase 1b): il tech lead decide il design — nomi di classi e metodi, parametri, tipi di ritorno, collocazione architetturale, classi e metodi di test — su una bozza di `sdd-architect`; tabelle complete, modifiche in testo libero, loop fino all'accettazione. Il design approvato è vincolante.
-- **Task review del TL** per task (`sdd-execute` §2b): ogni task è mostrato al tech lead appena il verifier lo passa; Done solo dopo l'approvazione del TL; i dipendenti partono solo dopo l'approvazione delle loro dipendenze. Template `templates/report/task-review.md`; prefisso commento `[TL#T<k>]`.
-- CLAUDE.md §1 regola **Nessuna assunzione**; §8 **Review document budget** (plan ≤ ~2 pagine, design ≤ ~1 pagina per round, task review ≤ 1 schermata, report di chiusura ≤ ~1,5 pagine), ridefinibile in §9.
-- Report di chiusura: sintesi delle task review del TL e checklist di **verifica finale del TL**.
-- Upgrade del SETUP_PROMPT: passo di migrazione del Profile guidato dalle sezioni `### Migration` di questo changelog.
-### Changed
-- Il kit è agnostico rispetto ad architettura e processo: nessuno stile, approccio di modellazione o ordine dei test prescritto. Sono tutte risposte del tech lead registrate nel Profile.
-- `sdd-bootstrap`: intervista di setup dettagliata Funzionale → Architettura → Tecnica, nessun limite di round, opzioni generate dallo stack, inferenze brownfield solo come opzioni `(Rilevato)`, Profile confermato prima della scrittura; `FUNCTIONAL_SPEC.md` inizializzato al setup.
-- `sdd-interview`: ogni sezione chiesta per ogni change; i fatti noti diventano opzioni `(Conferma: <fonte>)`; N/A solo se confermato; fonti della Decision Log `TL` / `TL-confermato`.
-- `sdd-plan-proposal`: §5–§6 sono il design approvato verbatim; test plan sempre obbligatorio.
-- `sdd-architect`: prepara il design in Fase 1b; collocazione da `architecture.element_roles` / `package_layout`; strategie di split neutre.
-- `sdd-developer`: deviazioni dal design → `BLOCKED: design`; segue `test_strategy.order`.
-- `sdd-verifier`: verifica la conformità al design approvato (incluse classi/metodi di test); il PASS lascia il task `In Review` per il tech lead.
-- Template plan: colonna `Collocazione (area / ruolo)`; test plan con classe e metodo di test. Label backlog e context map dell'explorer usano le *aree* architetturali.
-### Removed
-- Chiavi del Profile `ddd`, `tdd`, stringa `architecture` di primo livello e `dependency_rules`; la fonte `assunzione` nella Decision Log; ogni riferimento predefinito a stili architetturali o metodologie specifiche.
-### Migration
-- Profile: `architecture: <style>` → `architecture.style`; `dependency_rules` di primo livello → `architecture.dependency_rules`.
-- Profile: `tdd: true` → `test_strategy.order: test-first`; `tdd: false` → chiedi al tech lead (`test-after` o `none`).
-- Profile: `ddd: <valore>` → `architecture.modeling` (chiedi al tech lead di confermare la formulazione); `test` → `test_strategy.{framework, types}`; `coverage_target` → `test_strategy.coverage_target`.
-- Profile: chiavi nuove senza fonte (`architecture.topology`, `element_roles`, `package_layout`, `test_strategy.layout`, `test_strategy.naming`, `libraries`) → chiedi al tech lead.
-
-## v1.3.0 — 2026-12-01
-### Changed
-- Localizzazione: il bundle è pubblicato in due varianti, `SETUP_PROMPT.md` (kit in inglese) e `SETUP_PROMPT.it.md` (kit in italiano, questa variante). Il generatore scrive `SETUP_PROMPT.it.md`.
-
-## v1.2.0 — 2026-11-29
-### Added
-- CLAUDE.md §7: **Review budget** per task (default ≤ ~400 LOC added+deleted test inclusi, ≤ ~10 file, 1 concern; esclusi lockfile/generati/snapshot), override via §9.
-- Template closure report: tabella "Guida alla review (per task)" con file set, size reale vs stima e comando di diff per task.
-- Developer: esito `OVERSIZE` (stima sforata >25% o budget superato) con proposta di split.
-### Changed
-- Template plan §7: colonne `Concern` e `Size stim. (LOC / file)`, riga eccezioni al budget.
-- `sdd-architect`: il limite ≤ ~300 LOC diventa il review budget di §7, con strategie di split.
-- `sdd-plan-proposal`: regola e check di checklist sul review budget.
-- `sdd-change-init`: concern e size stimata nella descrizione del task backlog.
-- `sdd-verifier`: check 6 di misura della size sul file set (`git diff --numstat`); sforamento non dichiarato → finding `major`; size nelle note del verdetto.
-- `sdd-execute`: gestione `OVERSIZE` (split, eccezione motivata, riduzione scope); task di rework entro budget.
-
-## v1.1.0 — 2026-11-29
-### Added
-- Skill `sdd-kit-evolve`: modifica della pipeline in corso, con classificazione dello scope (kit, override, una tantum), delta tabellare, bump semver e hot reload sulla change attiva.
-- Skill e comando `/sdd-setup-prompt [--check]`: rigenerazione e verifica di SETUP_PROMPT.it.md.
-- `VERSION`, `KIT_CHANGELOG.md`.
-- Generatore: manifest con hash, validazione dei riferimenti a skill e agent in CLAUDE.md, output deterministico, modalità `--check`.
-- SETUP_PROMPT: modalità **upgrade** (preserva §2 Profile e §9 Override, branch `kit/upgrade-vX.Y.Z`).
-### Changed
-- CLAUDE.md: §0 distingue override ed evoluzione del kit; §5 aggiunge branch e commit `kit/*` / `chore(kit)`; nuovo §10 Evoluzione della pipeline.
-
-## v1.0.0 — 2026-11-29
-### Added
-- Pipeline SDD: intake → interview → plan → change init → execute ⇄ verify → closure → consolidate.
+- Prima release pubblica del kit Spec-Driven Development per Claude Code, agnostico rispetto a stack e architettura.
+- Pipeline (CLAUDE.md §3): setup del kit → bootstrap → intervista della user story → plan (unico gate di approvazione) → esecuzione ⇄ verifica → closure → rework → consolidamento.
+- Skill: `sdd-bootstrap`, `sdd-interview`, `sdd-design-review`, `sdd-userstory-init`, `sdd-plan-proposal`, `sdd-execute`, `sdd-closure`, `sdd-consolidate`, `sdd-idea`, `sdd-sprint`, `sdd-kit-evolve`, `sdd-setup-prompt`, `backlog-md`.
 - Agent: `sdd-explorer`, `sdd-architect`, `sdd-developer`, `sdd-verifier`, `sdd-doc-keeper`.
-- Template di change, di progetto e di report; integrazione Backlog.md (1 milestone per change).
+- Template: user story (spec, plan, changelog, ADR), documenti di progetto, closure report.
+- Integrazione Backlog.md: sprint come milestone, backlog delle idee, 1 user story = 1 parent task con subtask; `SPRINTS.md` e `docs/sprints/S<N>.md` generati, con burndown e grafici di avanzamento (`.claude/kit/scripts/sdd-sprints.mjs`).
+- Quality gate: verifica indipendente, limite del loop dev ⇄ verifier, budget di review per task, budget dei documenti di review e tempo di lettura.
+- Bundle di setup self-contained `SETUP_PROMPT.md` (install e upgrade, Profile e Override preservati) e variante italiana `SETUP_PROMPT.it.md`.
+- Workflow di release del repository `.github/workflows/release-setup.yml`: un tag `v*` su `main` pubblica una GitHub Release con i due setup prompt come asset.
 ~~~~~~
 
 ### `.claude/kit/scripts/sdd-sprints.mjs`
@@ -1048,7 +911,7 @@ Ogni task è verificato da `sdd-verifier` (mai dal developer); i dipendenti part
 ### `.claude/kit/VERSION`
 
 ~~~~~~text
-3.0.1
+1.0.0
 ~~~~~~
 
 ### `.claude/skills/backlog-md/SKILL.md`

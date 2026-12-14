@@ -5,11 +5,8 @@
 ### Spec-Driven Development per Claude Code
 **Decidi tu. Claude imposta, costruisce e verifica. Ogni approvazione è un vero file `.md` aperto nel tuo editor.**
 
-[![Kit](https://img.shields.io/badge/SDD%20kit-v2.2.0-8A2BE2)](.claude/kit/KIT_CHANGELOG.md)
-[![Claude Code](https://img.shields.io/badge/Claude%20Code-agents%20%2B%20skills-D97757)](#-struttura-del-kit)
-[![Backlog.md](https://img.shields.io/badge/tasks-Backlog.md-0A7EA4)](https://github.com/MrLesk/Backlog.md)
-[![Stack](https://img.shields.io/badge/stack-agnostico-555)](#-il-project-profile)
-[![Git](https://img.shields.io/badge/git-non%20fa%20mai%20merge%20al%20posto%20tuo-2EA043)](#-regole-del-gioco)
+[![Version](https://img.shields.io/badge/version-v1.0.0-8A2BE2)](.claude/kit/KIT_CHANGELOG.md)
+[![License: MIT](https://img.shields.io/badge/license-MIT-2EA043)](LICENSE)
 
 [Pipeline](#-la-pipeline) · [Sprint e idee](#-sprint-idee-e-burndown) · [Backlog.md e pagine di tracking](#-compatibilità-con-backlogmd-e-pagine-di-tracking) · [Avvio rapido](#-avvio-rapido) · [Ciclo completo](#-un-ciclo-completo-dal-progetto-vergine-alla-user-story-chiusa) · [Comandi manuali](#-lo-stesso-ciclo-con-i-comandi-manuali) · [Installazione](#-installare-il-kit-su-un-nuovo-progetto) · [Upgrade](#-aggiornare-il-kit-in-un-progetto) · [Manutenzione del kit](#-manutenzione-del-kit-in-questo-repository) · [FAQ](#-faq)
 
@@ -354,7 +351,7 @@ Progetto esistente (brownfield)? Stessi passi: l'intervista di bootstrap parte d
 ---
 
 ## 🔄 Aggiornare il kit in un progetto
-Da usare quando esiste un nuovo `SETUP_PROMPT.it.md` (es. v2.1.0 → v2.2.0). **Profile (§2)** e **Override (§9)** vengono preservati.
+Da usare quando esiste un nuovo `SETUP_PROMPT.it.md` (es. v1.0.0 → v1.1.0). **Profile (§2)** e **Override (§9)** vengono preservati.
 
 ```bash
 git status                                                       # il working tree deve essere pulito
@@ -367,14 +364,14 @@ Esegui @SETUP_PROMPT.it.md
 | Passo | Azione |
 |-------|--------|
 | Modalità | versione installata < versione del bundle → **upgrade** (uguale o superiore: si ferma e riporta) |
-| Branch | `kit/upgrade-v2.2.0` da `main`, mai su `main` |
+| Branch | `kit/upgrade-v1.1.0` da `main`, mai su `main` |
 | Scrittura | sovrascrive ogni file del kit; **preserva** i blocchi `SDD:PROFILE` e `SDD:OVERRIDES` di `CLAUDE.md` |
 | Migrazione | applica al tuo Profile le sezioni `### Migration` di `KIT_CHANGELOG.md`; un valore non mappabile viene chiesto, mai indovinato |
 | File rimossi | elenca i file del kit non più nel bundle e chiede prima di eliminarli; non tocca mai skill e agent non del kit |
-| Verifica · Commit | `--check` exit 0 → `chore(kit): upgrade to v2.2.0` sul branch |
+| Verifica · Commit | `--check` exit 0 → `chore(kit): upgrade to v1.1.0` sul branch |
 | Report | tabella dei file A/M/D, versione da → a, estratto del changelog |
 
-Poi il merge lo fai **tu**: `git switch main && git merge kit/upgrade-v2.2.0`. Upgrade a user story in corso? Fallo sul branch della user story: le nuove regole valgono dalla fase successiva.
+Poi il merge lo fai **tu**: `git switch main && git merge kit/upgrade-v1.1.0`. Upgrade a user story in corso? Fallo sul branch della user story: le nuove regole valgono dalla fase successiva.
 
 ---
 
@@ -399,12 +396,12 @@ Per un'evoluzione del kit Claude mostra una tabella di delta (`file · sezione �
 ```bash
 git switch main && git switch -c kit/<slug>                 # oppure resta sul branch della user story attiva
 # 1. modifica CLAUDE.md §0–§8,§10 / .claude/skills / .claude/agents / .claude/kit/templates
-echo "2.3.0" > .claude/kit/VERSION                          # 2. bump
-# 3. aggiungi "## v2.3.0 — YYYY-MM-DD" in cima a .claude/kit/KIT_CHANGELOG.md (Added / Changed / Removed / Migration)
+echo "1.1.0" > .claude/kit/VERSION                          # 2. bump
+# 3. aggiungi "## v1.1.0 — YYYY-MM-DD" in cima a .claude/kit/KIT_CHANGELOG.md (Added / Changed / Removed / Migration)
 node .claude/kit/build-setup-prompt.mjs                     # 4. rigenera SETUP_PROMPT.md (valida i riferimenti a skill/agent)
 node .claude/kit/build-setup-prompt.mjs --check             # 5. deve restituire exit 0
 # 6. aggiorna a mano SETUP_PROMPT.it.md e README.it.md (il kit italiano è mantenuto a parte)
-git add -A && git commit -m "chore(kit): v2.3.0 <sintesi>"  # 7. un solo commit, poi il merge lo fai tu
+git add -A && git commit -m "chore(kit): v1.1.0 <sintesi>"  # 7. un solo commit, poi il merge lo fai tu
 ```
 Release: tagga il commit mergiato su `main` (`git tag vX.Y.Z && git push origin vX.Y.Z`); `.github/workflows/release-setup.yml` pubblica una GitHub Release con `SETUP_PROMPT.md` e `SETUP_PROMPT.it.md` come asset.
 

@@ -5,11 +5,8 @@
 ### Spec-Driven Development for Claude Code
 **You decide. Claude drafts, builds and verifies. Every approval is a real `.md` file opened in your editor.**
 
-[![Kit](https://img.shields.io/badge/SDD%20kit-v2.2.0-8A2BE2)](.claude/kit/KIT_CHANGELOG.md)
-[![Claude Code](https://img.shields.io/badge/Claude%20Code-agents%20%2B%20skills-D97757)](#-kit-structure)
-[![Backlog.md](https://img.shields.io/badge/tasks-Backlog.md-0A7EA4)](https://github.com/MrLesk/Backlog.md)
-[![Stack](https://img.shields.io/badge/stack-agnostic-555)](#-the-project-profile)
-[![Git](https://img.shields.io/badge/git-never%20merges%20for%20you-2EA043)](#-rules-of-the-game)
+[![Version](https://img.shields.io/badge/version-v1.0.0-8A2BE2)](.claude/kit/KIT_CHANGELOG.md)
+[![License: MIT](https://img.shields.io/badge/license-MIT-2EA043)](LICENSE)
 
 [Pipeline](#-the-pipeline) · [Sprints & ideas](#-sprints-ideas-and-burndown) · [Backlog.md & tracking pages](#-backlogmd-compatibility-and-tracking-pages) · [Quick start](#-quick-start) · [Full cycle](#-a-full-cycle-from-virgin-project-to-closed-user-story) · [Manual commands](#-the-same-cycle-with-manual-commands) · [Install](#-install-the-kit-on-a-new-project) · [Upgrade](#-upgrade-the-kit-in-a-project) · [Maintain the kit](#-maintain-the-kit-in-this-repository) · [FAQ](#-faq)
 
@@ -354,7 +351,7 @@ Existing project (brownfield)? Same steps: the bootstrap interview then starts f
 ---
 
 ## 🔄 Upgrade the kit in a project
-Use it when a new `SETUP_PROMPT.md` exists (e.g. v2.1.0 → v2.2.0). Your **Profile (§2)** and **Overrides (§9)** are preserved.
+Use it when a new `SETUP_PROMPT.md` exists (e.g. v1.0.0 → v1.1.0). Your **Profile (§2)** and **Overrides (§9)** are preserved.
 
 ```bash
 git status                                                   # working tree must be clean
@@ -367,14 +364,14 @@ Run @SETUP_PROMPT.md
 | Step | Action |
 |------|--------|
 | Mode | installed version < bundle version → **upgrade** (equal or higher: stops and reports) |
-| Branch | `kit/upgrade-v2.2.0` from `main`, never on `main` |
+| Branch | `kit/upgrade-v1.1.0` from `main`, never on `main` |
 | Write | overwrites every kit file; **preserves** the `SDD:PROFILE` and `SDD:OVERRIDES` blocks of `CLAUDE.md` |
 | Migration | applies the `### Migration` sections of `KIT_CHANGELOG.md` to your Profile; an unmappable value is asked, never guessed |
 | Removed files | lists kit files no longer in the bundle and asks before deleting; never touches non-kit skills and agents |
-| Verify · Commit | `--check` exit 0 → `chore(kit): upgrade to v2.2.0` on the branch |
+| Verify · Commit | `--check` exit 0 → `chore(kit): upgrade to v1.1.0` on the branch |
 | Report | table of A/M/D files, version from → to, changelog excerpt |
 
-Then **you** merge: `git switch main && git merge kit/upgrade-v2.2.0`. Upgrade with a user story in progress? Do it on the user story's branch: new rules apply from the next phase.
+Then **you** merge: `git switch main && git merge kit/upgrade-v1.1.0`. Upgrade with a user story in progress? Do it on the user story's branch: new rules apply from the next phase.
 
 ---
 
@@ -399,12 +396,12 @@ For a kit evolution Claude shows a delta table (`file · section · op · abstra
 ```bash
 git switch main && git switch -c kit/<slug>                 # or stay on the active user story branch
 # 1. edit CLAUDE.md §0–§8,§10 / .claude/skills / .claude/agents / .claude/kit/templates
-echo "2.3.0" > .claude/kit/VERSION                          # 2. bump
-# 3. add "## v2.3.0 — YYYY-MM-DD" on top of .claude/kit/KIT_CHANGELOG.md (Added / Changed / Removed / Migration)
+echo "1.1.0" > .claude/kit/VERSION                          # 2. bump
+# 3. add "## v1.1.0 — YYYY-MM-DD" on top of .claude/kit/KIT_CHANGELOG.md (Added / Changed / Removed / Migration)
 node .claude/kit/build-setup-prompt.mjs                     # 4. regenerate SETUP_PROMPT.md (validates skill/agent references)
 node .claude/kit/build-setup-prompt.mjs --check             # 5. must exit 0
 # 6. update SETUP_PROMPT.it.md and README.it.md by hand (Italian kit is maintained separately)
-git add -A && git commit -m "chore(kit): v2.3.0 <summary>"  # 7. one commit, then you merge
+git add -A && git commit -m "chore(kit): v1.1.0 <summary>"  # 7. one commit, then you merge
 ```
 Release: tag the merged commit on `main` (`git tag vX.Y.Z && git push origin vX.Y.Z`); `.github/workflows/release-setup.yml` publishes a GitHub Release with `SETUP_PROMPT.md` and `SETUP_PROMPT.it.md` as assets.
 
