@@ -1,6 +1,8 @@
 <div align="center">
 
-# specdriven-template
+<img src=".github/assets/st-logo.svg" alt="st — specdriven-template logo" width="128">
+
+# st · specdriven-template
 
 ### Spec-Driven Development per Claude Code
 **Decidi tu. Claude imposta, costruisce e verifica. Ogni approvazione è un vero file `.md` aperto nel tuo editor.**
