@@ -39,7 +39,7 @@ Approval with `AskUserQuestion`: `Apply (Recommended)` · `Edit the delta` · `C
 | No active user story | `kit/<slug>` from `main` | `chore(kit): <summary>` |
 
 1. Apply the deltas. Keep cross-references consistent: `CLAUDE.md` §3 table, the README's "Kit structure" section, skill and agent names.
-2. Update `.claude/kit/VERSION` (semver) and add at the top of `.claude/kit/KIT_CHANGELOG.md` the entry `## vX.Y.Z — YYYY-MM-DD` with Added, Changed and Removed.
+2. Update `.claude/kit/VERSION` (semver) and add at the top of `.claude/kit/KIT_CHANGELOG.md` the entry `## vX.Y.Z — YYYY-MM-DD` with Added, Changed and Removed, plus `### Migration` (Profile values and artifacts to convert, one row per case) if existing projects must be adapted.
 3. Regenerate the bundle with the `sdd-setup-prompt` skill: reference validation must pass.
 4. Make a single commit containing delta, VERSION, KIT_CHANGELOG and SETUP_PROMPT.
 

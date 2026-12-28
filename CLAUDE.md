@@ -21,7 +21,7 @@ If the request changes **the pipeline in general** (not just this project), it i
 - Every user story proposal goes down to **file → class/module → method with full signature → architectural placement → abstract**, plus test classes and test methods. The tech lead decides the design together with the plan (Phase 4).
 - **No assumptions**: every architectural, technical and functional decision comes from the tech lead. Facts inferred from code, Profile or ADRs are shown for confirmation, never applied silently. The kit prescribes no architectural style, modeling approach or test order: they live only in the §2 Profile.
 - **F/A/T format**: interview recaps, plan and final review are always organised on three axes — **Functional · Architectural · Technical** — in a human-readable summary, followed by a table with one row per file / class / method: **full signature + abstract of the user story**. Written as to a tech lead: synthetic but complete.
-- Artifacts (spec, ADR, plan, changelog, report) are **schematic**: tables and bullets, one line per concept.
+- Artifacts (`spec.md`, `design.md`, `tasks.md`, ADR) are **schematic**: tables and bullets, one line per concept.
 
 ## 2. Project Profile
 
@@ -31,25 +31,25 @@ status: UNSET   # UNSET → the first plan includes the bootstrap (skill sdd-boo
 
 ## 3. Pipeline (state machine)
 
-No dedicated command is needed: every phase starts from a prompt or from its skill (`/sdd-*`). **Every bootstrap or user story request starts in plan mode** (read-only). If a request arrives outside plan mode, enter it (`EnterPlanMode`). Simple questions and explicit overrides ("do it directly") are exempt.
+No dedicated command is needed: every phase starts from a prompt or from its skill (`/sdd-*`). **Every bootstrap or user story request starts in plan mode** (read-only), which covers the **intake only**. If a request arrives outside plan mode, enter it (`EnterPlanMode`). Simple questions and explicit overrides ("do it directly") are exempt.
 
-**Draft-on-branch**: Phases 2 and 3 run in plan mode (intake with `sdd-explorer`, interview, design draft by `sdd-architect`). When the interview is closed: `ExitPlanMode` (it only unlocks writes), then `sdd-userstory-init` §A opens the user story (feature branch, folder, draft docs). The interview closes **without approval**: drafts flow straight into Phase 4, which is the **single approval gate** before execution (design, tasks and ADRs together). From then on every approval point (Phases 4, 7) is a `.md` file in `docs/userstories/US-*/` **opened in the editor** (`code -r <file>`; if unavailable, give the path) and approved with `AskUserQuestion`. The chat carries only a short verdict, never the document. Every file opened in the editor shows its `⏱ Reading time` (§8).
+**Write early**: the intake (`sdd-explorer`, idea pick) runs in plan mode; right after it, `ExitPlanMode` (it only unlocks writes to docs) and `sdd-userstory-init` §A opens the user story: feature branch, folder, `spec.md`, `design.md`, `tasks.md`, ROADMAP. The interview then runs on the branch and **every block of answers is saved as soon as it arrives** (§8 Write-ahead). The interview closes **without approval**: the drafts flow straight into Phase 4, which is the **single approval gate** before execution (spec, design, tasks and ADRs together). **No code before the plan is approved**: until `tasks.md` says `Plan approved: <date>` only docs and backlog are written. Every approval point (Phases 4, 7) is a `.md` file in `docs/userstories/US-*/` **opened in the editor** (`code -r <file>`; if unavailable, give the path) and approved with `AskUserQuestion`. The chat carries only a short verdict, never the document. Every file opened in the editor shows its `⏱ Reading time` (§8).
 
 | # | Phase | Trigger | Skill | Agent | Output |
 |---|-------|---------|-------|-------|--------|
 | 1 | Kit setup | kit missing or older | `SETUP_PROMPT.md` (`Run @SETUP_PROMPT.md`) | — | kit installed (commit on `main`) or upgraded (branch `kit/upgrade-v*`) |
-| 2 | Bootstrap | profile UNSET, request in plan mode | `sdd-bootstrap` → `sdd-userstory-init` §A | `sdd-explorer` ×N ∥ (brownfield) · `sdd-architect` | interview F→T→A; at close: branch `feature/US-001-project-setup`, draft `plan.md` (F/A/T recap, Profile, scaffolding design), `userstory-spec.md`; no approval, hand-off to Phase 4 |
-| 3 | User story interview | user story request in plan mode, profile SET (starts from a new request or from an idea of the `Backlog`) | `sdd-interview` (design draft = internal step `sdd-design-review`) → `sdd-userstory-init` §A | `sdd-explorer` ×N ∥ · `sdd-architect` · main thread (`AskUserQuestion`) | interview F→T→A; at close: branch, draft `plan.md` (§0–§3 recap + decisions, §5–§6 design), `userstory-spec.md`; no approval, hand-off to Phase 4 |
-| 4 | Plan (single approval gate) | Phase 2 or 3 interview closed, drafts written | `sdd-plan-proposal` → `sdd-userstory-init` §B | `sdd-architect` (opt.) | optional questions on task definition; `plan.md` complete (design §5–§6 proposed, tasks, risks) + ADR drafts opened in editor; rejected → TL edits (design edits → architect re-derives tasks/ADRs) → whole plan shown again; approved (design becomes binding) → status `Approved`, sprint applied, parent task + subtasks, ROADMAP |
+| 2 | Bootstrap | profile UNSET, request in plan mode | `sdd-bootstrap` → `sdd-userstory-init` §A | `sdd-explorer` ×N ∥ (brownfield) · `sdd-architect` | after the intake: branch `feature/US-001-project-setup` and the three files; interview F→T→A saved block by block in `spec.md`; Profile and scaffolding design in `design.md`; no approval, hand-off to Phase 4 |
+| 3 | User story interview | user story request in plan mode, profile SET (starts from a new request or from an idea of the `Backlog`) | `sdd-interview` → `sdd-userstory-init` §A (after the intake) → interview → design draft (internal step `sdd-design-review`) | `sdd-explorer` ×N ∥ · `sdd-architect` · main thread (`AskUserQuestion`) | after the intake: branch and the three files; interview F→T→A saved block by block in `spec.md`; design in `design.md`; no approval, hand-off to Phase 4 |
+| 4 | Plan (single approval gate) | Phase 2 or 3 interview closed, drafts written | `sdd-plan-proposal` → `sdd-userstory-init` §B | `sdd-architect` (opt.) | optional questions on task definition; `spec.md`, `design.md`, `tasks.md` (breakdown, risks) complete + ADR drafts opened in editor; rejected → TL edits (design edits → architect re-derives tasks/ADRs) → whole plan shown again; approved (design becomes binding) → status `Approved`, sprint applied, parent task + subtasks, ROADMAP |
 | 5 | Execute | plan **approved** | `sdd-execute` | `sdd-developer` ×N ∥ | code, tests, backlog trace |
-| 6 | Verify | task developed (loops with 5) | `sdd-execute` (verification loop, GLOBAL) | `sdd-verifier` (always a distinct agent) | task PASS → Done; global PASS; `changelog.md`; commit `feat` |
-| 7 | Closure | global verification PASS | `sdd-closure` | — | `closure-report.md` (F/A/T review + executed change set table) opened in editor → TL final verification |
+| 6 | Verify | task developed (loops with 5) | `sdd-execute` (verification loop, GLOBAL) | `sdd-verifier` (always a distinct agent) | task PASS → Done; global PASS; `tasks.md` Changelog; commit `feat` |
+| 7 | Closure | global verification PASS | `sdd-closure` | — | `tasks.md` Closure review (F/A/T review + executed change set table) opened in editor → TL final verification |
 | 7b | Rework | tech lead feedback | `sdd-execute` (rework) | as Phases 5–6 | back to 5, **same branch**, then 7 again |
-| 8 | Consolidate | user story **approved** | `sdd-consolidate` | `sdd-doc-keeper` | general docs, ROADMAP, README, commit |
+| 8 | Consolidate | user story **approved** | `sdd-consolidate` | `sdd-doc-keeper` | merge into root `spec.md` and `design.md`, `docs/adr/`, ROADMAP, README, commit |
 
 Cross-cutting skills: `sdd-idea` (idea backlog, `/sdd-idea`) · `sdd-sprint` (sprint open/close, carry-over, burndown, `/sdd-sprint`) · `backlog-md` (CLI conventions and tracking) · `sdd-kit-evolve` (pipeline modification, §10) · `sdd-setup-prompt` (command `/sdd-setup-prompt`).
 
-**Resume**: at session start, if the current branch is `feature/US-*`, read `docs/userstories/<US>/plan.md` (status `Draft` → resume at Phase 4 (interview drafts already written; Phase 2/3 only if §0–§3 are missing); `Approved` → Phase 5+) and, once approved, `backlog task list --plain -l "<us-NNN>"` (parent + subtasks), and resume from the phase the user story was left in.
+**Resume**: at session start, if the current branch is `feature/US-*` or the tech lead asks to continue, run `node .claude/kit/scripts/sdd-roadmap.mjs sync`, then read in this order: `ROADMAP.md` (*Resume here*) → state row of `docs/userstories/<US>/tasks.md` (phase, status, next step) → once approved, `backlog task list --plain -l "<us-NNN>"` (parent + subtasks). Then resume: Phase 2/3 → first block with no row in the Decision Log of `spec.md`; Phase 4 → re-open the plan; Phase 5+ → `sdd-execute` §0. Say in one line where you resume from.
 
 ## 4. Conventions
 
@@ -57,20 +57,22 @@ Cross-cutting skills: `sdd-idea` (idea backlog, `/sdd-idea`) · `sdd-sprint` (sp
 |---------|--------|
 | User story ID | `US-NNN` (3 digits, sequential) + kebab-case slug of at most 5 words |
 | Branch | `feature/US-NNN-<slug>` created from `main` |
-| User story folder | `docs/userstories/US-NNN-<slug>/` → `userstory-spec.md`, `plan.md`, `changelog.md`, `adr/ADR-NNNN-<slug>.md` |
+| User story folder | `docs/userstories/US-NNN-<slug>/` → `spec.md` (what and why: TL summary, Decision Log, FR/NFR/AC) · `design.md` (how: architecture, change set, test plan) · `tasks.md` (state row, breakdown, risks, changelog, closure review) · `adr/ADR-NNNN-<slug>.md`. No other `.md`, except appendix files over budget. "The plan" = these files together |
+| Root docs | the same three files, as **merge** of the user stories: `spec.md` and `design.md` = approved user stories only (written in Phase 8) · `tasks.md` = tasks and changelog of every user story, in flight included (generated) · `ROADMAP.md` = progress dashboard (generated) |
+| State row | first table of the user story's `tasks.md`: `Phase · Status · Round · Sprint · Idea · Parent task · Updated · Next step`. Status: `Draft → Awaiting approval → Approved → In progress → In review → Consolidated → Merged`, plus `On hold`, `Dropped`. Header names and values are keywords parsed by the script |
 | ADR | global numbering `ADR-NNNN`, status `Proposed → Accepted → Superseded by ADR-XXXX` |
 | Requirements | `FR-<US>-<n>` functional, `NFR-<US>-<n>` non-functional, `AC-<n>` in Given/When/Then |
 | Backlog | milestone `Sprint N` = sprint (active = not archived; closed = archived) · task in status `Backlog` + label `idea` = idea · **1 user story = 1 parent task** `US-NNN · <title>` in the sprint (an idea converted in place) · plan tasks = its **subtasks** (each with `-m "Sprint N"`, label `us-NNN`); the last subtask is always `US-NNN · Verification & closure`. Statuses: `Backlog → To Do → In Progress → In Review → Done` |
-| Sprint docs | `SPRINTS.md` (root: idea backlog + sprint index) · `docs/sprints/S<N>.md` (stories/tasks, burndown) · `docs/sprints/S<N>.csv` (snapshots). Generated by `.claude/kit/scripts/sdd-sprints.mjs`, never edited by hand; burndown unit = subtasks not Done |
-| Templates | `.claude/kit/templates/{userstory,project,report}/` |
-| General docs | `docs/FUNCTIONAL_SPEC.md`, `docs/CHANGELOG.md`, `docs/adr/`, `docs/ROADMAP.md`, `SPRINTS.md`, `README.md` |
+| Generated docs | `ROADMAP.md` (resume point, statistics, burndown, gantt, user stories, sprints, idea backlog) · root `tasks.md` · `docs/sprints/S<N>.md` (stories/tasks, burndown) · `docs/sprints/S<N>.csv` and `timeline.csv` (append-only history). Generated by `.claude/kit/scripts/sdd-roadmap.mjs`, never edited by hand; burndown unit = subtasks not Done |
+| Templates | `.claude/kit/templates/{userstory,project}/` |
+| General docs | `spec.md`, `design.md`, `tasks.md`, `ROADMAP.md`, `README.md` (root) · `docs/adr/` |
 
 ## 5. Git policy (hard rules)
 
 - **Never merge into `main`, never push**, unless the tech lead explicitly asks. The tech lead does the merge.
-- The feature branch is created when the interview closes (Phases 2–3, `sdd-userstory-init` §A); before that plan mode is read-only. Drafts stay uncommitted until the first `feat(US-NNN)` commit. A cancelled user story: discard branch and files.
+- The feature branch is created right after the intake (Phases 2–3, `sdd-userstory-init` §A); before that plan mode is read-only. Interview, design and plan are written to disk immediately but stay uncommitted until the first `feat(US-NNN)` commit. A cancelled user story: discard branch and files, then `sync`.
 - Never commit on `main`. Sole exception: the kit's initial commit (`chore: bootstrap sdd kit`).
-- Idea capture (`sdd-idea`) and sprint operations (`sdd-sprint`) made outside a user story stay **uncommitted** (`backlog/`, `SPRINTS.md`, `docs/sprints/`) and go into the next user story's first `feat(US-NNN)` commit, like drafts; they do not make the working tree "dirty" for `sdd-userstory-init` §A.
+- Idea capture (`sdd-idea`) and sprint operations (`sdd-sprint`) made outside a user story stay **uncommitted** (`backlog/`, `ROADMAP.md`, root `tasks.md`, `docs/sprints/`) and go into the next user story's first `feat(US-NNN)` commit, like drafts; they do not make the working tree "dirty" for `sdd-userstory-init` §A.
 - All work after plan approval happens on the user story's feature branch.
 - Minimal commits, short Conventional Commits messages:
   - `feat(US-NNN): <title>`: implementation, tests, user story docs and backlog, at the first global PASS.
@@ -101,26 +103,32 @@ Cross-cutting skills: `sdd-idea` (idea backlog, `/sdd-idea`) · `sdd-sprint` (sp
   | Concern | 1 only (one reason to change: no refactor + feature in the same task) |
   | Excluded from the count | lockfiles, generated code, snapshots, binary fixtures |
 
-  The plan estimates each task's size; exceeding it is allowed only as a motivated exception in plan §7. The verifier measures the actual size on the task's file set. Different thresholds for the project → §9.
-- Global verification before closure: build, lint, full test suite, AC → test coverage matrix, diff conformity to the plan's change set table, architectural rules from §2.
+  The plan estimates each task's size; exceeding it is allowed only as a motivated exception under the `tasks.md` breakdown. The verifier measures the actual size on the task's file set. Different thresholds for the project → §9.
+- Global verification before closure: build, lint, full test suite, AC → test coverage matrix, diff conformity to the change set table of `design.md`, architectural rules from §2.
 - Every iteration is tracked on the backlog task (see skill `backlog-md`): `[DEV#i]`, `[VER#i]`, `[TL#R<n>]` comments, verdicts in the Implementation Notes, changelog in the Final Summary.
 
 ## 8. Artifacts: style
 
 - Tables before prose. At most one line per decision or requirement.
-- No duplication: the plan references the spec's FRs, the ADR references the FRs and the plan.
+- No duplication: `design.md` and `tasks.md` reference the FRs and ACs of `spec.md`, the ADR references the FRs and the design.
 - Signatures are written in the syntax of the language in §2.
 - **Review document budget** (best practice): every document submitted to the tech lead for approval must be readable in one sitting.
 
   | Document (approval point) | Default limit | Over budget → |
   |---------------------------|---------------|---------------|
-  | Plan (`plan.md`) | ≤ ~2 pages (~120 lines) | split the user story, or move detail tables to appendix files linked from the plan |
-  | Design tables (inside the plan, Phase 4) | ≤ ~1 page (~60 lines) | detail in an appendix file linked from the plan |
-  | Closure report (Phase 7) | ≤ ~2 pages (~100 lines) | reference already-approved tasks, do not repeat them |
+  | Plan (`spec.md` + `design.md` + `tasks.md` together, Phase 4) | ≤ ~2 pages (~120 lines, empty sections excluded) | split the user story, or move detail tables to linked appendix files |
+  | Design tables (`design.md`, Phase 4) | ≤ ~1 page (~60 lines) | detail in an appendix file linked from `design.md` |
+  | Closure review (section of `tasks.md`, Phase 7) | ≤ ~2 pages (~100 lines) | reference already-approved tasks, do not repeat them |
   | Any other summary or report to the tech lead (escalations, rework outcome, consolidation) | ≤ ~1 screen (~40 lines) | details stay in the user story docs or on the backlog task; link them |
 
   Rules: summary first (verdict, decisions needed), then tables · never repeat content already approved · link instead of copy · one line per item. The orchestrator checks the budget before presenting; an exception is stated in one line at the top of the document. Different thresholds → §9.
-- **Reading time**: **every** `.md` the pipeline opens in the editor, for approval or for information (plan, userstory-spec, ADR drafts, changelog, closure report), carries on line 2 `⏱ Reading time: ~N min`, with `N = ceil(words / 200)` (`wc -w`), recomputed at every revision (P<k>, R<n>). Chat summaries are exempt. Generated files (`SPRINTS.md`, `docs/sprints/*`) are exempt: they are not approval documents.
+- **Reading time**: **every** `.md` the pipeline opens in the editor, for approval or for information (`spec.md`, `design.md`, `tasks.md`, ADR drafts), carries on line 2 `⏱ Reading time: ~N min`, with `N = ceil(words / 200)` (`wc -w`), recomputed at every revision (P<k>, R<n>). Chat summaries are exempt. Generated files (`ROADMAP.md`, root `tasks.md`, `docs/sprints/*`) are exempt: they are not approval documents.
+- **Write-ahead** (work must survive an interruption at any moment):
+  1. Write to disk **first**, then ask the next question or start the next step. Nothing decided lives only in the chat.
+  2. At every checkpoint the orchestrator updates the state row (`Phase`, `Status`, `Round`, `Updated`, `Next step`) and runs `node .claude/kit/scripts/sdd-roadmap.mjs sync`. `Next step` says what a fresh session must do, e.g. `interview: block T`, `wave 2: TASK-7.3, TASK-7.4`.
+  3. Checkpoints: user story opened · each interview block answered · design drafted · plan opened for approval · each edit round P<k> · plan approved · each task started, Done, FAIL or BLOCKED · global verification · closure review opened · rework opened · consolidated · on hold or dropped.
+  4. Only the orchestrator writes the state row and runs `sync`: parallel subagents would overwrite each other.
+  5. `--event "<label>"` adds a burndown snapshot: use it only where the skills say so.
 
 ## 9. Persistent overrides
 

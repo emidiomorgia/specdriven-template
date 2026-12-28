@@ -13,7 +13,7 @@ Output (markdown, essential):
 1. **Context map**: `| File | Symbols (class/function + signature) | Role/area | Notes |`
 2. **Dependencies**: the relevant `A → B` edges, with `dependency_rules` violations if any.
 3. **Existing tests**: files, area coverage, reusable fixtures.
-4. **Docs/ADR**: FRs and ADRs in `docs/` that are impacted (with IDs).
+4. **Docs/ADR**: FRs in the root `spec.md`, elements in the root `design.md` and ADRs in `docs/adr/` that are impacted (with IDs).
 5. **Extension points** and **risks** (coupling, dead code, technical debt).
 6. **Open questions** not deducible from the code, useful for the interview.
 

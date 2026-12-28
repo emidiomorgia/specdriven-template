@@ -1,19 +1,22 @@
 ---
 name: sdd-interview
-description: SDD Phase 3. Structured interview of the tech lead (functional, technical, architectural) through AskUserQuestion in plan mode; at close drafts the design, opens the feature branch and writes the draft plan and userstory-spec as drafts and hands over to Phase 4 (single approval on the complete plan). Used for every new user story request; never assumes.
+description: SDD Phase 3. After a read-only intake in plan mode, opens the user story (branch, spec.md, design.md, tasks.md, ROADMAP), then runs the structured interview of the tech lead (functional, technical, architectural) through AskUserQuestion saving every block of answers to disk as it arrives; drafts the design and hands over to Phase 4 (single approval on the complete plan). Used for every new user story request; never assumes.
 ---
 
 # SDD · Interview
 
 ## Preconditions
-- Plan mode on (read-only), Profile `SET`. Intake first: up to 3 `sdd-explorer` in parallel on distinct areas (context map; on greenfield it may be empty).
-- Branch and drafts do **not** exist yet: they are created at close (§4–§5).
+- Plan mode on (read-only) **for the intake only**, Profile `SET`. Intake: up to 3 `sdd-explorer` in parallel on distinct areas (context map; on greenfield it may be empty).
+- **Resuming?** If the user story's folder already exists, skip intake and opening: read `spec.md` and restart from the first block with no row in the Decision Log.
 - **Idea pick**: if `backlog task list --plain -s Backlog` is not empty, first ask with `AskUserQuestion`: `New request` · one option per idea (up to 3 by ordinal, `Other` = a different TASK-ID) · `Park the request as an idea` (skill `sdd-idea`, interview does not start). A picked idea feeds the interview as the request and is converted into the user story's parent task at `sdd-userstory-init` §B2 (its ID is recorded at §A1b).
 - If `CLAUDE.md §2 status: UNSET`, run the Setup section of the `sdd-bootstrap` skill **first**.
 
+## Opening (right after the intake)
+`ExitPlanMode` with a 3-line plan: *open US-NNN on its branch, run the interview, write docs only; no code before the plan is approved*. Then `sdd-userstory-init` §A: branch, `spec.md`, `design.md`, `tasks.md`, ROADMAP. Only then ask the first question.
+
 ## Protocol
 1. All three sections are asked for every user story, in the order **Functional → Technical → Architectural**.
-   - **Never assume.** An answer already found in the request, the code, the §2 Profile, the ADRs or `docs/FUNCTIONAL_SPEC.md` becomes the first option of the question, labeled `(Confirm: <source>)`: the tech lead confirms or changes it.
+   - **Never assume.** An answer already found in the request, the code, the §2 Profile, the ADRs or the root `spec.md` / `design.md` becomes the first option of the question, labeled `(Confirm: <source>)`: the tech lead confirms or changes it.
    - A section looks not applicable (e.g. a pure refactor with no functional impact)? Ask the tech lead to confirm `§<Section>: N/A — <reason>`; skip it only after confirmation.
    - At most 4 questions per `AskUserQuestion`; add calls until no point is open.
 2. Rules for the questions:
@@ -23,12 +26,12 @@ description: SDD Phase 3. Structured interview of the tech lead (functional, tec
    - Use `preview` to compare code alternatives, package layouts or signatures.
    - Use `multiSelect` only for additive choices (e.g. test types, NFRs).
    - Options follow the Profile's `architecture` and `test_strategy`; the kit imposes no style of its own.
-3. Closing: build the **Decision Log** that will flow into the design draft and the plan (§2 of the plan template). Every row has source `TL` or `TL-confirmed <code|Profile|ADR-NNNN|spec>`.
+3. **Save before asking again.** As soon as an `AskUserQuestion` returns: append the answers to the **Decision Log** of `spec.md`, one row per decision; at the end of each block (F, T, A) also write what it settles (block F → FR/NFR/AC, business rules, out of scope), set the state row's `Next step` to the next block and run `sync` (CLAUDE.md §8). Every row has source `TL` or `TL-confirmed <code|Profile|ADR-NNNN|spec>`.
 
 | Area | Decision | Source (TL / TL-confirmed <…>) | Rationale |
 
-4. **Design draft**: delegate to `sdd-architect` (internal step, `sdd-design-review`; the tech lead does not run it) the Design and Test design tables. If the user story adds no class, module or public method, record `Design: N/A — <reason>` (confirmed by the tech lead).
-5. **Hand-off**: `ExitPlanMode`; `sdd-userstory-init` §A (branch, folder, drafts); write the **proposed** F/A/T recap (Functional · Architectural · Technical, one line per decision) into `plan.md` §0 and the Decision Log into §2, FR/NFR/AC into `userstory-spec.md`, the design tables into plan §5–§6. Update `⏱ Reading time`. **No approval is asked here**: continue straight to Phase 4 (`sdd-plan-proposal`), the single approval gate on the complete plan.
+4. **Design draft**: state row `Next step: design draft`, then delegate to `sdd-architect` (internal step, `sdd-design-review`; the tech lead does not run it) the Design and Test design tables; write them into `design.md` as soon as they return. If the user story adds no class, module or public method, record `Design: N/A — <reason>` (confirmed by the tech lead).
+5. **Hand-off**: complete `spec.md` with the **proposed** TL summary (Functional · Architectural · Technical, one line per decision); update `⏱ Reading time`; state row `Phase: 4 Plan`, `Next step: complete breakdown, risks, ADRs`; `sync`. **No approval is asked here**: continue straight to Phase 4 (`sdd-plan-proposal`), the single approval gate on the complete plan.
 
 ## Question bank (select the relevant questions; every section is asked)
 

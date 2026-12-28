@@ -21,7 +21,9 @@ if (!ok('backlog --version')) {
 }
 const cfg = join(root, 'backlog/config.yml');
 if (!existsSync(cfg)) {
-  sh(`backlog init "${basename(root)}" --defaults --integration-mode none`);
+  // Backlog.md 2.x: --no-agent-instructions · 1.x: --integration-mode none (both keep the CLI away from CLAUDE.md)
+  const flag = sh('backlog init --help').includes('--no-agent-instructions') ? '--no-agent-instructions' : '--integration-mode none';
+  sh(`backlog init "${basename(root)}" --defaults ${flag}`);
   log('backlog init');
 }
 let y = readFileSync(cfg, 'utf8');
@@ -34,15 +36,14 @@ log('backlog/config.yml patched (statuses + Backlog, In Review; auto_commit fals
 
 // 3. docs skeleton (does not overwrite)
 const files = {
-  'docs/ROADMAP.md': 'ROADMAP.md',
-  'docs/FUNCTIONAL_SPEC.md': 'FUNCTIONAL_SPEC.md',
-  'docs/CHANGELOG.md': 'CHANGELOG.md',
+  'spec.md': 'spec.md',
+  'design.md': 'design.md',
   'docs/adr/README.md': 'adr-index.md',
   'README.md': 'README.md',
 };
 for (const [dst, src] of Object.entries(files)) {
   const d = join(root, dst);
-  if (existsSync(d)) continue;
+  if (existsSync(d)) { log(`kept existing ${dst}`); continue; }
   mkdirSync(dirname(d), { recursive: true });
   copyFileSync(join(tpl, src), d);
   log(`created ${dst}`);
@@ -56,5 +57,8 @@ const need = ['.claude/settings.local.json'];
 const cur = existsSync(gi) ? readFileSync(gi, 'utf8') : '';
 const add = need.filter((l) => !cur.split(/\r?\n/).includes(l));
 if (add.length) { writeFileSync(gi, (cur && !cur.endsWith('\n') ? cur + '\n' : cur) + add.join('\n') + '\n'); log('.gitignore updated'); }
+
+// 5. ROADMAP.md, root tasks.md, docs/sprints/ (generated)
+try { log(sh('node .claude/kit/scripts/sdd-roadmap.mjs sync')); } catch (e) { console.error(e.stderr || e.message); process.exit(1); }
 
 console.log('✓ SDD kit setup complete. Next step: commit "chore: bootstrap sdd kit" on main, then enable plan mode and run /sdd-bootstrap.');

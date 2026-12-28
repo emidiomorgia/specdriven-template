@@ -9,7 +9,7 @@
 [![License](https://img.shields.io/badge/license-<SPDX>-blue)](LICENSE)
 [![Spec-Driven](https://img.shields.io/badge/workflow-spec--driven-8A2BE2)](#-development-workflow)
 
-[Features](#-features) · [Quickstart](#-quickstart) · [Architecture](#-architecture) · [Roadmap](docs/ROADMAP.md) · [Contributing](#-contributing)
+[Features](#-features) · [Quickstart](#-quickstart) · [Architecture](#-architecture) · [Roadmap](ROADMAP.md) · [Contributing](#-contributing)
 
 </div>
 
@@ -36,7 +36,7 @@
 ```
 
 ## 🏛️ Architecture
-<Architectural style in 1 line> — details in [ADR](docs/adr/).
+<Architectural style in 1 line> — details in [design.md](design.md) and the [ADRs](docs/adr/).
 ```mermaid
 flowchart LR
   A[Adapter in] --> B[Application] --> C[Domain]
@@ -49,13 +49,14 @@ flowchart LR
 ```
 
 ## 🔁 Development workflow
-Spec-driven: every user story follows **plan → interview → plan approval → feature branch → dev ⇄ verify → closure report → consolidate**.
+Spec-driven: every user story follows **feature branch → interview → plan approval → dev ⇄ verify → closure review → consolidate**.
 | Artifact | Where |
 |----------|-------|
-| Functional spec | [docs/FUNCTIONAL_SPEC.md](docs/FUNCTIONAL_SPEC.md) |
+| Roadmap: progress, burndown, gantt | [ROADMAP.md](ROADMAP.md) |
+| Specification | [spec.md](spec.md) |
+| Design | [design.md](design.md) |
+| Tasks and changelog | [tasks.md](tasks.md) |
 | ADR | [docs/adr/](docs/adr/) |
-| Changelog | [docs/CHANGELOG.md](docs/CHANGELOG.md) |
-| Roadmap | [docs/ROADMAP.md](docs/ROADMAP.md) |
 | Task board | `backlog board` · `backlog browser` |
 
 ## 🤝 Contributing

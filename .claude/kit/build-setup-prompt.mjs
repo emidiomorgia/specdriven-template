@@ -67,8 +67,9 @@ Determine the mode: **install** if \`.claude/kit/VERSION\` does not exist, other
 3. **Write**: create or overwrite **verbatim** every file in the *Files* section. The content is what lies between the \`${FENCE}\` fences. Exceptions:
    - \`CLAUDE.md\`: in upgrade **preserve** the existing \`SDD:PROFILE\` and \`SDD:OVERRIDES\` blocks; in install, if a non-kit \`CLAUDE.md\` already exists, move its instructions into §9 Overrides.
    - **Profile migration** (upgrade only): apply to the preserved Profile every \`### Migration\` section of \`.claude/kit/KIT_CHANGELOG.md\` for versions after the installed one, in ascending order. A value that cannot be mapped is never guessed: ask the tech lead with \`AskUserQuestion\`.
+   - **Artifact migration** (upgrade only): the same \`### Migration\` sections may also convert project documents. Run those rows after step 4, on the upgrade branch, showing the tech lead the list of files to move or delete **before** doing it. Never overwrite a project file that the kit did not create: ask.
    - Kit files present in the project but absent from the bundle (e.g. removed skills): list them and ask for confirmation before deleting. Never touch skills and agents that are not \`sdd-*\` nor \`backlog-md\`.
-4. **Setup**: \`node .claude/kit/setup.mjs\` (idempotent: git, backlog, docs skeleton, .gitignore).
+4. **Setup**: \`node .claude/kit/setup.mjs\` (idempotent: git, backlog, docs skeleton, .gitignore, first \`ROADMAP.md\`). If it stops because \`ROADMAP.md\` or \`tasks.md\` already exists and is not the kit's, ask the tech lead how to rename it, then re-run.
 5. **Verify**: \`node .claude/kit/build-setup-prompt.mjs --check\` must exit 0. The comparison is exact because §2 and §9 are neutralized.
 6. **Commit**:
    - install on \`main\`: \`chore: bootstrap sdd kit\` (sole exception to the no-commit-on-main rule);
