@@ -63,4 +63,4 @@ backlog task TASK-7.1 --plain
 - Isolated `---` lines are reserved in comments: do not use them.
 
 ## Viewing (tech lead)
-`backlog board` (TUI, `Backlog` column included), `backlog browser` (web UI on :6420), `backlog task list --plain -m "Sprint N"`; progress, burndown and gantt: `ROADMAP.md`, `docs/sprints/S<N>.md`.
+`backlog board` (TUI, `Backlog` column included), `backlog browser` (web UI on :6420), `backlog task list --plain -m "Sprint N"`; progress, burndown, gantt and hourly detail: `ROADMAP.md`, `docs/sprints/S<N>.md`.

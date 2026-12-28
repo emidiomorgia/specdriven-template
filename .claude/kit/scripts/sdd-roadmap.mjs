@@ -27,8 +27,9 @@ const L = {
   daysLeft: (n) => (n >= 0 ? `${n} days left` : `${-n} days overdue`), noDue: 'no end date',
   pieStories: 'User stories by status', pieSprint: (n) => `Sprint ${n} - tasks done vs open`, barSprint: (n) => `Sprint ${n} - tasks by status`,
   done: 'Done', open: 'Open', carriedOver: 'Carried over', tasksAxis: 'tasks',
-  burnTitle: (n) => `Sprint ${n} burndown - remaining subtasks`, burnAxis: 'subtasks',
-  idealNote: '_Lines: ideal (linear to the end date) · actual._', actualNote: '_Line: actual (no end date set → no ideal line)._',
+  burnTitle: (n) => `Sprint ${n} burndown - remaining subtasks`, burnAxis: 'subtasks', burnStart: 'start', hourly: 'Hourly detail (last 24 hours of work)', hourHead: ['Task', 'Title', 'Start', 'End', 'Duration'],
+  hourNote: '_Local times. Duration = from the first move out of To Do until Done, verification waits included._',
+  idealNote: '**Legend:** 🟦 ideal (tasks of the first planning spread linearly up to the end date) · 🟧 actual', actualNote: '**Legend:** 🟧 actual (no end date set → no ideal line)',
   snapshots: 'Snapshots', snapHead: ['Date', 'Event', 'Remaining', 'Total'],
   ganttNote: '_Done and active bars use recorded dates. Bars marked "planned" are only queued after their dependencies with a nominal 1-day length: they are not estimates._',
   planned: 'planned', sprintEnd: 'end', noSprintSection: 'Not in a sprint yet',
@@ -179,12 +180,14 @@ const burndown = (s) => {
   const labels = Array.from({ length: days + 1 }, (_, i) => addDays(start, i));
   const upto = s.closed ? lastDate : maxDate(today, lastDate);
   const actual = labels.filter((d) => d <= upto).map((d) => s.rows.filter((r) => r.date <= d).at(-1).remaining);
-  const total0 = s.rows[0].total;
-  const ideal = s.due && s.due > start ? labels.map((d) => Math.max(0, +(total0 * (1 - Math.min(diffDays(start, d) / diffDays(start, s.due), 1))).toFixed(2))) : null;
-  const ymax = Math.max(1, total0, ...s.rows.map((r) => r.total));
-  const chart = mermaid('xychart-beta', `  title "${L.burnTitle(s.n)}"`,
-    `  x-axis [${labels.map((d) => `"${d.slice(5)}"`).join(', ')}]`, `  y-axis "${L.burnAxis}" 0 --> ${ymax}`,
-    ...(ideal ? [`  line [${ideal.join(', ')}]`] : []), `  line [${actual.join(', ')}]`);
+  const scope = s.rows.find((r) => r.total > 0)?.total ?? 0; // fixed baseline: first planning of the sprint, spread over its duration
+  const ideal = s.due && s.due > start ? [scope, ...labels.map((d) => +(scope * (1 - Math.min((diffDays(start, d) + 1) / (diffDays(start, s.due) + 1), 1))).toFixed(2))] : null;
+  const ymax = Math.max(1, ...s.rows.map((r) => r.total));
+  // xychart has no legend: fixed color per line (ideal blue, actual orange), legend below the chart
+  const palette = ideal ? '#2563eb, #f97316' : '#f97316';
+  const chart = mermaid(`%%{init: {"themeVariables": {"xyChart": {"plotColorPalette": "${palette}"}}}}%%`, 'xychart-beta', `  title "${L.burnTitle(s.n)}"`,
+    `  x-axis [${[L.burnStart, ...labels.map((d) => d.slice(5))].map((d) => `"${d}"`).join(', ')}]`, `  y-axis "${L.burnAxis}" 0 --> ${ymax}`,
+    ...(ideal ? [`  line [${ideal.join(', ')}]`] : []), `  line [${[scope, ...actual].join(', ')}]`);
   const snaps = table(L.snapHead, s.rows.map((r) => [r.date, cell(r.event), r.remaining, r.total]));
   return `${chart}\n${ideal ? L.idealNote : L.actualNote}\n\n<details><summary>${L.snapshots}</summary>\n\n${snaps}\n\n</details>`;
 };
@@ -263,6 +266,35 @@ const gantt = () => {
   return `${mermaid('gantt', '  dateFormat YYYY-MM-DD', '  axisFormat %m-%d', '  inclusiveEndDates', ...out)}\n${L.ganttNote}`;
 };
 
+// ── hourly detail: last 24 hours of work, from the Backlog.md workflow_history (UTC → local time) ──
+const stamp = (x) => new Date(x).toLocaleString('sv-SE').slice(0, 16);
+const toMs = (s) => new Date(s.replace(' ', 'T')).getTime();
+const history24 = (id) => {
+  const f = existsSync(join(root, 'backlog/tasks')) && readdirSync(join(root, 'backlog/tasks')).find((n) => n.toLowerCase().startsWith(`${id.toLowerCase()} `));
+  if (!f) return [];
+  return [...readFileSync(join(root, 'backlog/tasks', f), 'utf8').matchAll(/^ +- at: '([^']+)'\r?\n(?: +from: .*\r?\n)? +status: (.+?)\r?$/gm)].map((m) => ({ at: stamp(m[1]), status: m[2] }));
+};
+const short = (s) => `${s.slice(8, 10)}/${s.slice(5, 7)} ${s.slice(11)}`;
+const duration = (a, b) => { const m = Math.max(1, Math.round((toMs(b) - toMs(a)) / 60000)); return m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${m % 60} min`; };
+const hourly = () => {
+  const all = tasks.filter((t) => t.parentTaskId).map((t) => {
+    const h = history24(t.id);
+    const from = h.find((r) => !['To Do', 'Backlog'].includes(r.status))?.at;
+    const to = done(t) ? h.findLast((r) => r.status === 'Done')?.at : stamp(Date.now());
+    return from && to ? { t, from, to } : null;
+  }).filter(Boolean);
+  if (!all.length) return L.noDates;
+  const end = maxDate(...all.map((x) => x.to));
+  const items = all.filter((x) => toMs(end) - toMs(x.to) < 864e5).sort((a, b) => a.from.localeCompare(b.from) || natural(a.t, b.t));
+  const span = (toMs(end) - toMs(items[0].from)) / 60000;
+  const tick = [[10, '1minute'], [20, '2minute'], [60, '5minute'], [120, '15minute'], [360, '30minute'], [720, '1hour']].find(([max]) => span <= max)?.[1] ?? '2hour';
+  const name = (t) => t.title.replace(/^US-\d+\s*·\s*/, '');
+  const chart = mermaid('gantt', '  dateFormat YYYY-MM-DD HH:mm', '  axisFormat %H:%M', `  tickInterval ${tick}`,
+    ...items.map((x) => `    ${plain(`${x.t.id.replace('TASK-', '')} ${name(x.t)} - ${duration(x.from, x.to)}`)} :${done(x.t) ? 'done' : 'active'}, h_${ganttId(x.t.id)}, ${x.from}, ${x.to}`));
+  const rows = table(L.hourHead, items.map((x) => [x.t.id, cell(name(x.t)), short(x.from), done(x.t) ? short(x.to) : L.running, duration(x.from, x.to)]));
+  return `${chart}\n\n${rows}\n\n${L.hourNote}`;
+};
+
 // ── per-sprint file ────────────────────────────────────────────────
 const icon = (t) => (done(t) ? '✅' : t.status === 'In Progress' ? '🔧' : t.status === 'In Review' ? '🔍' : '⬜');
 const doneTotal = (s) => { const c = counts(s); return `${c.done}/${c.total}`; };
@@ -335,6 +367,9 @@ ${active ? burndown(active) : L.noSprint}
 
 ## 📅 ${L.gantt}
 ${gantt()}
+
+### ⏱ ${L.hourly}
+${hourly()}
 
 ## 📘 ${L.stories}
 ${stories.length ? table(L.storyHead, stories.map((s) => [s.us, cell(s.title), label(s.status), cell(s.state?.Phase), `${s.subs.filter(done).length}/${s.subs.length}`, s.sprint ? `Sprint ${s.sprint}` : '—', branch(s), docs(s)])) : L.none}

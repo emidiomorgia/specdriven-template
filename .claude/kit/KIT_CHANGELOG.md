@@ -1,5 +1,11 @@
 # SDD Kit — Changelog
 
+## v1.2.0 — 2026-12-29
+### Added
+- `ROADMAP.md`: hourly detail under the gantt (subtasks of the last 24 hours of work: chart and table with start, end and duration in local time, from the Backlog.md `workflow_history`).
+- Burndown: `start` point on the x-axis, fixed line colors (ideal blue, actual orange) and a legend below the chart.
+### Changed
+- Burndown ideal line: the scope of the first planning (first snapshot with total > 0) spread linearly over the sprint; the actual line starts from the same scope and the y-axis follows the snapshot totals.
 ## v1.1.0 — 2026-12-28
 > Contains format changes: existing projects must apply **Migration**.
 ### Added

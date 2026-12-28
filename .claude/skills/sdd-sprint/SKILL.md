@@ -38,4 +38,6 @@ Order matters (the csv rows):
 ## Rules
 - A sprint holds subtasks by their **own** milestone: every subtask is created with `-m "Sprint N"` (Backlog.md does not inherit it from the parent).
 - Burndown history exists only in `docs/sprints/S<N>.csv` and the gantt dates only in `docs/sprints/timeline.csv` (Backlog.md stores no completion date); never edit or delete the csv files by hand.
+- Burndown chart: the x-axis opens with a `start` point; the ideal line (blue) spreads the scope of the first planning (first snapshot with total > 0) linearly up to the end date and does not move when the scope changes; the actual line is orange; legend below the chart.
+- Hourly detail (`ROADMAP.md`, under the gantt): subtasks of the last 24 hours of work, with start, end and duration in local time, read from the Backlog.md `workflow_history`.
 - Generated files: `ROADMAP.md` (dashboard, sprint index, idea backlog), root `tasks.md`, `docs/sprints/S<N>.md` (stories/tasks tree, burndown), `docs/sprints/S<N>.csv` (append-only snapshots). Closed sprints are frozen.

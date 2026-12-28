@@ -1,15 +1,15 @@
-# SDD Kit v1.1.0 — Setup Prompt
+# SDD Kit v1.2.0 — Setup Prompt
 
 > Prompt self-contained per **installare o aggiornare** la pipeline Spec-Driven Development in un progetto, agnostica rispetto a stack e architettura.
 > **Uso**: apri Claude Code nella root del progetto e scrivi `Esegui @SETUP_PROMPT.it.md`.
-> Generato da `/sdd-setup-prompt` (`node .claude/kit/build-setup-prompt.mjs`). Non modificarlo a mano. Bundle `d9f777218769` · 32 file.
+> Generato da `/sdd-setup-prompt` (`node .claude/kit/build-setup-prompt.mjs`). Non modificarlo a mano. Bundle `6d588c3585b9` · 32 file.
 
 ## Istruzioni per Claude
 
-Determina la modalità: **install** se `.claude/kit/VERSION` non esiste, altrimenti **upgrade** (confronta la versione installata con v1.1.0; se è uguale o superiore, fermati e riporta lo stato). Esegui in ordine, senza plan e senza intervista: il setup di prodotto avviene al primo plan con la skill `sdd-bootstrap`.
+Determina la modalità: **install** se `.claude/kit/VERSION` non esiste, altrimenti **upgrade** (confronta la versione installata con v1.2.0; se è uguale o superiore, fermati e riporta lo stato). Esegui in ordine, senza plan e senza intervista: il setup di prodotto avviene al primo plan con la skill `sdd-bootstrap`.
 
 1. **Preflight**: verifica `git --version`, `node --version` (>= 18) e `backlog --version`. Se la CLI Backlog.md manca, chiedi conferma e installala con `npm i -g backlog.md`.
-2. **Branch**: in upgrade, se il working tree non è pulito fermati. Lavora su `kit/upgrade-v1.1.0` creato da `main`, mai direttamente su `main`.
+2. **Branch**: in upgrade, se il working tree non è pulito fermati. Lavora su `kit/upgrade-v1.2.0` creato da `main`, mai direttamente su `main`.
 3. **Scrittura**: crea o sovrascrivi **verbatim** ogni file della sezione *Files*. Il contenuto è quello compreso tra le fence `~~~~~~`. Eccezioni:
    - `CLAUDE.md`: in upgrade **preserva** i blocchi `SDD:PROFILE` e `SDD:OVERRIDES` esistenti; in install, se esiste già un `CLAUDE.md` non-kit, sposta le sue istruzioni in §9 Override.
    - **Migrazione del Profile** (solo upgrade): applica al Profile preservato ogni sezione `### Migration` di `.claude/kit/KIT_CHANGELOG.md` per le versioni successive a quella installata, in ordine crescente. Un valore non mappabile non si indovina mai: chiedilo al tech lead con `AskUserQuestion`.
@@ -19,7 +19,7 @@ Determina la modalità: **install** se `.claude/kit/VERSION` non esiste, altrime
 5. **Verifica**: `node .claude/kit/build-setup-prompt.mjs --check` deve dare exit 0. Il confronto è esatto perché §2 e §9 vengono neutralizzati.
 6. **Commit**:
    - install su `main`: `chore: bootstrap sdd kit` (unica eccezione al divieto di commit su main);
-   - upgrade su branch: `chore(kit): upgrade to v1.1.0`, senza merge.
+   - upgrade su branch: `chore(kit): upgrade to v1.2.0`, senza merge.
 7. **Report**: tabella dei file `A/M/D`, versione da → a, estratto di `.claude/kit/KIT_CHANGELOG.md` per le versioni nuove, e il prossimo passo (plan mode + `/sdd-bootstrap` per un nuovo progetto, oppure merge manuale del branch di upgrade).
 
 ## Manifest
@@ -32,8 +32,8 @@ Determina la modalità: **install** se `.claude/kit/VERSION` non esiste, altrime
 | `.claude/agents/sdd-explorer.md` | `6253bc963deb` |
 | `.claude/agents/sdd-verifier.md` | `81d0c8a541f1` |
 | `.claude/kit/build-setup-prompt.mjs` | `1946befb3f04` |
-| `.claude/kit/KIT_CHANGELOG.md` | `3252f84daa9c` |
-| `.claude/kit/scripts/sdd-roadmap.mjs` | `60d246279665` |
+| `.claude/kit/KIT_CHANGELOG.md` | `08a3e787e26b` |
+| `.claude/kit/scripts/sdd-roadmap.mjs` | `7dc2f1fdcd24` |
 | `.claude/kit/setup.mjs` | `a00c21e47d4c` |
 | `.claude/kit/templates/project/adr-index.md` | `f286990eeacd` |
 | `.claude/kit/templates/project/design.md` | `b3b9bdb60e8f` |
@@ -43,8 +43,8 @@ Determina la modalità: **install** se `.claude/kit/VERSION` non esiste, altrime
 | `.claude/kit/templates/userstory/design.md` | `134ab24ef244` |
 | `.claude/kit/templates/userstory/spec.md` | `048ad50aae36` |
 | `.claude/kit/templates/userstory/tasks.md` | `8ae047453895` |
-| `.claude/kit/VERSION` | `7fbd210ebec1` |
-| `.claude/skills/backlog-md/SKILL.md` | `8b4d8eff4eb1` |
+| `.claude/kit/VERSION` | `9f77034b1eb5` |
+| `.claude/skills/backlog-md/SKILL.md` | `a78e000a370f` |
 | `.claude/skills/sdd-bootstrap/SKILL.md` | `0c0e2c617d39` |
 | `.claude/skills/sdd-closure/SKILL.md` | `41ce1763a0c7` |
 | `.claude/skills/sdd-consolidate/SKILL.md` | `e54d91d99296` |
@@ -55,9 +55,9 @@ Determina la modalità: **install** se `.claude/kit/VERSION` non esiste, altrime
 | `.claude/skills/sdd-kit-evolve/SKILL.md` | `ef48bd2a6e93` |
 | `.claude/skills/sdd-plan-proposal/SKILL.md` | `a98fca81fdd1` |
 | `.claude/skills/sdd-setup-prompt/SKILL.md` | `146ffbcc3092` |
-| `.claude/skills/sdd-sprint/SKILL.md` | `3435c506bc28` |
+| `.claude/skills/sdd-sprint/SKILL.md` | `9f085767b6e6` |
 | `.claude/skills/sdd-userstory-init/SKILL.md` | `45712fd61fc7` |
-| `CLAUDE.md` | `f8f1ecc09476` |
+| `CLAUDE.md` | `84af860e264b` |
 
 ## Files
 
@@ -324,6 +324,12 @@ if (check) {
 ~~~~~~text
 # SDD Kit — Changelog
 
+## v1.2.0 — 2026-12-29
+### Added
+- `ROADMAP.md`: dettaglio orario sotto il gantt (subtask delle ultime 24 ore di lavoro: grafico e tabella con inizio, fine e durata in ora locale, dalla `workflow_history` di Backlog.md).
+- Burndown: punto `inizio` sull'asse x, colori fissi delle linee (ideale blu, effettiva arancio) e legenda sotto il grafico.
+### Changed
+- Linea ideale del burndown: scope della prima pianificazione (primo snapshot con totale > 0) spalmato linearmente sullo sprint; la linea effettiva parte dallo stesso scope e l'asse y segue i totali degli snapshot.
 ## v1.1.0 — 2026-12-28
 > Contiene cambi di formato: i progetti esistenti devono applicare **Migration**.
 ### Added
@@ -394,8 +400,9 @@ const L = {
   daysLeft: (n) => (n >= 0 ? `${n} giorni rimanenti` : `${-n} giorni di ritardo`), noDue: 'nessuna data di fine',
   pieStories: 'User story per stato', pieSprint: (n) => `Sprint ${n} - task chiusi vs aperti`, barSprint: (n) => `Sprint ${n} - task per stato`,
   done: 'Done', open: 'Aperti', carriedOver: 'Riportati', tasksAxis: 'task',
-  burnTitle: (n) => `Sprint ${n} burndown - subtask rimanenti`, burnAxis: 'subtask',
-  idealNote: '_Linee: ideale (lineare fino alla data di fine) · effettiva._', actualNote: '_Linea: effettiva (nessuna data di fine → nessuna linea ideale)._',
+  burnTitle: (n) => `Sprint ${n} burndown - subtask rimanenti`, burnAxis: 'subtask', burnStart: 'inizio', hourly: 'Dettaglio orario (ultime 24 ore di lavoro)', hourHead: ['Task', 'Titolo', 'Inizio', 'Fine', 'Durata'],
+  hourNote: '_Orari locali. Durata = dal primo passaggio fuori da To Do fino a Done, attese di verifica comprese._',
+  idealNote: '**Legenda:** 🟦 ideale (task della prima pianificazione spalmati linearmente fino alla data di fine) · 🟧 effettiva', actualNote: '**Legenda:** 🟧 effettiva (nessuna data di fine → nessuna linea ideale)',
   snapshots: 'Snapshot', snapHead: ['Data', 'Evento', 'Rimanenti', 'Totale'],
   ganttNote: '_Le barre chiuse e attive usano le date registrate. Quelle marcate "pianificato" sono solo accodate alle loro dipendenze con durata nominale di 1 giorno: non sono stime._',
   planned: 'pianificato', sprintEnd: 'fine', noSprintSection: 'Non ancora in uno sprint',
@@ -546,12 +553,14 @@ const burndown = (s) => {
   const labels = Array.from({ length: days + 1 }, (_, i) => addDays(start, i));
   const upto = s.closed ? lastDate : maxDate(today, lastDate);
   const actual = labels.filter((d) => d <= upto).map((d) => s.rows.filter((r) => r.date <= d).at(-1).remaining);
-  const total0 = s.rows[0].total;
-  const ideal = s.due && s.due > start ? labels.map((d) => Math.max(0, +(total0 * (1 - Math.min(diffDays(start, d) / diffDays(start, s.due), 1))).toFixed(2))) : null;
-  const ymax = Math.max(1, total0, ...s.rows.map((r) => r.total));
-  const chart = mermaid('xychart-beta', `  title "${L.burnTitle(s.n)}"`,
-    `  x-axis [${labels.map((d) => `"${d.slice(5)}"`).join(', ')}]`, `  y-axis "${L.burnAxis}" 0 --> ${ymax}`,
-    ...(ideal ? [`  line [${ideal.join(', ')}]`] : []), `  line [${actual.join(', ')}]`);
+  const scope = s.rows.find((r) => r.total > 0)?.total ?? 0; // baseline fissa: prima pianificazione dello sprint, spalmata sulla sua durata
+  const ideal = s.due && s.due > start ? [scope, ...labels.map((d) => +(scope * (1 - Math.min((diffDays(start, d) + 1) / (diffDays(start, s.due) + 1), 1))).toFixed(2))] : null;
+  const ymax = Math.max(1, ...s.rows.map((r) => r.total));
+  // xychart non ha legenda: colori fissati per linea (ideale blu, effettiva arancio), legenda sotto il grafico
+  const palette = ideal ? '#2563eb, #f97316' : '#f97316';
+  const chart = mermaid(`%%{init: {"themeVariables": {"xyChart": {"plotColorPalette": "${palette}"}}}}%%`, 'xychart-beta', `  title "${L.burnTitle(s.n)}"`,
+    `  x-axis [${[L.burnStart, ...labels.map((d) => d.slice(5))].map((d) => `"${d}"`).join(', ')}]`, `  y-axis "${L.burnAxis}" 0 --> ${ymax}`,
+    ...(ideal ? [`  line [${ideal.join(', ')}]`] : []), `  line [${[scope, ...actual].join(', ')}]`);
   const snaps = table(L.snapHead, s.rows.map((r) => [r.date, cell(r.event), r.remaining, r.total]));
   return `${chart}\n${ideal ? L.idealNote : L.actualNote}\n\n<details><summary>${L.snapshots}</summary>\n\n${snaps}\n\n</details>`;
 };
@@ -630,6 +639,35 @@ const gantt = () => {
   return `${mermaid('gantt', '  dateFormat YYYY-MM-DD', '  axisFormat %m-%d', '  inclusiveEndDates', ...out)}\n${L.ganttNote}`;
 };
 
+// ── dettaglio orario: ultime 24 ore di lavoro, dalla workflow_history di Backlog.md (UTC → ora locale) ──
+const stamp = (x) => new Date(x).toLocaleString('sv-SE').slice(0, 16);
+const toMs = (s) => new Date(s.replace(' ', 'T')).getTime();
+const history24 = (id) => {
+  const f = existsSync(join(root, 'backlog/tasks')) && readdirSync(join(root, 'backlog/tasks')).find((n) => n.toLowerCase().startsWith(`${id.toLowerCase()} `));
+  if (!f) return [];
+  return [...readFileSync(join(root, 'backlog/tasks', f), 'utf8').matchAll(/^ +- at: '([^']+)'\r?\n(?: +from: .*\r?\n)? +status: (.+?)\r?$/gm)].map((m) => ({ at: stamp(m[1]), status: m[2] }));
+};
+const short = (s) => `${s.slice(8, 10)}/${s.slice(5, 7)} ${s.slice(11)}`;
+const duration = (a, b) => { const m = Math.max(1, Math.round((toMs(b) - toMs(a)) / 60000)); return m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${m % 60} min`; };
+const hourly = () => {
+  const all = tasks.filter((t) => t.parentTaskId).map((t) => {
+    const h = history24(t.id);
+    const from = h.find((r) => !['To Do', 'Backlog'].includes(r.status))?.at;
+    const to = done(t) ? h.findLast((r) => r.status === 'Done')?.at : stamp(Date.now());
+    return from && to ? { t, from, to } : null;
+  }).filter(Boolean);
+  if (!all.length) return L.noDates;
+  const end = maxDate(...all.map((x) => x.to));
+  const items = all.filter((x) => toMs(end) - toMs(x.to) < 864e5).sort((a, b) => a.from.localeCompare(b.from) || natural(a.t, b.t));
+  const span = (toMs(end) - toMs(items[0].from)) / 60000;
+  const tick = [[10, '1minute'], [20, '2minute'], [60, '5minute'], [120, '15minute'], [360, '30minute'], [720, '1hour']].find(([max]) => span <= max)?.[1] ?? '2hour';
+  const name = (t) => t.title.replace(/^US-\d+\s*·\s*/, '');
+  const chart = mermaid('gantt', '  dateFormat YYYY-MM-DD HH:mm', '  axisFormat %H:%M', `  tickInterval ${tick}`,
+    ...items.map((x) => `    ${plain(`${x.t.id.replace('TASK-', '')} ${name(x.t)} - ${duration(x.from, x.to)}`)} :${done(x.t) ? 'done' : 'active'}, h_${ganttId(x.t.id)}, ${x.from}, ${x.to}`));
+  const rows = table(L.hourHead, items.map((x) => [x.t.id, cell(name(x.t)), short(x.from), done(x.t) ? short(x.to) : L.running, duration(x.from, x.to)]));
+  return `${chart}\n\n${rows}\n\n${L.hourNote}`;
+};
+
 // ── file per sprint ────────────────────────────────────────────────
 const icon = (t) => (done(t) ? '✅' : t.status === 'In Progress' ? '🔧' : t.status === 'In Review' ? '🔍' : '⬜');
 const doneTotal = (s) => { const c = counts(s); return `${c.done}/${c.total}`; };
@@ -702,6 +740,9 @@ ${active ? burndown(active) : L.noSprint}
 
 ## 📅 ${L.gantt}
 ${gantt()}
+
+### ⏱ ${L.hourly}
+${hourly()}
 
 ## 📘 ${L.stories}
 ${stories.length ? table(L.storyHead, stories.map((s) => [s.us, cell(s.title), label(s.status), cell(s.state?.Phase), `${s.subs.filter(done).length}/${s.subs.length}`, s.sprint ? `Sprint ${s.sprint}` : '—', branch(s), docs(s)])) : L.none}
@@ -1129,7 +1170,7 @@ Review budget (CLAUDE.md §7): ≤ ~400 LOC · ≤ ~10 file · 1 concern. Eccezi
 ### `.claude/kit/VERSION`
 
 ~~~~~~text
-1.1.0
+1.2.0
 ~~~~~~
 
 ### `.claude/skills/backlog-md/SKILL.md`
@@ -1200,7 +1241,7 @@ backlog task TASK-7.1 --plain
 - Le righe `---` isolate sono riservate nei commenti: non usarle.
 
 ## Visualizzazione (tech lead)
-`backlog board` (TUI, colonna `Backlog` inclusa), `backlog browser` (web UI su :6420), `backlog task list --plain -m "Sprint N"`; avanzamento, burndown e gantt: `ROADMAP.md`, `docs/sprints/S<N>.md`.
+`backlog board` (TUI, colonna `Backlog` inclusa), `backlog browser` (web UI su :6420), `backlog task list --plain -m "Sprint N"`; avanzamento, burndown, gantt e dettaglio orario: `ROADMAP.md`, `docs/sprints/S<N>.md`.
 ~~~~~~
 
 ### `.claude/skills/sdd-bootstrap/SKILL.md`
@@ -1723,6 +1764,8 @@ L'ordine conta (righe del csv):
 ## Regole
 - Uno sprint contiene i subtask tramite la **loro** milestone: ogni subtask si crea con `-m "Sprint N"` (Backlog.md non la eredita dal padre).
 - Lo storico del burndown esiste solo in `docs/sprints/S<N>.csv` e le date del gantt solo in `docs/sprints/timeline.csv` (Backlog.md non salva la data di completamento); non modificare né eliminare mai i csv a mano.
+- Grafico di burndown: l'asse x si apre con il punto `inizio`; la linea ideale (blu) spalma linearmente lo scope della prima pianificazione (primo snapshot con totale > 0) fino alla data di fine e non si sposta quando lo scope cambia; la linea effettiva è arancio; legenda sotto il grafico.
+- Dettaglio orario (`ROADMAP.md`, sotto il gantt): subtask delle ultime 24 ore di lavoro, con inizio, fine e durata in ora locale, letti dalla `workflow_history` di Backlog.md.
 - File generati: `ROADMAP.md` (dashboard, indice sprint, backlog di idee), `tasks.md` di root, `docs/sprints/S<N>.md` (albero storie/task, burndown), `docs/sprints/S<N>.csv` (snapshot append-only). Gli sprint chiusi sono congelati.
 ~~~~~~
 
@@ -1865,7 +1908,7 @@ Skill trasversali: `sdd-idea` (backlog di idee, `/sdd-idea`) · `sdd-sprint` (ap
 | ADR | numerazione globale `ADR-NNNN`, stato `Proposed → Accepted → Superseded by ADR-XXXX` |
 | Requisiti | `FR-<US>-<n>` funzionali, `NFR-<US>-<n>` non funzionali, `AC-<n>` in Given/When/Then |
 | Backlog | milestone `Sprint N` = sprint (attivo = non archiviato; chiuso = archiviato) · task in stato `Backlog` + label `idea` = idea · **1 user story = 1 task padre** `US-NNN · <titolo>` nello sprint (un'idea convertita sul posto) · i task del plan = suoi **subtask** (ciascuno con `-m "Sprint N"`, label `us-NNN`); l'ultimo subtask è sempre `US-NNN · Verifica & chiusura`. Stati: `Backlog → To Do → In Progress → In Review → Done` |
-| Docs generati | `ROADMAP.md` (punto di ripresa, statistiche, burndown, gantt, user story, sprint, backlog di idee) · `tasks.md` di root · `docs/sprints/S<N>.md` (storie/task, burndown) · `docs/sprints/S<N>.csv` e `timeline.csv` (storico append-only). Generati da `.claude/kit/scripts/sdd-roadmap.mjs`, mai modificati a mano; unità del burndown = subtask non Done |
+| Docs generati | `ROADMAP.md` (punto di ripresa, statistiche, burndown, gantt con dettaglio orario, user story, sprint, backlog di idee) · `tasks.md` di root · `docs/sprints/S<N>.md` (storie/task, burndown) · `docs/sprints/S<N>.csv` e `timeline.csv` (storico append-only). Generati da `.claude/kit/scripts/sdd-roadmap.mjs`, mai modificati a mano; unità del burndown = subtask non Done, linea ideale = scope della prima pianificazione |
 | Template | `.claude/kit/templates/{userstory,project}/` |
 | Docs generali | `spec.md`, `design.md`, `tasks.md`, `ROADMAP.md`, `README.md` (root) · `docs/adr/` |
 

@@ -139,7 +139,7 @@ Il task padre è `In Progress` dalla Fase 5 e `Done` al consolidate; i subtask s
 **Regole**
 - Lo **Sprint 1** si apre con il bootstrap (US-001); la data di fine viene chiesta, è opzionale.
 - La **chiusura di uno sprint** porta in automatico nel nuovo sprint ogni task padre e subtask non `Done`; quelli `Done` restano nello sprint chiuso, che viene archiviato e congelato.
-- **Unità del burndown** = subtask non `Done`, per sprint, anche per quello in corso. Backlog.md non salva la data di completamento, quindi a ogni cambio di stato (subtask Done, scope aggiunto, carry-over) si aggiunge una riga di snapshot a `docs/sprints/S<N>.csv`.
+- **Unità del burndown** = subtask non `Done`, per sprint, anche per quello in corso. Backlog.md non salva la data di completamento, quindi a ogni cambio di stato (subtask Done, scope aggiunto, carry-over) si aggiunge una riga di snapshot a `docs/sprints/S<N>.csv`. La linea ideale spalma lo scope della prima pianificazione fino alla data di fine e resta ferma quando lo scope cambia.
 - Cattura di idee e operazioni di sprint restano **non committate** fino al primo commit `feat` della user story successiva (mai commit su `main`).
 - `ROADMAP.md`, il `tasks.md` di root e `docs/sprints/*` sono **generati** da `.claude/kit/scripts/sdd-roadmap.mjs`: non modificarli mai a mano.
 
@@ -159,13 +159,16 @@ Il task padre è `In Progress` dalla Fase 5 e `Done` al consolidate; i subtask s
 ```
 Sotto le statistiche ci sono il **burndown** dello sprint attivo e il **gantt** dell'intero progetto (li mostrano le anteprime di GitHub e di VS Code recenti; la tabella degli snapshot è il fallback):
 ```mermaid
+%%{init: {"themeVariables": {"xyChart": {"plotColorPalette": "#2563eb, #f97316"}}}}%%
 xychart-beta
   title "Sprint 2 burndown - subtask rimanenti"
-  x-axis ["12-21", "12-22", "12-23", "12-24", "12-25", "12-26", "12-27"]
+  x-axis ["inizio", "12-21", "12-22", "12-23", "12-24", "12-25", "12-26", "12-27"]
   y-axis "subtask" 0 --> 4
-  line [4, 3.33, 2.67, 2, 1.33, 0.67, 0]
-  line [4, 4, 3]
+  line [4, 3.43, 2.86, 2.29, 1.71, 1.14, 0.57, 0]
+  line [4, 4, 4, 3]
 ```
+**Legenda:** 🟦 ideale (task della prima pianificazione spalmati linearmente fino alla data di fine) · 🟧 effettiva
+
 ```mermaid
 gantt
   dateFormat YYYY-MM-DD
@@ -181,7 +184,7 @@ gantt
     TASK-7.4 Verifica & chiusura (pianificato) :task_7_4, 2026-12-25, 2026-12-25
     Sprint 2 fine :milestone, s2_end, 2026-12-27, 0d
 ```
-Le barre chiuse e attive usano le date registrate. Quelle marcate *pianificato* sono solo accodate alle loro dipendenze con durata nominale di 1 giorno: non sono stime. La pagina termina con le tabelle di user story, sprint e idee; `docs/sprints/S<N>.md` aggiunge i grafici di avanzamento di ogni sprint.
+Le barre chiuse e attive usano le date registrate. Quelle marcate *pianificato* sono solo accodate alle loro dipendenze con durata nominale di 1 giorno: non sono stime. Sotto il gantt, il **dettaglio orario** mostra i subtask delle ultime 24 ore di lavoro in un gantt ora per ora e in tabella (inizio, fine, durata in ora locale). La pagina termina con le tabelle di user story, sprint e idee; `docs/sprints/S<N>.md` aggiunge i grafici di avanzamento di ogni sprint.
 
 ---
 

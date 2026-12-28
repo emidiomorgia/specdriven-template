@@ -139,7 +139,7 @@ The parent task is `In Progress` from Phase 5 and `Done` at consolidation; subta
 **Rules**
 - **Sprint 1** is opened with the bootstrap (US-001); the end date is asked, optional.
 - **Closing a sprint** carries every parent task and subtask that is not `Done` to the new sprint automatically; `Done` ones stay in the closed sprint, which is archived and frozen.
-- **Burndown unit** = subtasks not `Done`, per sprint, also for the running one. Backlog.md stores no completion date, so a snapshot row is appended to `docs/sprints/S<N>.csv` at every state change (subtask Done, scope added, carry-over).
+- **Burndown unit** = subtasks not `Done`, per sprint, also for the running one. Backlog.md stores no completion date, so a snapshot row is appended to `docs/sprints/S<N>.csv` at every state change (subtask Done, scope added, carry-over). The ideal line spreads the scope of the first planning up to the end date and stays fixed when the scope changes.
 - Idea capture and sprint operations stay **uncommitted** until the next user story's first `feat` commit (no commit on `main`).
 - `ROADMAP.md`, the root `tasks.md` and `docs/sprints/*` are **generated** by `.claude/kit/scripts/sdd-roadmap.mjs`: never edit them by hand.
 
@@ -159,13 +159,16 @@ The parent task is `In Progress` from Phase 5 and `Done` at consolidation; subta
 ```
 Below the statistics come the **burndown** of the active sprint and the **gantt** of the whole project (GitHub and recent VS Code previews render them; a snapshot table is the fallback):
 ```mermaid
+%%{init: {"themeVariables": {"xyChart": {"plotColorPalette": "#2563eb, #f97316"}}}}%%
 xychart-beta
   title "Sprint 2 burndown - remaining subtasks"
-  x-axis ["12-21", "12-22", "12-23", "12-24", "12-25", "12-26", "12-27"]
+  x-axis ["start", "12-21", "12-22", "12-23", "12-24", "12-25", "12-26", "12-27"]
   y-axis "subtasks" 0 --> 4
-  line [4, 3.33, 2.67, 2, 1.33, 0.67, 0]
-  line [4, 4, 3]
+  line [4, 3.43, 2.86, 2.29, 1.71, 1.14, 0.57, 0]
+  line [4, 4, 4, 3]
 ```
+**Legend:** 🟦 ideal (tasks of the first planning spread linearly up to the end date) · 🟧 actual
+
 ```mermaid
 gantt
   dateFormat YYYY-MM-DD
@@ -181,7 +184,7 @@ gantt
     TASK-7.4 Verification & closure (planned) :task_7_4, 2026-12-25, 2026-12-25
     Sprint 2 end :milestone, s2_end, 2026-12-27, 0d
 ```
-Done and active bars use recorded dates. Bars marked *planned* are only queued after their dependencies with a nominal 1-day length: they are not estimates. The page ends with the tables of user stories, sprints and ideas; `docs/sprints/S<N>.md` adds the progress charts of each sprint.
+Done and active bars use recorded dates. Bars marked *planned* are only queued after their dependencies with a nominal 1-day length: they are not estimates. Under the gantt, the **hourly detail** shows the subtasks of the last 24 hours of work on an hour-by-hour gantt and table (start, end, duration in local time). The page ends with the tables of user stories, sprints and ideas; `docs/sprints/S<N>.md` adds the progress charts of each sprint.
 
 ---
 
