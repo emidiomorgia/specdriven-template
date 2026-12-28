@@ -1,6 +1,6 @@
 # SDD Kit — Changelog
 
-## v1.2.1 — 2026-12-29
+## v1.1.1 — 2026-12-29
 ### Added
 - `ROADMAP.md`: hourly detail under the gantt (subtasks of the last 24 hours of work: chart and table with start, end and duration in local time, from the Backlog.md `workflow_history`).
 - Burndown: `start` point on the x-axis, fixed line colors (ideal blue, actual orange) and a legend below the chart.
